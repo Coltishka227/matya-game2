@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Глава 31. Добро пожаловать в Starr Park!</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hud">
+  <div id="matyaPortrait" title="Матя">
+    <div class="port matya-p"></div>
+  </div>
+  <div id="session">CHAPTER 31 / 60<br>STARR PARK</div>
+  <div id="epLabel">Эпизод 1/6</div>
+  <div id="goal">Цель: —</div>
+  <div id="inv" hidden><span id="invItems"></span></div>
+</div>
+
+<div id="gameWrap" hidden>
+  <div id="world">
+    <div id="map"></div>
+    <div id="entities"></div>
+    <div id="player" class="matya-char">
+      <div class="m-hat"></div>
+      <div class="m-hair"></div>
+      <div class="m-face"><span class="eye l"></span><span class="eye r"></span><span class="mouth"></span></div>
+      <div class="m-body"></div>
+      <div class="m-star a"></div><div class="m-star b"></div>
+      <div class="m-leg l"></div><div class="m-leg r"></div>
+    </div>
+    <div id="prompt" hidden>E — взаимодействовать</div>
+  </div>
+</div>
+
+<div id="touch" hidden>
+  <div id="joyBase"><div id="joyKnob"></div></div>
+  <button id="btnE" type="button">E</button>
+</div>
+
+<!-- Arena overlays for ep3 -->
+<div id="arena" hidden>
+  <div id="arenaHUD"><span id="arenaTitle"></span><span id="arenaScore"></span></div>
+  <div id="arenaField"></div>
+  <button class="act" id="arenaQuit" hidden>Сдаться</button>
+</div>
+
+<div id="dlg" hidden>
+  <div class="dlg-port" id="dlgPort"></div>
+  <div class="dlg-body">
+    <div id="who"></div>
+    <p id="txt"></p>
+  </div>
+  <span id="nx">▶</span>
+</div>
+
+<div id="overlay" hidden>
+  <div class="panel-box" id="panelContent"></div>
+</div>
+
+<div id="photoScene" hidden>
+  <div id="photoStage"></div>
+  <div id="photoFlash"></div>
+  <div id="photoCap" hidden></div>
+</div>
+
+<div id="menu" class="ov">
+  <div class="box">
+    <h1>Матя и потерянный<br>Новый год</h1>
+    <h2>Глава 31. Добро пожаловать в Starr Park!</h2>
+    <p class="sub">31 из 60 · Brawl Stars</p>
+    <button class="act" id="bStart">Начать</button>
+    <button class="act ghost" id="bNew" hidden>Начать заново</button>
+    <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+    <label><input type="checkbox" id="oSnd" checked> Звук</label>
+  </div>
+</div>
+
+<div id="end" class="ov" hidden>
+  <div class="box">
+    <h1 class="fin">CHAPTER 31<br>COMPLETED</h1>
+    <p><b>STARR PARK: STABLE</b></p>
+    <p class="sub">PARK MISSION: COMPLETED</p>
+    <p class="sub">UNKNOWN SIGNAL → Geometry Dash?</p>
+    <button class="act" id="bNext">Глава 32</button>
+    <button class="act ghost" id="bAgain">Пройти заново</button>
+    <button class="act ghost" id="bMenu">В главное меню</button>
+  </div>
+</div>
+
+<div id="fade"></div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

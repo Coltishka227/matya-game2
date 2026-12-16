@@ -1,0 +1,344 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  font-family:'Comic Neue',Nunito,ui-rounded,"Segoe UI",sans-serif;
+  color:#111111;
+  background:#0f1b33;
+  user-select:none;-webkit-user-select:none;
+  touch-action:manipulation;
+}
+
+/* Окно запуска SCHOOL_PROJECT.exe */
+.exe-ov{
+  position:fixed;inset:0;display:grid;place-items:center;padding:16px;
+  background:radial-gradient(circle at 50% 40%,#1d3b7a,#091226);
+  z-index:30;
+}
+.exe-win{
+  width:min(520px,94vw);border:3px solid #000;background:#c0c0c0;
+  box-shadow:6px 6px 0 rgba(0,0,0,.65);color:#000;
+}
+.exe-bar{
+  background:#000080;color:#fff;padding:6px 10px;
+  display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem;
+}
+.exe-body{
+  min-height:220px;padding:22px 18px;background:#ffffff;
+  border-top:2px solid #808080;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+}
+#exeFreezeText{font-size:1.05rem;font-weight:700;color:#111}
+.splash-title{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:700;color:#008000;letter-spacing:.03em;text-shadow:2px 2px 0 #000}
+.splash-sub{font-size:1.1rem;font-weight:700;color:#0000aa}
+
+/* Псевдо-3D школьное пространство Baldi's Basics Plus */
+#schoolViewport{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+.p3d-stage{
+  position:relative;width:100%;height:100%;
+  background:#d8d4b8;overflow:hidden;
+  transition:filter .35s ease;
+}
+.p3d-stage.danger-tint{filter:contrast(1.12) saturate(1.15)}
+
+.p3d-ceiling{
+  position:absolute;left:0;right:0;top:0;height:36%;
+  background:repeating-linear-gradient(90deg,#cfc9a8 0 120px,#b8b28e 120px 124px),
+             linear-gradient(180deg,#b5af8c,#dcd7b8);
+  border-bottom:3px solid #222;
+}
+.p3d-floor{
+  position:absolute;left:0;right:0;bottom:0;height:38%;
+  background:repeating-linear-gradient(90deg,#9c977a 0 110px,#7d785e 110px 114px),
+             linear-gradient(180deg,#878267,#b3ae90);
+  border-top:3px solid #222;
+}
+.p3d-backwall{
+  position:absolute;left:16%;right:16%;top:18%;bottom:24%;
+  background:#e8e2c5;border:4px solid #1a1a1a;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 0 8px rgba(0,0,0,.06);
+  transition:transform .25s ease,background .3s ease;
+}
+.p3d-backwall.step-pulse{transform:scale(1.03)}
+.p3d-backwall.computer-room{background:#1b2838;border-color:#0f0}
+
+.wall-poster{
+  position:absolute;top:14%;left:14%;
+  padding:8px 14px;background:#fff59d;border:3px solid #111;
+  font-weight:700;font-size:.95rem;color:#111;transform:rotate(-2deg);
+}
+.wall-locker-left,.wall-locker-right{
+  position:absolute;bottom:0;width:12%;height:58%;
+  background:repeating-linear-gradient(180deg,#4a77b5 0 28px,#2c4d7a 28px 31px);
+  border:3px solid #111;
+}
+.wall-locker-left{left:4%}
+.wall-locker-right{right:4%}
+
+.p3d-door{
+  position:relative;width:130px;height:210px;
+  background:#7c4d25;border:4px solid #111;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;
+  cursor:pointer;box-shadow:inset -10px 0 0 rgba(0,0,0,.22);
+}
+.p3d-door::after{
+  content:'';position:absolute;right:14px;top:52%;
+  width:12px;height:12px;border-radius:50%;background:#ffd43b;border:2px solid #111;
+}
+.door-label{
+  background:#fff;color:#111;border:2px solid #111;
+  padding:3px 8px;font-size:.78rem;font-weight:700;
+}
+
+/* Матя — намеренно простая low-poly/pixel-геометрия в духе Baldi's Basics */
+.char-sprite{
+  position:absolute;bottom:20%;z-index:4;
+  transition:transform .35s ease,left .45s ease,opacity .3s ease;
+  pointer-events:none;
+}
+.matya-sprite{left:54%;transform:translateX(-50%) scale(1);width:126px;height:330px}
+.matya-sprite.far{transform:translateX(-50%) scale(.65)}
+.matya-sprite.near{transform:translateX(-50%) scale(1.25)}
+.matya-sprite.walk-bob{animation:matyaBob .38s infinite alternate}
+@keyframes matyaBob{from{margin-bottom:0}to{margin-bottom:12px}}
+
+/* Полосатая праздничная шапочка */
+.matya-hat{
+  position:absolute;z-index:5;top:0;left:50%;transform:translateX(-50%);
+  width:36px;height:43px;background:transparent;border:0;
+}
+.matya-hat::before{
+  content:"";position:absolute;inset:3px 0 0;
+  background:repeating-linear-gradient(135deg,#ff4b9b 0 9px,#fff 9px 17px);
+  border:3px solid #17120f;clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+.matya-hat span{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  width:14px;height:14px;background:#ffd51e;border:2px solid #17120f;border-radius:50%;
+}
+
+/* Кудри: несколько крупных неровных прядей вокруг лица */
+.matya-hair{
+  position:absolute;top:40px;left:50%;transform:translateX(-50%);
+  width:116px;height:112px;background:#a8793f;border:3px solid #17120f;
+  border-radius:42% 45% 38% 40%;
+  box-shadow:
+    -13px -3px 0 -2px #a8793f,13px -7px 0 -2px #a8793f,
+    -17px 17px 0 -3px #a8793f,17px 20px 0 -3px #a8793f,
+    -10px 39px 0 -3px #a8793f,12px 42px 0 -3px #a8793f;
+}
+.matya-face{
+  position:absolute;left:16px;top:18px;width:78px;height:78px;
+  background:#e9bd88;border:3px solid #17120f;
+  border-radius:44% 44% 42% 42%;
+}
+.matya-eye{
+  position:absolute;top:28px;width:17px;height:20px;
+  background:#fff;border:2px solid #17120f;border-radius:50%;
+}
+.matya-eye.l{left:13px}.matya-eye.r{right:13px}
+.matya-eye i{
+  position:absolute;left:5px;top:5px;width:8px;height:10px;
+  background:#5b351d;border:1px solid #17120f;border-radius:50%;
+}
+.matya-smile{
+  position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
+  width:27px;height:12px;border-bottom:4px solid #17120f;
+  border-radius:0 0 18px 18px;
+}
+.matya-smile.angry{
+  width:24px;height:15px;background:#8d2636;
+  border:2px solid #17120f;border-radius:5px;
+}
+
+/* Ярко-розовая куртка с воротником и четырьмя жёлтыми звёздами */
+.matya-coat{
+  position:absolute;top:148px;left:50%;transform:translateX(-50%);
+  width:94px;height:111px;background:#f02d91;
+  border:3px solid #17120f;border-radius:7px 7px 3px 3px;
+  box-shadow:inset 0 -7px 0 rgba(125,12,77,.18);
+}
+.matya-collar{
+  position:absolute;top:-2px;width:24px;height:19px;
+  background:#ff78bd;border:3px solid #17120f;
+}
+.matya-collar.left{left:10px;transform:skewY(22deg) rotate(8deg)}
+.matya-collar.right{right:10px;transform:skewY(-22deg) rotate(-8deg)}
+.matya-star{
+  position:absolute;color:#ffe52e;font-size:21px;line-height:1;
+  text-shadow:1px 1px #17120f,-1px -1px #17120f;
+}
+.matya-star.star-one{left:13px;top:31px}
+.matya-star.star-two{right:12px;top:31px}
+.matya-star.star-three{left:13px;top:68px}
+.matya-star.star-four{right:12px;top:68px}
+.matya-arm{
+  position:absolute;top:12px;width:20px;height:69px;
+  background:#f02d91;border:3px solid #17120f;border-radius:3px;
+}
+.matya-arm.left{left:-24px;transform:rotate(4deg)}
+.matya-arm.right{right:-24px;transform:rotate(-4deg)}
+.matya-legs{
+  position:absolute;top:257px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;
+}
+.matya-legs div{
+  width:30px;height:70px;background:#183c9b;
+  border:3px solid #17120f;border-top:0;
+}
+
+/* Директор (Principal of the Thing) */
+.principal-sprite{left:28%;transform:translateX(-50%)}
+.prin-hat{width:54px;height:16px;margin:0 auto -4px;background:#222;border:3px solid #000}
+.prin-head{width:56px;height:64px;margin:0 auto;background:#f2c19b;border:3px solid #000;position:relative}
+.prin-eye{position:absolute;top:24px;width:8px;height:8px;background:#000;border-radius:50%}
+.prin-eye.l{left:12px}.prin-eye.r{right:12px}
+.prin-mouth{position:absolute;bottom:12px;left:16px;width:24px;height:3px;background:#000}
+.prin-suit{width:68px;height:86px;margin:0 auto;background:#2b2d42;border:3px solid #000}
+
+/* Индикатор приближения и счётчик тетрадей */
+.proximity-bar{
+  position:fixed;top:58px;left:12px;right:12px;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  pointer-events:none;
+}
+#proxLabel,#nbCountBadge{
+  padding:5px 12px;background:#fff;color:#111;border:2.5px solid #111;
+  font-weight:700;font-size:.84rem;box-shadow:3px 3px 0 rgba(0,0,0,.35);
+}
+#proxLabel.warn{background:#ff6b6b;color:#fff}
+
+/* Кнопки перемещения от первого лица */
+.nav-pad{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:8;
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+}
+.nav-btn{
+  font:inherit;font-weight:700;font-size:.9rem;padding:10px 14px;min-height:44px;
+  background:#ffffff;color:#111111;border:3px solid #111111;
+  box-shadow:3px 3px 0 #111111;cursor:pointer;
+}
+.nav-btn.primary{background:#ffe066}
+.nav-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111111}
+
+/* Верхний HUD */
+#hud{
+  position:fixed;top:10px;left:12px;right:12px;z-index:12;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  pointer-events:none;
+}
+#hud .badge,#hud #hudEp{
+  padding:5px 12px;background:#111827;color:#fff;border:2px solid #ffe066;
+  font-weight:700;font-size:.82rem;
+}
+.hud-exit{
+  pointer-events:auto;font:inherit;font-weight:700;font-size:.82rem;
+  padding:5px 12px;min-height:36px;background:#ffe066;color:#111;
+  border:2px solid #111;cursor:pointer;
+}
+
+/* Системное уведомление */
+#sysNotify{
+  position:fixed;right:14px;top:102px;width:min(360px,92vw);z-index:14;
+  background:#fff;color:#111;border:3px solid #111;box-shadow:4px 4px 0 #111;
+  padding:10px 12px;
+}
+.sn-head{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem;margin-bottom:4px}
+.sn-dot{width:10px;height:10px;background:#009900;border:2px solid #111;display:inline-block}
+.sn-close{margin-left:auto;background:#eee;border:2px solid #111;font-weight:700;cursor:pointer;padding:0 6px}
+.sn-body{font-size:.88rem;font-weight:700;line-height:1.35}
+
+/* Рабочая панель заданий эпизодов */
+#epPanel{
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(640px,94vw);max-height:74vh;overflow-y:auto;z-index:16;
+  background:#fffef2;color:#111;border:4px solid #111;box-shadow:6px 6px 0 #111;
+  padding:16px 18px;
+}
+.ep-title{font-size:1.2rem;font-weight:700;margin-bottom:8px;color:#005200}
+.ep-sub{font-size:.92rem;font-weight:700;margin-bottom:12px;line-height:1.38}
+.math-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.math-input{
+  font:inherit;font-weight:700;font-size:1rem;width:110px;padding:8px 10px;
+  border:3px solid #111;background:#fff;color:#111;
+}
+.ep-feedback{margin-top:10px;font-weight:700;font-size:.92rem;min-height:1.4em}
+.ep-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.btn-bb{
+  font:inherit;font-weight:700;font-size:.9rem;padding:8px 14px;min-height:42px;
+  background:#ffe066;color:#111;border:3px solid #111;box-shadow:3px 3px 0 #111;cursor:pointer;
+}
+.btn-bb.green{background:#8ce99a}
+.btn-bb.sec{background:#e9ecef}
+.btn-bb:disabled{opacity:.45;cursor:default}
+
+.comp-screen{
+  background:#09131e;color:#4df3ff;border:3px solid #111;padding:14px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+
+/* Диалоговое окно */
+#dlg{
+  position:fixed;left:50%;bottom:74px;transform:translateX(-50%);
+  width:min(720px,94vw);z-index:15;
+  background:#ffffff;color:#111111;border:4px solid #111111;
+  box-shadow:5px 5px 0 #111111;padding:18px 16px 12px;cursor:pointer;
+}
+#who{
+  position:absolute;top:-15px;left:14px;padding:2px 12px;
+  background:#009900;color:#fff;border:2px solid #111;font-weight:700;font-size:.9rem;
+}
+#txt{margin:0;font-size:1.05rem;font-weight:700;line-height:1.4;min-height:2.4em}
+#nx{position:absolute;right:12px;bottom:6px;font-weight:700}
+#choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.choice-btn{
+  font:inherit;font-weight:700;font-size:.88rem;padding:6px 12px;
+  background:#fff3bf;color:#111;border:2px solid #111;cursor:pointer;
+}
+
+/* Оверлеи и меню */
+[hidden]{display:none!important}
+.ov{
+  position:fixed;inset:0;display:grid;place-items:center;padding:16px;
+  background:rgba(9,18,38,.88);z-index:25;
+}
+.box{
+  width:min(450px,94vw);background:#fffef2;color:#111;
+  border:4px solid #111;box-shadow:6px 6px 0 #111;
+  padding:22px 20px;text-align:center;display:flex;flex-direction:column;gap:12px;
+}
+.act-pill{
+  align-self:center;padding:3px 10px;background:#ffe066;color:#111;
+  border:2px solid #111;font-weight:700;font-size:.78rem;
+}
+.box h1{margin:0;font-size:1.65rem;color:#111}
+.box h2{margin:0;font-size:1.05rem;color:#006600}
+.box p{margin:0;font-weight:700;line-height:1.38}
+.tbc{color:#b5179e;font-weight:700}
+
+.act{
+  font:inherit;font-weight:700;font-size:1rem;padding:10px 16px;min-height:44px;
+  background:#009900;color:#fff;border:3px solid #111;box-shadow:3px 3px 0 #111;cursor:pointer;
+}
+.act.ghost{background:#e9ecef;color:#111}
+label{font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+
+#blackout{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:28;transition:opacity 1s ease}
+#blackout.on{opacity:1}
+
+#toast{
+  position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:35;
+  background:#111;color:#ffe066;border:2px solid #ffe066;padding:8px 14px;
+  font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s;
+  max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1}
+
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
+
+@media (max-width:720px){
+  .p3d-backwall{left:8%;right:8%}
+  .p3d-door{width:104px;height:175px}
+  .nav-pad{bottom:10px}
+}

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Глава 27 — Когда музыка исчезла | Матя и потерянный Новый год</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="gameRoot">
+    <!-- Стартовое меню главы -->
+    <section id="menu" class="menu-screen" aria-label="Меню главы 27">
+      <div class="menu-card">
+        <div class="world-tag">WORLD 02 · THE TROLL WORLD · TROLLS (2016)</div>
+        <h1 class="menu-title">Глава 27: Когда музыка исчезла</h1>
+        <p class="menu-sub">
+          После событий 26-й главы межпространственное устройство открывает путь в яркую Поп-деревню.
+          Вместе с Яриком Матя знакомится с Поппи, Веткой и жителями деревни, ищет пропавшие ноты и возвращает празднику музыку.
+        </p>
+
+        <div class="menu-options">
+          <label class="opt-toggle">
+            <span>Анимации мира и персонажей</span>
+            <input type="checkbox" id="oAnim" checked />
+          </label>
+          <label class="opt-toggle">
+            <span>Музыка и звуковые эффекты</span>
+            <input type="checkbox" id="oSnd" checked />
+          </label>
+          <label class="opt-range">
+            <span>Громкость звука</span>
+            <input type="range" id="oVol" min="0" max="100" value="75" />
+          </label>
+        </div>
+
+        <div class="menu-actions">
+          <button id="bStart" class="btn-primary">Начать приключение</button>
+          <button id="bMenuBack" class="btn-ghost">В главное меню</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Основной игровой мир Поп-деревни / Леса / Лаборатории -->
+    <main id="trollViewport" class="troll-viewport" hidden>
+      <!-- Небо и параллакс-слои -->
+      <div id="skyLayer" class="layer-sky">
+        <div class="sun-orb"></div>
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+        <div id="notesAmbient" class="notes-ambient" aria-hidden="true"></div>
+      </div>
+
+      <!-- Дальние холмы, необычные деревья, грибы и домики троллей -->
+      <svg id="bgWorld" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f472b6" />
+            <stop offset="100%" stop-color="#c026d3" />
+          </linearGradient>
+          <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#2563eb" />
+          </linearGradient>
+          <linearGradient id="groundPop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4ade80" />
+            <stop offset="55%" stop-color="#16a34a" />
+            <stop offset="100%" stop-color="#14532d" />
+          </linearGradient>
+          <linearGradient id="groundMuted" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#86efac" />
+            <stop offset="60%" stop-color="#4d7c0f" />
+            <stop offset="100%" stop-color="#365314" />
+          </linearGradient>
+          <linearGradient id="labWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#312e81" />
+            <stop offset="55%" stop-color="#581c87" />
+            <stop offset="100%" stop-color="#1e1b4b" />
+          </linearGradient>
+          <radialGradient id="musicTreeGlow" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#fde047" stop-opacity=".85" />
+            <stop offset="50%" stop-color="#f472b6" stop-opacity=".35" />
+            <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Сцена Поп-деревни -->
+        <g id="sceneVillage">
+          <path d="M-80 560 Q280 390 660 530 T1320 490 T1700 540 L1700 900 L-80 900 Z" fill="url(#hillBack)" opacity=".75" />
+          <path d="M-80 620 Q360 470 780 600 T1680 580 L1680 900 L-80 900 Z" fill="url(#hillMid)" opacity=".82" />
+
+          <!-- Музыкальное дерево -->
+          <g id="musicTree" class="interactive-prop" transform="translate(800, 505)">
+            <circle class="tree-aura" cx="0" cy="-120" r="190" fill="url(#musicTreeGlow)" />
+            <path d="M-38 110 Q-26 -40 -52 -165 L52 -165 Q26 -40 38 110 Z" fill="#a855f7" stroke="#4c1d95" stroke-width="4" />
+            <circle cx="-110" cy="-190" r="92" fill="#ec4899" stroke="#831843" stroke-width="4" />
+            <circle cx="110" cy="-190" r="92" fill="#38bdf8" stroke="#0c4a6e" stroke-width="4" />
+            <circle cx="0" cy="-240" r="112" fill="#facc15" stroke="#854d0e" stroke-width="4" />
+            <circle cx="-55" cy="-135" r="68" fill="#a3e635" stroke="#365314" stroke-width="4" />
+            <circle cx="55" cy="-135" r="68" fill="#fb7185" stroke="#881337" stroke-width="4" />
+            <!-- Музыкальные плоды/ноты -->
+            <g class="music-fruit">
+              <circle cx="-65" cy="-210" r="16" fill="#fff7ed" stroke="#db2777" stroke-width="3" />
+              <circle cx="68" cy="-205" r="16" fill="#fff7ed" stroke="#0284c7" stroke-width="3" />
+              <circle cx="0" cy="-268" r="18" fill="#fff7ed" stroke="#ca8a04" stroke-width="3" />
+            </g>
+          </g>
+
+          <!-- Домики троллей -->
+          <g id="podHouse1" class="interactive-prop" transform="translate(260, 565)">
+            <ellipse cx="0" cy="40" rx="86" ry="118" fill="#fb7185" stroke="#881337" stroke-width="4" />
+            <path d="M-86 20 Q0 82 86 20" fill="none" stroke="#fde047" stroke-width="7" />
+            <circle cx="0" cy="5" r="24" fill="#fef08a" stroke="#881337" stroke-width="3.5" />
+            <rect x="-22" y="65" width="44" height="56" rx="18" fill="#f43f5e" stroke="#881337" stroke-width="3.5" />
+          </g>
+
+          <g id="podHouse2" class="interactive-prop" transform="translate(1330, 560)">
+            <ellipse cx="0" cy="42" rx="92" ry="122" fill="#38bdf8" stroke="#0c4a6e" stroke-width="4" />
+            <path d="M-92 22 Q0 84 92 22" fill="none" stroke="#f472b6" stroke-width="7" />
+            <circle cx="0" cy="4" r="25" fill="#fef08a" stroke="#0c4a6e" stroke-width="3.5" />
+            <rect x="-22" y="68" width="44" height="58" rx="18" fill="#0284c7" stroke="#0c4a6e" stroke-width="3.5" />
+          </g>
+
+          <!-- Огромные разноцветные цветы и грибы -->
+          <g class="flower-sway" transform="translate(120, 685)">
+            <rect x="-6" y="0" width="12" height="95" rx="6" fill="#22c55e" />
+            <circle cx="0" cy="-16" r="24" fill="#f472b6" />
+            <circle cx="20" cy="0" r="24" fill="#fb923c" />
+            <circle cx="0" cy="16" r="24" fill="#facc15" />
+            <circle cx="-20" cy="0" r="24" fill="#a855f7" />
+            <circle cx="0" cy="0" r="15" fill="#fffbeb" />
+          </g>
+
+          <g class="flower-sway" transform="translate(1485, 690)">
+            <rect x="-6" y="0" width="12" height="95" rx="6" fill="#22c55e" />
+            <circle cx="0" cy="-16" r="24" fill="#38bdf8" />
+            <circle cx="20" cy="0" r="24" fill="#f43f5e" />
+            <circle cx="0" cy="16" r="24" fill="#a3e635" />
+            <circle cx="-20" cy="0" r="24" fill="#fbbf24" />
+            <circle cx="0" cy="0" r="15" fill="#fffbeb" />
+          </g>
+
+          <!-- Земля и разноцветная тропинка -->
+          <path d="M-60 695 Q800 650 1660 695 L1660 900 L-60 900 Z" fill="url(#groundPop)" />
+          <path d="M180 900 Q520 755 800 735 T1420 900 Z" fill="#fef08a" opacity=".78" />
+          <path d="M240 900 Q540 770 800 750 T1360 900 Z" fill="#f472b6" opacity=".45" />
+        </g>
+
+        <!-- Сцена Леса потерянных звуков -->
+        <g id="sceneForest" hidden>
+          <path d="M-80 540 Q420 410 820 530 T1700 500 L1700 900 L-80 900 Z" fill="#4338ca" opacity=".68" />
+          <path d="M-80 610 Q480 480 920 600 T1680 570 L1680 900 L-80 900 Z" fill="#6d28d9" opacity=".62" />
+          <!-- Грибы и замершие музыкальные растения -->
+          <g transform="translate(310, 625)">
+            <rect x="-14" y="0" width="28" height="80" rx="10" fill="#e2e8f0" />
+            <path d="M-65 0 Q0 -75 65 0 Z" fill="#a855f7" stroke="#3b0764" stroke-width="3.5" />
+            <circle cx="-24" cy="-22" r="8" fill="#f3e8ff" />
+            <circle cx="18" cy="-28" r="9" fill="#f3e8ff" />
+          </g>
+          <g transform="translate(1280, 620)">
+            <rect x="-14" y="0" width="28" height="85" rx="10" fill="#e2e8f0" />
+            <path d="M-68 0 Q0 -78 68 0 Z" fill="#06b6d4" stroke="#083344" stroke-width="3.5" />
+            <circle cx="-18" cy="-26" r="8" fill="#cffafe" />
+            <circle cx="22" cy="-20" r="8" fill="#cffafe" />
+          </g>
+          <path d="M-60 695 Q800 660 1660 695 L1660 900 L-60 900 Z" fill="url(#groundMuted)" />
+          <path d="M260 900 Q600 765 800 745 T1340 900 Z" fill="#cbd5e1" opacity=".48" />
+        </g>
+
+        <!-- Сцена Музыкальной лаборатории -->
+        <g id="sceneLab" hidden>
+          <rect x="0" y="0" width="1600" height="720" fill="url(#labWall)" />
+          <!-- Светящиеся музыкальные дуги и панели -->
+          <path d="M220 680 A580 460 0 0 1 1380 680" fill="none" stroke="#22d3ee" stroke-width="8" opacity=".45" />
+          <path d="M320 680 A480 370 0 0 1 1280 680" fill="none" stroke="#f472b6" stroke-width="8" opacity=".45" />
+          <rect x="460" y="210" width="680" height="230" rx="28" fill="#1e1b4b" stroke="#38bdf8" stroke-width="5" />
+          <rect x="500" y="250" width="600" height="150" rx="16" fill="#0f172a" />
+          <!-- Эквалайзер / музыкальные каналы на стене -->
+          <g transform="translate(560, 380)">
+            <rect x="0" y="-95" width="38" height="95" rx="8" fill="#f472b6" />
+            <rect x="65" y="-65" width="38" height="65" rx="8" fill="#facc15" />
+            <rect x="130" y="-110" width="38" height="110" rx="8" fill="#22d3ee" />
+            <rect x="195" y="-50" width="38" height="50" rx="8" fill="#a3e635" />
+            <rect x="260" y="-85" width="38" height="85" rx="8" fill="#fb923c" />
+            <rect x="325" y="-102" width="38" height="102" rx="8" fill="#c084fc" />
+            <rect x="390" y="-72" width="38" height="72" rx="8" fill="#34d399" />
+            <rect x="455" y="-90" width="38" height="90" rx="8" fill="#f43f5e" />
+          </g>
+          <rect x="0" y="700" width="1600" height="200" fill="#1e293b" />
+          <line x1="0" y1="700" x2="1600" y2="700" stroke="#38bdf8" stroke-width="4" />
+        </g>
+      </svg>
+
+      <!-- Верхний HUD -->
+      <header id="hud" class="hud">
+        <div class="hud-left">
+          <button id="bHudMenu" class="chip-btn">Меню</button>
+          <span id="hudEp" class="hud-ep">Эпизод 1/6: Добро пожаловать в Поп-деревню</span>
+        </div>
+        <div class="hud-right">
+          <span id="missionBadge" class="badge">ПОП-ДЕРЕВНЯ · ПРОГУЛКА</span>
+          <span id="counterBadge" class="badge alt">Прогресс: 0/6</span>
+          <button id="bQuickMute" class="chip-btn" title="Звук">🔊</button>
+        </div>
+      </header>
+
+      <!-- Системное уведомление -->
+      <div id="sysNotify" class="sys-notify" hidden>
+        <div id="sysNotifyTitle" class="sys-notify-title">СИСТЕМА</div>
+        <div id="sysNotifySub" class="sys-notify-sub">Событие</div>
+      </div>
+
+      <!-- Контейнер интерактивных объектов сцены (фрагменты, растения, тролли, кнопки) -->
+      <div id="sceneProps" class="scene-props"></div>
+
+      <!-- Персонажи на сцене -->
+      <div id="castStage" class="cast-stage">
+        <!-- Поппи (Poppy) -->
+        <svg id="poppyCast" class="troll-char poppy-pos" viewBox="0 0 240 310" aria-label="Поппи">
+          <g class="char-idle">
+            <!-- Розовые волосы-облако и ободок с цветами -->
+            <circle cx="120" cy="96" r="76" fill="#ec4899" stroke="#500724" stroke-width="4" />
+            <circle cx="52" cy="112" r="38" fill="#f472b6" stroke="#500724" stroke-width="3.5" />
+            <circle cx="188" cy="112" r="38" fill="#f472b6" stroke="#500724" stroke-width="3.5" />
+            <circle cx="84" cy="42" r="36" fill="#f472b6" stroke="#500724" stroke-width="3.5" />
+            <circle cx="156" cy="42" r="36" fill="#f472b6" stroke="#500724" stroke-width="3.5" />
+            <!-- Лицо -->
+            <ellipse cx="120" cy="126" rx="42" ry="38" fill="#fbcfe8" stroke="#500724" stroke-width="3.5" />
+            <!-- Ободок и цветочки -->
+            <path d="M80 102 Q120 82 160 102" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" />
+            <circle cx="148" cy="94" r="12" fill="#facc15" stroke="#500724" stroke-width="2.5" />
+            <circle cx="148" cy="94" r="4.5" fill="#f43f5e" />
+            <!-- Глаза и улыбка -->
+            <g class="blink">
+              <circle cx="104" cy="124" r="10.5" fill="#fff" stroke="#500724" stroke-width="2.5" />
+              <circle cx="136" cy="124" r="10.5" fill="#fff" stroke="#500724" stroke-width="2.5" />
+              <circle cx="105" cy="124" r="5.5" fill="#9d174d" />
+              <circle cx="137" cy="124" r="5.5" fill="#9d174d" />
+            </g>
+            <path d="M104 142 Q120 156 136 142" fill="none" stroke="#831843" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Платье -->
+            <path d="M86 164 L154 164 L172 246 L68 246 Z" fill="#38bdf8" stroke="#500724" stroke-width="3.5" stroke-linejoin="round" />
+            <rect x="62" y="246" width="22" height="46" rx="8" fill="#fbcfe8" stroke="#500724" stroke-width="3" />
+            <rect x="156" y="246" width="22" height="46" rx="8" fill="#fbcfe8" stroke="#500724" stroke-width="3" />
+          </g>
+        </svg>
+
+        <!-- Ветка (Branch) -->
+        <svg id="branchCast" class="troll-char branch-pos" viewBox="0 0 240 310" aria-label="Ветка">
+          <g class="char-idle">
+            <!-- Тёмно-синие волосы и жилет из листьев -->
+            <path d="M52 128 Q45 45 120 32 Q195 45 188 128 Q165 92 120 94 Q75 92 52 128 Z" fill="#1e3a8a" stroke="#090d16" stroke-width="4" />
+            <ellipse cx="120" cy="128" rx="40" ry="36" fill="#93c5fd" stroke="#090d16" stroke-width="3.5" />
+            <g class="blink">
+              <circle cx="105" cy="125" r="9.5" fill="#fff" stroke="#090d16" stroke-width="2.5" />
+              <circle cx="135" cy="125" r="9.5" fill="#fff" stroke="#090d16" stroke-width="2.5" />
+              <circle cx="106" cy="125" r="5" fill="#1e3a8a" />
+              <circle cx="136" cy="125" r="5" fill="#1e3a8a" />
+            </g>
+            <path d="M108 144 Q120 139 132 144" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+            <path d="M84 165 L156 165 L166 244 L74 244 Z" fill="#4d7c0f" stroke="#090d16" stroke-width="3.5" />
+            <rect x="66" y="244" width="22" height="48" rx="8" fill="#93c5fd" stroke="#090d16" stroke-width="3" />
+            <rect x="152" y="244" width="22" height="48" rx="8" fill="#93c5fd" stroke="#090d16" stroke-width="3" />
+          </g>
+        </svg>
+
+        <!-- Дополнительные персонажи троллей (DJ Suki, Гай Даймонд, Бигги и Динклс, Купер, Сатин и Шениль) -->
+        <svg id="extraTrollsCast" class="troll-char extra-pos" viewBox="0 0 360 220" aria-label="Жители Поп-деревни">
+          <g class="char-idle">
+            <!-- DJ Suki (бирюзовая с наушниками) -->
+            <g transform="translate(55, 45)">
+              <circle cx="0" cy="36" r="32" fill="#2dd4bf" stroke="#042f2e" stroke-width="3" />
+              <circle cx="0" cy="48" r="22" fill="#99f6e4" stroke="#042f2e" stroke-width="2.5" />
+              <rect x="-36" y="34" width="10" height="24" rx="4" fill="#f43f5e" />
+              <rect x="26" y="34" width="10" height="24" rx="4" fill="#f43f5e" />
+              <circle cx="-8" cy="45" r="5" fill="#042f2e" /><circle cx="8" cy="45" r="5" fill="#042f2e" />
+              <path d="M-8 56 Q0 63 8 56" fill="none" stroke="#042f2e" stroke-width="2.5" stroke-linecap="round" />
+              <rect x="-20" y="70" width="40" height="58" rx="12" fill="#a855f7" stroke="#042f2e" stroke-width="3" />
+            </g>
+            <!-- Гай Даймонд (серебристый с блёстками) -->
+            <g transform="translate(135, 38)">
+              <circle cx="0" cy="34" r="28" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" />
+              <circle cx="-8" cy="32" r="4.5" fill="#1e293b" /><circle cx="8" cy="32" r="4.5" fill="#1e293b" />
+              <path d="M-9 43 Q0 50 9 43" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+              <rect x="-18" y="62" width="36" height="66" rx="10" fill="#cbd5e1" stroke="#1e293b" stroke-width="3" />
+              <circle cx="0" cy="86" r="7" fill="#38bdf8" />
+            </g>
+            <!-- Бигги и Мистер Динклс -->
+            <g transform="translate(218, 52)">
+              <circle cx="0" cy="34" r="34" fill="#fde047" stroke="#422006" stroke-width="3" />
+              <circle cx="-9" cy="32" r="4.5" fill="#422006" /><circle cx="9" cy="32" r="4.5" fill="#422006" />
+              <path d="M-8 44 Q0 50 8 44" fill="none" stroke="#422006" stroke-width="2.5" stroke-linecap="round" />
+              <ellipse cx="0" cy="88" rx="34" ry="34" fill="#facc15" stroke="#422006" stroke-width="3" />
+              <!-- Мистер Динклс -->
+              <circle cx="34" cy="98" r="11" fill="#4ade80" stroke="#14532d" stroke-width="2.5" />
+              <circle cx="31" cy="96" r="2.2" fill="#fff" /><circle cx="37" cy="96" r="2.2" fill="#fff" />
+            </g>
+            <!-- Купер, Сатин и Шениль -->
+            <g transform="translate(302, 54)">
+              <circle cx="0" cy="32" r="26" fill="#fb923c" stroke="#431407" stroke-width="3" />
+              <circle cx="-7" cy="30" r="4" fill="#431407" /><circle cx="7" cy="30" r="4" fill="#431407" />
+              <path d="M-7 41 Q0 47 7 41" fill="none" stroke="#431407" stroke-width="2.5" stroke-linecap="round" />
+              <rect x="-16" y="58" width="32" height="64" rx="10" fill="#f97316" stroke="#431407" stroke-width="3" />
+            </g>
+          </g>
+        </svg>
+
+        <!-- Ярик (адаптированный под Trolls 2016 с сохранением всех обязательных черт: тёмно-коричневые кудри с завитушками, цветы на левой стороне лица/скуле, слеза под правым глазом, серая футболка с «花», расстёгнутая тёмная куртка с зигзагообразной молнией) -->
+        <svg id="yarikCast" class="troll-char yarik-pos" viewBox="0 0 280 350" aria-label="Ярик">
+          <g id="yarikMotion" class="char-idle">
+            <!-- Ноги и обувь -->
+            <rect x="104" y="254" width="22" height="66" rx="8" fill="#27272a" stroke="#09090b" stroke-width="3" />
+            <rect x="154" y="254" width="22" height="66" rx="8" fill="#27272a" stroke="#09090b" stroke-width="3" />
+            <ellipse cx="114" cy="322" rx="22" ry="9" fill="#18181b" stroke="#09090b" stroke-width="3" />
+            <ellipse cx="166" cy="322" rx="22" ry="9" fill="#18181b" stroke="#09090b" stroke-width="3" />
+
+            <!-- Серая футболка с иероглифом «花» строго по центру груди -->
+            <path d="M92 178 L188 178 L196 260 L84 260 Z" fill="#9ca3af" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round" />
+            <text x="140" y="226" text-anchor="middle" font-size="34" font-weight="900" fill="#18181b" font-family="sans-serif">花</text>
+
+            <!-- Расстёгнутая тёмно-серая / чёрная куртка с зигзагообразной молнией и потёртостями -->
+            <g id="yarikJacket">
+              <path d="M88 176 L114 176 L108 262 L80 262 Z" fill="#27272a" stroke="#09090b" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M166 176 L192 176 L200 262 L172 262 Z" fill="#27272a" stroke="#09090b" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- Зигзагообразная молния -->
+              <polyline points="113,184 118,194 112,204 118,214 112,224 118,234 112,244 116,254" fill="none" stroke="#e4e4e7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="167,184 162,194 168,204 162,214 168,224 162,234 168,244 164,254" fill="none" stroke="#e4e4e7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Угловатые детали и потёртости -->
+              <path d="M85 204 L104 210 M195 212 L176 218" stroke="#71717a" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Руки -->
+            <g id="yarikArmL">
+              <path d="M88 184 L54 226" stroke="#27272a" stroke-width="18" stroke-linecap="round" />
+              <path d="M88 184 L54 226" stroke="#09090b" stroke-width="3" fill="none" stroke-linecap="round" />
+              <circle cx="50" cy="230" r="10" fill="#fde7d6" stroke="#18181b" stroke-width="3" />
+            </g>
+            <g id="yarikArmR">
+              <path d="M192 184 L226 226" stroke="#27272a" stroke-width="18" stroke-linecap="round" />
+              <path d="M192 184 L226 226" stroke="#09090b" stroke-width="3" fill="none" stroke-linecap="round" />
+              <circle cx="230" cy="230" r="10" fill="#fde7d6" stroke="#18181b" stroke-width="3" />
+            </g>
+
+            <!-- Объёмные кудрявые тёмно-коричневые волосы с завитками-антенками по краям -->
+            <g id="yarikHair" fill="#4a2c1d" stroke="#1c0d07" stroke-width="3.5">
+              <circle cx="90" cy="96" r="32" />
+              <circle cx="190" cy="96" r="32" />
+              <circle cx="110" cy="64" r="34" />
+              <circle cx="144" cy="58" r="36" />
+              <circle cx="174" cy="68" r="32" />
+              <circle cx="84" cy="128" r="24" />
+              <circle cx="196" cy="128" r="24" />
+              <!-- Тонкие завитки-антенки по краям -->
+              <path d="M62 84 Q42 66 52 50" fill="none" stroke="#4a2c1d" stroke-width="4" stroke-linecap="round" />
+              <path d="M218 84 Q238 66 228 50" fill="none" stroke="#4a2c1d" stroke-width="4" stroke-linecap="round" />
+            </g>
+
+            <!-- Светлая кожа лица -->
+            <ellipse cx="140" cy="126" rx="46" ry="44" fill="#fde7d6" stroke="#18181b" stroke-width="3.5" />
+
+            <!-- Правый глаз (зрительно правый на экране: x ~ 158) + слеза по щеке -->
+            <g class="blink">
+              <ellipse id="yRightEye" cx="158" cy="122" rx="10.5" ry="11.5" fill="#ffffff" stroke="#18181b" stroke-width="2.8" />
+              <circle cx="159" cy="122" r="5.5" fill="#3b2314" />
+              <circle cx="157" cy="120" r="2.2" fill="#ffffff" />
+            </g>
+            <!-- Слеза, стекающая из правого глаза по щеке -->
+            <path id="yarikTear" d="M163 133 Q168 148 164 162 Q161 168 159 162 Q158 148 163 133 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.6" />
+
+            <!-- Левая часть лица (зрительно левая: x ~ 112): плотные тёмно-фиолетовые и приглушённо-лиловые махровые цветы + соцветие у скулы -->
+            <g id="yarikFlowers">
+              <!-- Крупный махровый цветок закрывает левый глаз/часть лица -->
+              <circle cx="112" cy="120" r="22" fill="#581c87" stroke="#2e1065" stroke-width="2.5" />
+              <circle cx="102" cy="110" r="14" fill="#7e22ce" />
+              <circle cx="122" cy="111" r="14" fill="#a855f7" opacity=".82" />
+              <circle cx="105" cy="130" r="14" fill="#a855f7" opacity=".82" />
+              <circle cx="121" cy="129" r="13" fill="#6b21a8" />
+              <circle cx="112" cy="120" r="7" fill="#d8b4fe" />
+              <!-- Дополнительное небольшое соцветие в нижней части щеки / у скулы -->
+              <circle cx="122" cy="152" r="11" fill="#6b21a8" stroke="#2e1065" stroke-width="2" />
+              <circle cx="122" cy="152" r="4.5" fill="#c084fc" />
+            </g>
+
+            <!-- Сдержанная, слегка грустная улыбка -->
+            <path id="yarikMouth" d="M132 148 Q144 155 155 147" fill="none" stroke="#4a2c1d" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </svg>
+
+        <!-- Матя (сохранённый узнаваемый дизайн) -->
+        <svg id="matyaCast" class="troll-char matya-pos" viewBox="0 0 300 380" aria-label="Матя">
+          <g id="matyaRig" class="actor" transform="translate(150,364)">
+            <ellipse cx="0" cy="4" rx="54" ry="10" fill="rgba(16,32,58,.32)" />
+            <g class="char-idle">
+              <rect x="-24" y="-92" width="12" height="72" rx="4" fill="#f7c59f" />
+              <rect x="12" y="-92" width="12" height="72" rx="4" fill="#f7c59f" />
+              <path d="M-34 -22h28v14q-14 8 -28 0zM8 -22h28v14q-14 8 -28 0z" fill="#3a284c" />
+              <path d="M-13 -212 L13 -212 L16 -164 L-16 -164 Z" fill="#f7c59f" stroke="#1e1b2e" stroke-width="3" stroke-linejoin="round" />
+              <rect x="-48" y="-170" width="96" height="82" rx="16" fill="#ff5fa2" stroke="#1e1b2e" stroke-width="3" />
+              <polygon points="-24,-170 0,-150 -14,-140 -34,-156" fill="#fff0f6" stroke="#1e1b2e" stroke-width="2.5" />
+              <polygon points="24,-170 0,-150 14,-140 34,-156" fill="#fff0f6" stroke="#1e1b2e" stroke-width="2.5" />
+              <line x1="0" y1="-150" x2="0" y2="-88" stroke="#c92a6d" stroke-width="3" />
+              <polygon points="-26,-126 -23,-119 -16,-119 -22,-114 -19,-107 -26,-111 -33,-107 -30,-114 -36,-119 -29,-119" fill="#ffd93b" />
+              <polygon points="26,-126 29,-119 36,-119 30,-114 33,-107 26,-111 19,-107 22,-114 16,-119 23,-119" fill="#ffd93b" />
+              <path d="M-48 -156L-80 -122M48 -156L80 -122" stroke="#ff5fa2" stroke-width="12" stroke-linecap="round" />
+              <circle cx="-82" cy="-120" r="8" fill="#f7c59f" />
+              <circle cx="82" cy="-120" r="8" fill="#f7c59f" />
+              <g fill="#dfb872" stroke="#1e1b2e" stroke-width="3">
+                <circle cx="-54" cy="-255" r="23" /><circle cx="54" cy="-255" r="23" />
+                <circle cx="-58" cy="-222" r="21" /><circle cx="58" cy="-222" r="21" />
+                <circle cx="-48" cy="-194" r="17" /><circle cx="48" cy="-194" r="17" />
+                <circle cx="-44" cy="-288" r="22" /><circle cx="44" cy="-288" r="22" />
+              </g>
+              <circle cx="0" cy="-246" r="52" fill="#f7c59f" stroke="#1e1b2e" stroke-width="3" />
+              <ellipse cx="-30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65" />
+              <ellipse cx="30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65" />
+              <path d="M-50 -264Q-26 -306 0 -288Q26 -306 50 -264Q26 -284 0 -274Q-26 -284 -50 -264Z" fill="#dfb872" stroke="#1e1b2e" stroke-width="3" />
+              <g class="blink">
+                <circle cx="-20" cy="-248" r="13.5" fill="#fff" stroke="#1e1b2e" stroke-width="3" />
+                <circle cx="20" cy="-248" r="13.5" fill="#fff" stroke="#1e1b2e" stroke-width="3" />
+                <circle cx="-19" cy="-247" r="7.5" fill="#6b3e1e" />
+                <circle cx="21" cy="-247" r="7.5" fill="#6b3e1e" />
+                <circle cx="-21" cy="-250" r="2.8" fill="#fff" />
+                <circle cx="19" cy="-250" r="2.8" fill="#fff" />
+              </g>
+              <g id="mBrows" stroke="#5a3818" stroke-width="3.5" stroke-linecap="round">
+                <path d="M-33 -267Q-20 -273 -9 -267" />
+                <path d="M9 -267Q20 -273 33 -267" />
+              </g>
+              <g id="mMouth">
+                <path id="mPath" d="M-17 -219Q0 -205 17 -219" fill="none" stroke="#1e1b2e" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <g transform="translate(14,-295) rotate(14)">
+                <polygon points="-24,0 24,0 0,-56" fill="#ff5fa2" stroke="#1e1b2e" stroke-width="2.5" />
+                <path d="M-17 -16L17 -16M-10 -34L10 -34" stroke="#ffd93b" stroke-width="5" />
+                <circle cx="0" cy="-60" r="8" fill="#fff" stroke="#1e1b2e" stroke-width="2" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Панель заданий / головоломок эпизода -->
+      <section id="epPanel" class="ep-panel" hidden></section>
+
+      <!-- Диалоговое окно -->
+      <section id="dlg" class="dlg" hidden>
+        <div class="dlg-head">
+          <span id="dlgWho" class="dlg-who">Персонаж</span>
+          <span id="dlgMood" class="dlg-mood">Эмоция</span>
+        </div>
+        <p id="dlgText" class="dlg-text"></p>
+        <div id="dlgChoices" class="dlg-choices" hidden></div>
+        <div class="dlg-foot">
+          <button id="dlgNext" class="btn-primary sm">Далее</button>
+        </div>
+      </section>
+
+      <!-- Вспышка перехода и системные статусы -->
+      <div id="portalFlash" class="portal-flash" hidden>
+        <div id="portalBadge" class="portal-badge">WORLD 02 — THE TROLL WORLD</div>
+        <div id="nextHintBanner" class="next-hint" hidden></div>
+      </div>
+
+      <div id="fadeScreen" class="fade-screen"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <!-- Финальный экран главы 27 -->
+    <section id="end" class="end-screen" hidden>
+      <div class="end-card">
+        <div class="end-badge">CHAPTER 27 COMPLETED</div>
+        <h2>THE MUSIC HAS RETURNED</h2>
+        <p class="end-sub">
+          Поп-деревня снова поёт и сияет красками, Ярик отправился домой, а межпространственное устройство зафиксировало новый маршрут.
+        </p>
+        <div class="end-next-label">NEXT: CHAPTER 28 — WANDER OVER YONDER</div>
+        <div class="end-actions">
+          <button id="bNext" class="btn-primary">Продолжить (Глава 28)</button>
+          <button id="bAgain" class="btn-ghost">Пройти главу заново</button>
+          <button id="bMenu" class="btn-ghost">В главное меню</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Глава 1. Странный сигнал</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="world">
+  <div class="panel">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Комната Мати">
+      <defs>
+        <radialGradient id="lg"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+        <radialGradient id="tvg"><stop offset="0" stop-color="#9fe8ff" stop-opacity=".55"/><stop offset="1" stop-color="#9fe8ff" stop-opacity="0"/></radialGradient>
+        <clipPath id="scr"><rect x="570" y="250" width="460" height="340" rx="16"/></clipPath>
+        <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.5" fill="#000" opacity=".22"/></pattern>
+      </defs>
+      <rect width="1600" height="900" fill="#3c6f7d"/>
+      <g fill="#33636f"><rect x="0" y="0" width="1600" height="560"/></g>
+      <g stroke="#4a8291" stroke-width="10" opacity=".5"><path d="M80 0V560M240 0V560M400 0V560M560 0V560M720 0V560M880 0V560M1040 0V560M1200 0V560M1360 0V560M1520 0V560"/></g>
+      <rect y="560" width="1600" height="340" fill="#8a5a34"/>
+      <g stroke="#6e4524" stroke-width="3"><path d="M0 620H1600M0 690H1600M0 770H1600M0 860H1600M200 560V900M600 600V900M1000 560V900M1400 620V900"/></g>
+      <rect y="540" width="1600" height="26" fill="#f2e6cf"/>
+      <ellipse cx="800" cy="800" rx="520" ry="70" fill="#b8383f"/><ellipse cx="800" cy="800" rx="440" ry="54" fill="none" stroke="#f2d27a" stroke-width="6" stroke-dasharray="14 10"/>
+
+      <!-- гирлянда -->
+      <path d="M0 70 Q250 180 520 90 T1060 100 T1600 70" stroke="#244f2c" stroke-width="5" fill="none"/>
+      <g class="lights"><circle class="tw" cx="120" cy="130" r="12" fill="#ff5470"/><circle class="tw d1" cx="300" cy="150" r="12" fill="#ffe14d"/><circle class="tw d2" cx="480" cy="105" r="12" fill="#5cc8ff"/><circle class="tw" cx="680" cy="125" r="12" fill="#ff9a3c"/><circle class="tw d1" cx="880" cy="125" r="12" fill="#ff5470"/><circle class="tw d2" cx="1080" cy="105" r="12" fill="#ffe14d"/><circle class="tw" cx="1280" cy="110" r="12" fill="#5cc8ff"/><circle class="tw d1" cx="1480" cy="100" r="12" fill="#ff9a3c"/></g>
+
+      <!-- ёлка -->
+      <g transform="translate(240 800)">
+        <rect x="-18" y="-80" width="36" height="80" fill="#6b4019"/>
+        <polygon points="0,-560 -120,-390 120,-390" fill="#1f7a43"/><polygon points="0,-470 -160,-260 160,-260" fill="#26904f"/><polygon points="0,-360 -205,-110 205,-110" fill="#2ea85a"/>
+        <path d="M-100 -392Q-30 -360 20 -395T115 -392M-140 -262Q-50 -230 10 -265T150 -262M-185 -112Q-70 -80 10 -115T195 -112" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85"/>
+        <g class="lights"><circle class="tw" cx="-30" cy="-430" r="10" fill="#ff5470"/><circle class="tw d1" cx="50" cy="-320" r="10" fill="#ffe14d"/><circle class="tw d2" cx="-90" cy="-290" r="10" fill="#5cc8ff"/><circle class="tw" cx="100" cy="-200" r="10" fill="#ff9a3c"/><circle class="tw d1" cx="-40" cy="-190" r="10" fill="#ff5470"/><circle class="tw d2" cx="-150" cy="-150" r="10" fill="#ffe14d"/><circle class="tw" cx="160" cy="-140" r="10" fill="#5cc8ff"/></g>
+        <circle cx="30" cy="-250" r="14" fill="#e5484d"/><circle cx="-70" cy="-360" r="12" fill="#ffd93b"/><circle cx="-10" cy="-150" r="14" fill="#a855f7"/>
+        <polygon class="tw" points="0,-615 14,-580 52,-580 22,-558 34,-520 0,-542 -34,-520 -22,-558 -52,-580 -14,-580" fill="#ffd93b"/>
+        <circle cx="0" cy="-580" r="90" fill="url(#lg)"/>
+        <rect x="-170" y="-60" width="80" height="62" rx="6" fill="#e5484d"/><rect x="-136" y="-60" width="12" height="62" fill="#ffe14d"/>
+        <rect x="100" y="-48" width="90" height="50" rx="6" fill="#3b82f6"/><rect x="140" y="-48" width="10" height="50" fill="#fff"/>
+        <rect x="-60" y="-40" width="60" height="42" rx="6" fill="#a855f7"/><rect x="-34" y="-40" width="9" height="42" fill="#ffe14d"/>
+      </g>
+
+      <!-- телевизор -->
+      <rect x="500" y="640" width="600" height="150" rx="14" fill="#6b4019"/><rect x="500" y="640" width="600" height="18" rx="9" fill="#8a5a2b"/>
+      <rect x="520" y="660" width="260" height="110" rx="8" fill="#5a3512"/><rect x="820" y="660" width="260" height="110" rx="8" fill="#5a3512"/>
+      <rect x="760" y="610" width="80" height="34" fill="#222"/>
+      <rect x="538" y="218" width="524" height="404" rx="28" fill="#1b1c22"/><rect x="552" y="232" width="496" height="376" rx="20" fill="#0c0d10"/>
+      <circle id="tvglow" cx="800" cy="420" r="520" fill="url(#tvg)" opacity="0"/>
+      <g clip-path="url(#scr)">
+        <rect x="570" y="250" width="460" height="340" fill="#05161d"/>
+        <g id="bob" opacity="0" transform="translate(800 600)">
+          <rect x="-70" y="-120" width="140" height="130" fill="#8b5a2b"/><rect x="-70" y="-150" width="140" height="34" fill="#fff"/><polygon points="0,-150 -11,-130 0,-86 11,-130" fill="#e5484d"/>
+          <rect x="-92" y="-345" width="184" height="200" rx="26" fill="#ffd93b"/>
+          <g fill="#e8b92a"><circle cx="-62" cy="-190" r="9"/><circle cx="64" cy="-176" r="7"/><circle cx="-68" cy="-300" r="7"/><circle cx="66" cy="-318" r="10"/></g>
+          <g class="blink"><circle cx="-32" cy="-270" r="30" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="32" cy="-270" r="30" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="-27" cy="-268" r="12" fill="#4aa3e0"/><circle cx="37" cy="-268" r="12" fill="#4aa3e0"/><circle cx="-26" cy="-268" r="6" fill="#111"/><circle cx="38" cy="-268" r="6" fill="#111"/></g>
+          <g id="brows" stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M-54 -308l-8 -12M-38 -310l-3 -14M-22 -308l3 -13"/><path d="M22 -308l-3 -13M38 -310l3 -14M54 -308l8 -12"/></g>
+          <ellipse cx="0" cy="-240" rx="10" ry="8" fill="#e8b92a"/><circle cx="-58" cy="-215" r="6" fill="#e8a02a"/><circle cx="58" cy="-215" r="6" fill="#e8a02a"/>
+          <g id="mouth"><path id="mpath" d="M-50 -222Q0 -170 50 -222Q0 -205 -50 -222Z" fill="#a8262c" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="-16" y="-214" width="14" height="16" fill="#fff" stroke="#222" stroke-width="2"/><rect x="2" y="-214" width="14" height="16" fill="#fff" stroke="#222" stroke-width="2"/></g>
+        </g>
+        <g id="strange" opacity="0"><rect x="570" y="250" width="460" height="340" fill="#2a3036"/><ellipse cx="700" cy="500" rx="60" ry="100" fill="#4b525a"/><circle cx="700" cy="470" r="18" fill="#2a3036"/><polygon points="900,520 840,520 870,400" fill="#3b4148"/><rect x="600" y="540" width="400" height="50" fill="#555d66"/><path d="M570 300H1030" stroke="#8a929b" stroke-width="3" stroke-dasharray="6 14"/></g>
+        <foreignObject x="570" y="250" width="460" height="340"><canvas id="noise" width="230" height="170" style="width:460px;height:340px;display:block"></canvas></foreignObject>
+        <text id="msg" x="800" y="430" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="23" fill="#aef6ff" opacity="0">МАТЯ... ТЫ МЕНЯ СЛЫШИШЬ?</text>
+        <rect x="570" y="250" width="460" height="340" fill="url(#lines)" pointer-events="none"/>
+      </g>
+      <rect x="570" y="250" width="460" height="340" rx="16" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="4"/>
+      <circle cx="1010" cy="625" r="6" fill="#ff4455"/>
+
+      <!-- кресло, лампа, рамки -->
+      <g><rect x="1230" y="560" width="250" height="210" rx="40" fill="#c43c3c"/><rect x="1200" y="640" width="60" height="130" rx="26" fill="#a82f2f"/><rect x="1450" y="640" width="60" height="130" rx="26" fill="#a82f2f"/><rect x="1260" y="660" width="190" height="90" rx="24" fill="#d65050"/></g>
+      <g><rect x="1130" y="420" width="10" height="360" fill="#3a2a1a"/><path d="M1085 420L1185 420L1160 340L1110 340Z" fill="#ffd77a"/><circle cx="1135" cy="430" r="150" fill="url(#lg)"/></g>
+      <g><rect x="1240" y="200" width="150" height="110" rx="6" fill="#f2e6cf"/><rect x="1252" y="212" width="126" height="86" fill="#8fd0e8"/><polygon points="1252,298 1300,250 1340,280 1360,260 1378,298" fill="#fff"/></g>
+      <path d="M1420 150L1490 150L1490 280Q1455 300 1420 280Z" fill="#e5484d"/><rect x="1415" y="140" width="80" height="20" fill="#fff"/>
+      <g><rect x="330" y="330" width="170" height="14" rx="4" fill="#6b4019"/>
+        <rect x="345" y="270" width="16" height="60" fill="#e5484d"/><rect x="363" y="282" width="14" height="48" fill="#3b82f6"/><rect x="379" y="262" width="18" height="68" fill="#ffd93b"/><rect x="399" y="290" width="14" height="40" fill="#a855f7"/>
+        <circle cx="460" cy="310" r="20" fill="#fff"/><circle cx="460" cy="285" r="13" fill="#fff"/><polygon points="460,282 478,288 460,291" fill="#ff9a3c"/><rect x="448" y="262" width="24" height="14" fill="#222"/></g>
+      <g><circle cx="1330" cy="140" r="44" fill="#f2e6cf" stroke="#6b4019" stroke-width="8"/><path d="M1330 140V112M1330 140L1350 150" stroke="#222" stroke-width="4" stroke-linecap="round"/></g>
+      <g><path d="M1160 170L1210 170L1210 215Q1210 245 1185 245Q1160 245 1160 215Z" fill="#fff"/><rect x="1160" y="160" width="50" height="16" fill="#e5484d"/></g>
+      <g transform="translate(1340 760)"><ellipse cx="0" cy="0" rx="42" ry="30" fill="#f0a54a"/><circle cx="-36" cy="-24" r="22" fill="#f0a54a"/><polygon points="-52,-40 -46,-58 -38,-42" fill="#f0a54a"/><polygon points="-30,-42 -22,-56 -20,-38" fill="#f0a54a"/><circle cx="-42" cy="-26" r="3" fill="#222"/><circle cx="-30" cy="-26" r="3" fill="#222"/><path d="M40 0Q75 -10 70 -40" stroke="#f0a54a" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+      <g fill="#ffd93b"><circle cx="30" cy="220" r="5" class="tw"/><circle cx="90" cy="300" r="4" class="tw d1"/><circle cx="1560" cy="300" r="5" class="tw d2"/></g>
+      <path d="M0 0H1600V900H0Z" fill="#000" opacity=".12" pointer-events="none"/>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Окно">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1c4a"/><stop offset=".7" stop-color="#3a3f8a"/><stop offset="1" stop-color="#e99a7a"/></linearGradient>
+        <clipPath id="glass"><rect x="450" y="130" width="700" height="560"/></clipPath>
+        <radialGradient id="lg2"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1600" height="900" fill="#33636f"/>
+      <rect y="560" width="1600" height="340" fill="#8a5a34"/><rect y="540" width="1600" height="26" fill="#f2e6cf"/>
+      <rect x="450" y="130" width="700" height="560" fill="url(#sky)"/>
+      <g clip-path="url(#glass)">
+        <g fill="#fff" opacity=".9"><circle cx="520" cy="190" r="2"/><circle cx="700" cy="230" r="2"/><circle cx="900" cy="170" r="2"/><circle cx="1080" cy="260" r="2"/><circle cx="780" cy="160" r="3"/></g>
+        <path d="M450 540L450 470L520 470L560 410L610 470L700 470L700 420L760 380L820 420L820 480L930 480L970 430L1030 480L1150 480L1150 690L450 690Z" fill="#26305f"/>
+        <g fill="#ffd36b"><rect x="480" y="500" width="22" height="26"/><rect x="580" y="500" width="22" height="26"/><rect x="730" y="440" width="22" height="26"/><rect x="990" y="500" width="22" height="26"/><rect x="1080" y="510" width="22" height="26"/><rect x="860" y="510" width="22" height="26"/></g>
+        <path d="M450 600Q700 560 900 600T1150 590V690H450Z" fill="#f4f8ff"/>
+        <g><rect x="580" y="480" width="8" height="140" fill="#222"/><circle cx="584" cy="478" r="70" fill="url(#lg2)"/><rect x="1000" y="470" width="8" height="150" fill="#222"/><circle cx="1004" cy="468" r="70" fill="url(#lg2)"/></g>
+        <circle cx="1040" cy="210" r="34" fill="#fff8d6"/><circle cx="1054" cy="200" r="30" fill="#2a3a7a" opacity=".35"/>
+        <g class="tw" stroke="#ffd36b" stroke-width="3" stroke-linecap="round"><path d="M700 250V220M700 250V280M700 250H670M700 250H730M679 229L721 271M721 229L679 271"/></g>
+        <g class="tw d2" stroke="#ff7fb0" stroke-width="3" stroke-linecap="round"><path d="M930 300V280M930 300V320M930 300H910M930 300H950"/></g>
+        <g transform="translate(760 620)"><ellipse cx="0" cy="-20" rx="34" ry="30" fill="#fff"/><circle cx="0" cy="-62" r="22" fill="#fff"/><rect x="-16" y="-96" width="32" height="18" fill="#222"/><polygon points="0,-62 22,-57 0,-54" fill="#ff9a3c"/><circle cx="-7" cy="-68" r="2.5" fill="#222"/><circle cx="7" cy="-68" r="2.5" fill="#222"/><rect x="-20" y="-48" width="40" height="7" fill="#e5484d"/></g>
+        <g transform="translate(880 625)"><polygon points="0,-90 -28,-30 28,-30" fill="#1f7a43"/><polygon points="0,-60 -38,0 38,0" fill="#26904f"/><circle class="tw" cx="-8" cy="-45" r="4" fill="#ff5470"/><circle class="tw d1" cx="12" cy="-14" r="4" fill="#ffe14d"/></g>
+        <g id="snow"></g>
+        <polygon points="470,130 700,130 450,420 450,300" fill="#fff" opacity=".10"/><polygon points="800,130 900,130 450,690 450,640" fill="#fff" opacity=".06"/><ellipse cx="1010" cy="400" rx="60" ry="90" fill="#ffd77a" opacity=".14"/>
+      </g>
+      <rect x="440" y="120" width="720" height="580" fill="none" stroke="#f6f1e6" stroke-width="22"/><path d="M800 130V690M450 410H1150" stroke="#f6f1e6" stroke-width="14"/>
+      <rect x="420" y="690" width="760" height="28" rx="6" fill="#f6f1e6"/>
+      <path d="M300 100H450V690Q380 600 300 690Z" fill="#c43c3c"/><path d="M1300 100H1150V690Q1220 600 1300 690Z" fill="#c43c3c"/><rect x="280" y="86" width="1040" height="18" rx="9" fill="#6b4019"/>
+      <g><rect x="620" y="650" width="22" height="40" fill="#fff"/><path d="M631 622q-8 14 0 26q8-12 0-26" fill="#ffb347" class="tw"/></g>
+    </svg>
+  </div>
+</div>
+
+<div id="vig"></div>
+<div id="cap"></div>
+<div id="hud" hidden>
+  <div class="hint">Настрой телевизор: тяни ручку, пока шум не стихнет</div>
+  <div class="freq" id="freq">90.0 МГц</div>
+  <div id="track"><div id="ticks"></div><div id="knob"></div></div>
+  <div class="meter"><i id="m1"></i><i id="m2"></i><i id="m3"></i><i id="m4"></i><i id="m5"></i><i id="m6"></i></div>
+</div>
+<div id="choices" hidden><button class="act" data-c="1">Да</button><button class="act" data-c="2">Да</button></div>
+<div id="dlg" hidden><div id="who"></div><p id="txt"></p><span id="nx">▶</span></div>
+
+<div id="menu" class="ov">
+  <div class="box">
+    <h1>Матя и потерянный<br>Новый год</h1><h2>Глава 1. Странный сигнал</h2>
+    <button class="act" id="bStart">Начать</button>
+    <button class="act ghost" id="bNew" hidden>Начать заново</button>
+    <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+    <label><input type="checkbox" id="oSnd" checked> Звук</label>
+  </div>
+</div>
+<div id="end" class="ov" hidden>
+  <div class="box"><h1 class="fin">ГЛАВА 1<br>ЗАВЕРШЕНА</h1><p>Что случилось с Новым годом? Ответ ждёт в Бикини Боттом.</p>
+    <button class="act" id="bNext">Глава 2</button><button class="act ghost" id="bAgain">Пройти заново</button></div>
+</div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

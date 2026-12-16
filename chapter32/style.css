@@ -1,0 +1,124 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0b18;touch-action:none}
+body{font-family:Nunito,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+body.no-anim *{animation:none!important;transition:none!important}
+[hidden]{display:none!important}
+
+#hud{
+  position:fixed;top:0;left:0;right:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;
+  align-items:flex-start;padding:8px 10px;pointer-events:none;
+  background:linear-gradient(rgba(0,0,0,.55),transparent);
+  font-family:"Press Start 2P",monospace;font-size:clamp(7px,1.7vw,10px);
+}
+.mp{
+  width:44px;height:44px;border-radius:10px;border:3px solid #ff7fb0;
+  background:
+    radial-gradient(circle at 35% 40%,#fff 3px,transparent 4px),
+    radial-gradient(circle at 65% 40%,#fff 3px,transparent 4px),
+    radial-gradient(circle at 35% 40%,#5d4037 1.5px,transparent 2.5px),
+    radial-gradient(circle at 65% 40%,#5d4037 1.5px,transparent 2.5px),
+    linear-gradient(#c9a66b 0 40%,#ff4d9a 40%);
+}
+#session{color:#7ecbff;line-height:1.4}
+#epLabel{color:#ffe566;background:rgba(0,0,0,.4);padding:4px 8px;border-radius:6px}
+#goal{margin-left:auto;color:#fff;max-width:45%;text-align:right}
+#modeTag{color:#69f0ae;background:rgba(0,40,20,.5);padding:4px 8px;border-radius:6px;border:1px solid #69f0ae}
+
+#gameWrap{position:fixed;inset:0;z-index:5;background:#0b0b18}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* Matya sprite overlaid on canvas position */
+#matyaSprite{
+  position:absolute;width:52px;height:64px;z-index:8;pointer-events:none;
+  transform:translate(-50%,-100%);filter:drop-shadow(0 3px 0 rgba(0,0,0,.45));
+}
+.ms-hat{
+  position:absolute;left:11px;top:0;width:30px;height:12px;z-index:3;
+  background:repeating-linear-gradient(90deg,#e53935 0 7px,#fff 7px 14px);
+  border:2px solid #000;border-radius:3px 3px 0 0;
+}
+.ms-hat::after{content:"";position:absolute;top:-6px;left:10px;width:8px;height:8px;background:#ffd54f;border:2px solid #000;border-radius:50%}
+.ms-hair{
+  position:absolute;left:4px;top:8px;width:44px;height:26px;background:#c9a66b;
+  border:3px solid #000;border-radius:50% 50% 40% 40%;z-index:1;
+}
+.ms-face{
+  position:absolute;left:12px;top:18px;width:28px;height:22px;background:#f5d0b0;
+  border:2px solid #000;border-radius:40%;z-index:2;
+}
+.ms-face .e{position:absolute;top:5px;width:7px;height:8px;background:#fff;border:1.5px solid #000;border-radius:50%}
+.ms-face .e.l{left:3px}.ms-face .e.r{right:3px}
+.ms-face .e::after{content:"";position:absolute;left:1.5px;top:2px;width:3px;height:4px;background:#5d4037;border-radius:50%}
+.ms-face .m{position:absolute;bottom:2px;left:8px;width:12px;height:4px;border-bottom:2px solid #8d6e63;border-radius:0 0 50% 50%}
+.ms-body{
+  position:absolute;left:8px;top:36px;width:36px;height:20px;background:#ff4d9a;
+  border:3px solid #000;border-radius:8px;z-index:1;
+}
+.ms-star{position:absolute;width:8px;height:8px;background:#ffd54f;border:1.5px solid #000;z-index:2;
+  clip-path:polygon(50% 0%,61% 35%,100% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,0% 35%,39% 35%)}
+.ms-star.a{left:12px;top:40px}.ms-star.b{right:12px;top:44px}
+
+/* Mode silhouettes — keep Matya face, change body frame */
+.matya-spr.mode-ship .ms-body{
+  width:48px;left:2px;border-radius:6px 20px 20px 6px;
+  background:linear-gradient(90deg,#ff4d9a,#7c4dff);
+}
+.matya-spr.mode-ball .ms-body{
+  width:40px;height:40px;left:6px;top:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff7fb0,#ff4d9a);
+}
+.matya-spr.mode-ball .ms-hat,.matya-spr.mode-ball .ms-hair{transform:scale(.85);transform-origin:top center}
+.matya-spr.mode-ufo .ms-body{
+  width:44px;height:14px;left:4px;top:42px;border-radius:50%;
+  background:linear-gradient(#b39ddb,#7c4dff);box-shadow:0 -10px 0 4px #ff4d9a;
+}
+.matya-spr.flip{transform:translate(-50%,-100%) scaleY(-1)}
+.matya-spr.walk .ms-body{animation:bob .22s ease-in-out infinite}
+.matya-spr.jump .ms-body{transform:translateY(-2px) rotate(-6deg)}
+.matya-spr.happy .ms-face .m{border-bottom-width:3px;width:14px;left:7px}
+.matya-spr.scared .ms-face .e{height:10px}
+@keyframes bob{50%{transform:translateY(-2px)}}
+
+#touchJump{
+  position:fixed;inset:0;z-index:12;background:transparent;
+}
+#hintBar{
+  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+  padding:8px 14px;background:rgba(0,0,0,.7);border:2px solid #7c4dff;border-radius:10px;
+  font-family:"Press Start 2P",monospace;font-size:9px;color:#e1bee7;z-index:14;
+  max-width:92vw;text-align:center;line-height:1.5;
+}
+
+.ov{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(5,0,20,.88);z-index:40}
+.box{
+  text-align:center;padding:24px 20px;border-radius:14px;background:#1a1040;border:4px solid #7c4dff;
+  max-width:94vw;width:400px;display:flex;flex-direction:column;gap:12px;
+}
+.box h1{margin:0;font-size:clamp(1.2rem,4.5vw,1.7rem);line-height:1.15;color:#e8eaf6}
+.box h2{margin:0;color:#ffe566;font-size:1rem}
+.sub{font-family:"Press Start 2P",monospace;font-size:8px;color:#b39ddb;line-height:1.5}
+.fin{animation:glow 1.4s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 14px #7c4dff}}
+.act{
+  font:inherit;font-weight:900;font-size:1.05rem;color:#fff;background:#7c4dff;border:0;
+  border-radius:12px;padding:.7em 1em;cursor:pointer;box-shadow:0 4px 0 #4527a0;
+}
+.act.ghost{background:#5c6bc0;box-shadow:0 4px 0 #3949ab}
+label{font-weight:800;display:flex;align-items:center;gap:8px;justify-content:center;cursor:pointer}
+
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:30;display:grid;place-items:center;padding:16px}
+.panel{
+  background:#1a1040;border:4px solid #7c4dff;border-radius:12px;padding:18px;
+  max-width:min(420px,94vw);width:100%;font-weight:800;line-height:1.5;color:#e8eaf6;
+}
+.panel h3{margin:0 0 10px;color:#ffe566;font-family:"Press Start 2P",monospace;font-size:11px}
+.panel .act{width:100%;margin-top:10px}
+
+#toast{
+  position:fixed;left:50%;top:14%;transform:translateX(-50%);padding:.6em 1em;
+  background:#fff;color:#1a1040;border-radius:10px;font-weight:900;opacity:0;
+  pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:35;transition:opacity .7s}
+#fade.on{opacity:1;pointer-events:auto}

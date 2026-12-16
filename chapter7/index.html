@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Глава 7 — Город забытых вещей</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-app" class="game-app" data-scene="intro">
+    <!-- Мягкий слой частиц и атмосферы -->
+    <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
+    <div id="twist-vignette" class="twist-vignette" aria-hidden="true"></div>
+
+    <!-- Верхняя компактная панель -->
+    <header class="top-hud">
+      <div class="hud-title-wrap">
+        <span class="hud-chapter">ГЛАВА 7</span>
+        <span id="hud-stage-label" class="hud-stage">Финал главы 6</span>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-sound-toggle" type="button" class="hud-btn" aria-label="Переключить звук">Звук: ВКЛ</button>
+        <button id="btn-exit-chapter" type="button" class="hud-btn hud-btn-muted" aria-label="Вернуться в меню">Меню</button>
+      </div>
+    </header>
+
+    <!-- СЦЕНА 1: Прибытие и портал -->
+    <section id="scene-intro" class="scene scene-active" aria-label="Прибытие в город">
+      <div class="portal-stage">
+        <div class="portal-ring portal-ring-outer"></div>
+        <div class="portal-ring portal-ring-inner"></div>
+        <div class="portal-core"></div>
+
+        <button id="golden-card-btn" type="button" class="golden-card" aria-label="Активировать золотую карточку">
+          <span class="golden-card-shine"></span>
+          <span class="golden-card-label">ЗОЛОТАЯ КАРТОЧКА</span>
+          <span class="golden-card-text">СЛЕДУЮЩАЯ ОСТАНОВКА — ГОРОД ЗАБЫТЫХ ВЕЩЕЙ</span>
+          <span class="golden-card-hint">Нажми, чтобы активировать</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 2: Город забытых вещей -->
+    <section id="scene-city" class="scene" aria-label="Город забытых вещей">
+      <div class="city-skyline">
+        <div class="floating-prop prop-clock-1" title="Парящие часы"></div>
+        <div class="floating-prop prop-photo-1" title="Старая фотография"></div>
+        <div class="floating-prop prop-clock-2"></div>
+        <div class="floating-prop prop-photo-2"></div>
+
+        <div class="city-buildings">
+          <div class="building b-left">
+            <span class="neon-sign">БЮРО НАХОДОК</span>
+          </div>
+          <div class="building b-center">
+            <span class="neon-sign neon-warm">АРХИВ СНОВ</span>
+          </div>
+          <div class="building b-right">
+            <span class="neon-sign">ПОТЕРЯННОЕ</span>
+          </div>
+        </div>
+
+        <div class="street- clutter-layer">
+          <div class="street-item item-toy"></div>
+          <div class="street-item item-book"></div>
+          <div class="street-item item-horn"></div>
+          <div class="street-item item-box-a"></div>
+          <div class="street-item item-box-b"></div>
+        </div>
+      </div>
+
+      <div class="scene-action-bar">
+        <button id="btn-to-minigame1" type="button" class="primary-btn hidden">Войти в Бюро потерянных вещей</button>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 3: Мини-игра №1 — Бюро потерянных вещей -->
+    <section id="scene-minigame1" class="scene" aria-label="Бюро потерянных вещей">
+      <div id="bureau-lamp-glow" class="bureau-lamp-glow"></div>
+      <div class="minigame-header">
+        <h2>Бюро потерянных вещей</h2>
+        <p class="minigame-sub">Перетащи предмет в категорию или выбери предмет и нажми кнопку категории</p>
+        <div class="counter-pill">
+          Рассортировано: <strong id="mg1-counter">0</strong> / <strong id="mg1-total">6</strong>
+        </div>
+      </div>
+
+      <div id="mg1-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+      <div class="bureau-layout">
+        <div class="table-surface">
+          <div class="table-label">Стол находок</div>
+          <div id="mg1-items-pool" class="items-pool"></div>
+        </div>
+
+        <div class="categories-grid" id="mg1-categories">
+          <button type="button" class="category-box" data-category="memories">
+            <span class="cat-title">Воспоминания</span>
+            <span class="cat-slots" data-cat-slots="memories"></span>
+          </button>
+          <button type="button" class="category-box" data-category="music">
+            <span class="cat-title">Музыка</span>
+            <span class="cat-slots" data-cat-slots="music"></span>
+          </button>
+          <button type="button" class="category-box" data-category="toys">
+            <span class="cat-title">Игрушки</span>
+            <span class="cat-slots" data-cat-slots="toys"></span>
+          </button>
+          <button type="button" class="category-box" data-category="misc">
+            <span class="cat-title">Разное</span>
+            <span class="cat-slots" data-cat-slots="misc"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scene-action-bar">
+        <button id="btn-after-mg1" type="button" class="primary-btn hidden">Продолжить прогулку по городу</button>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 4: Мини-игра №2 — Верни владельцу -->
+    <section id="scene-minigame2" class="scene" aria-label="Верни владельцу">
+      <div class="minigame-header">
+        <h2>Верни владельцу</h2>
+        <p class="minigame-sub">Выбери предмет и подходящего жителя по его описанию и внешнему виду</p>
+        <div class="counter-pill">
+          Возвращено вещей: <strong id="mg2-counter">0</strong> / <strong id="mg2-total">4</strong>
+        </div>
+      </div>
+
+      <div id="mg2-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+      <div class="return-layout">
+        <div class="lost-items-column">
+          <div class="column-title">Забытые вещи</div>
+          <div id="mg2-items-list" class="lost-items-list"></div>
+        </div>
+
+        <div class="owners-column">
+          <div class="column-title">Жители города</div>
+          <div id="mg2-owners-list" class="owners-grid"></div>
+        </div>
+      </div>
+
+      <div class="scene-action-bar">
+        <button id="btn-after-mg2" type="button" class="primary-btn hidden">Пройти на центральную улицу</button>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 5: Мини-игра №3 — Восстанови улицу -->
+    <section id="scene-minigame3" class="scene" aria-label="Восстанови улицу">
+      <div class="minigame-header">
+        <h2>Восстанови улицу</h2>
+        <p class="minigame-sub">Перетащи предметы на места или выбери предмет и нажми на нужное место на улице</p>
+        <div class="counter-pill">
+          Восстановлено элементов: <strong id="mg3-counter">0</strong> / <strong id="mg3-total">5</strong>
+        </div>
+      </div>
+
+      <div id="mg3-feedback" class="feedback-banner" role="status" aria-live="polite"></div>
+
+      <div id="street-canvas" class="street-canvas">
+        <div class="street-lights-layer"></div>
+        <div class="street-signs-layer">
+          <span class="street-sign">ПЛОЩАДЬ ВРЕМЕНИ</span>
+          <span class="street-sign">ЗИМНИЙ СВЕТ</span>
+        </div>
+
+        <!-- Зоны размещения на улице -->
+        <button type="button" class="street-spot spot-tower" data-spot="clock">
+          <span class="spot-badge">Башня: часы</span>
+          <span class="spot-placed"></span>
+        </button>
+
+        <button type="button" class="street-spot spot-garland" data-spot="garland">
+          <span class="spot-badge">Фасад: гирлянда</span>
+          <span class="spot-placed"></span>
+        </button>
+
+        <button type="button" class="street-spot spot-stage" data-spot="instrument">
+          <span class="spot-badge">Сцена: инструмент</span>
+          <span class="spot-placed"></span>
+        </button>
+
+        <button type="button" class="street-spot spot-stand" data-spot="photos">
+          <span class="spot-badge">Стенд: фотографии</span>
+          <span class="spot-placed"></span>
+        </button>
+
+        <button type="button" class="street-spot spot-ornaments" data-spot="ornaments">
+          <span class="spot-badge">Ёлка и арка: украшения</span>
+          <span class="spot-placed"></span>
+        </button>
+      </div>
+
+      <div id="mg3-tray" class="street-tray"></div>
+
+      <div class="scene-action-bar">
+        <button id="btn-after-mg3" type="button" class="primary-btn hidden">Осмотреть находки на улице</button>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 6: Сюжетный поворот «Чужое воспоминание» -->
+    <section id="scene-twist" class="scene" aria-label="Чужое воспоминание">
+      <div class="twist-stage">
+        <p class="twist-intro-note">Среди восстановленных вещей Матя замечает странный небольшой предмет — будто знакомый, но без прямых подсказок, чей он.</p>
+
+        <button id="mysterious-relic-btn" type="button" class="relic-button" aria-label="Осмотреть необычный предмет">
+          <span class="relic-svg-wrap"></span>
+          <span class="relic-label">Необычный предмет</span>
+        </button>
+
+        <div id="twist-echo-box" class="twist-echo-box hidden" aria-live="polite">
+          <p id="twist-line-1" class="twist-line"></p>
+          <p id="twist-line-2" class="twist-line"></p>
+        </div>
+      </div>
+
+      <div class="scene-action-bar">
+        <button id="btn-to-ending" type="button" class="primary-btn hidden">Дальше</button>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 7: Финал главы и переход -->
+    <section id="scene-ending" class="scene" aria-label="Финал главы 7">
+      <div id="ending-card-view" class="ending-card-view">
+        <div class="final-golden-card">
+          <div class="final-card-top">ЗОЛОТАЯ КАРТОЧКА</div>
+          <div class="final-card-text">СЛЕДУЮЩАЯ ОСТАНОВКА — МЕСТО, КОТОРОГО НЕ ДОЛЖНО СУЩЕСТВОВАТЬ</div>
+          <div class="final-card-symbol" aria-label="Странный символ из прошлых глав">
+            <svg viewBox="0 0 80 80" class="ancient-symbol-svg">
+              <circle cx="40" cy="40" r="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4" />
+              <polygon points="40,14 62,54 18,54" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <circle cx="40" cy="41" r="7" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <button id="btn-show-summary" type="button" class="primary-btn hidden">Завершить главу</button>
+      </div>
+
+      <div id="ending-summary-view" class="ending-summary-view hidden">
+        <div class="summary-card">
+          <p class="summary-kicker">ГЛАВА 7 ЗАВЕРШЕНА</p>
+          <h2 class="summary-title">ГОРОД ЗАБЫТЫХ ВЕЩЕЙ</h2>
+          <p class="summary-next-label">Следующая глава: «Место, которого не должно существовать»</p>
+          <p class="summary-tbc">ПРОДОЛЖЕНИЕ СЛЕДУЕТ…</p>
+          <div class="summary-actions">
+            <button id="btn-next-chapter" type="button" class="primary-btn">Перейти к главе 8</button>
+            <button id="btn-replay-ch7" type="button" class="secondary-btn">Пройти главу 7 заново</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Персонажи (SVG/CSS, без эмодзи) и диалоговое окно -->
+    <div id="cast-bar" class="cast-bar">
+      <!-- Матя -->
+      <div id="char-matya" class="char-unit" data-speaker="Матя">
+        <svg viewBox="0 0 90 110" class="char-svg" aria-hidden="true">
+          <circle cx="45" cy="42" r="22" fill="#f7c59f" stroke="#2c2338" stroke-width="3" />
+          <path d="M24 36 Q45 12 66 36 Q58 24 45 25 Q32 24 24 36 Z" fill="#5c3a78" />
+          <circle cx="37" cy="42" r="3.5" fill="#2c2338" />
+          <circle cx="53" cy="42" r="3.5" fill="#2c2338" />
+          <path d="M39 51 Q45 56 51 51" fill="none" stroke="#2c2338" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="27" y="64" width="36" height="32" rx="10" fill="#7c5cff" stroke="#2c2338" stroke-width="3" />
+        </svg>
+        <span class="char-name">Матя</span>
+      </div>
+
+      <!-- Губка Боб -->
+      <div id="char-spongebob" class="char-unit" data-speaker="Губка Боб">
+        <svg viewBox="0 0 90 110" class="char-svg" aria-hidden="true">
+          <rect x="20" y="18" width="50" height="54" rx="8" fill="#ffe047" stroke="#2c2338" stroke-width="3" />
+          <circle cx="33" cy="28" r="3" fill="#e6be22" />
+          <circle cx="58" cy="36" r="4" fill="#e6be22" />
+          <circle cx="28" cy="52" r="3.5" fill="#e6be22" />
+          <circle cx="38" cy="40" r="7" fill="#ffffff" stroke="#2c2338" stroke-width="2.5" />
+          <circle cx="52" cy="40" r="7" fill="#ffffff" stroke="#2c2338" stroke-width="2.5" />
+          <circle cx="39" cy="40" r="3" fill="#39a9ff" />
+          <circle cx="51" cy="40" r="3" fill="#39a9ff" />
+          <path d="M36 56 Q45 64 54 56" fill="none" stroke="#2c2338" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="20" y="72" width="50" height="12" fill="#ffffff" stroke="#2c2338" stroke-width="2.5" />
+          <rect x="20" y="84" width="50" height="14" rx="3" fill="#8b4d2b" stroke="#2c2338" stroke-width="2.5" />
+        </svg>
+        <span class="char-name">Губка Боб</span>
+      </div>
+
+      <!-- Патрик -->
+      <div id="char-patrick" class="char-unit" data-speaker="Патрик">
+        <svg viewBox="0 0 90 110" class="char-svg" aria-hidden="true">
+          <path d="M45 14 L56 42 L84 46 L62 64 L68 92 L45 77 L22 92 L28 64 L6 46 L34 42 Z"
+                fill="#ff8fab" stroke="#2c2338" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="39" cy="46" r="3" fill="#2c2338" />
+          <circle cx="51" cy="46" r="3" fill="#2c2338" />
+          <path d="M40 55 Q45 59 50 55" fill="none" stroke="#2c2338" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="27" y="74" width="36" height="16" rx="4" fill="#9be564" stroke="#2c2338" stroke-width="2.5" />
+        </svg>
+        <span class="char-name">Патрик</span>
+      </div>
+    </div>
+
+    <div id="dialogue-box" class="dialogue-box hidden" role="dialog" aria-label="Диалог">
+      <div id="dialogue-speaker" class="dialogue-speaker"></div>
+      <p id="dialogue-text" class="dialogue-text"></p>
+      <div class="dialogue-footer">
+        <span class="dialogue-hint">Нажми, чтобы продолжить</span>
+        <button id="btn-dialogue-next" type="button" class="dialogue-next-btn">Далее</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Слой перетаскивания для мыши и пальца -->
+  <div id="drag-ghost" class="drag-ghost hidden" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  font-family:Nunito,ui-rounded,"Segoe UI",sans-serif;
+  color:#f4f7f2;
+  background:#0e1b13;
+  user-select:none;-webkit-user-select:none;
+  touch-action:manipulation;
+}
+
+/* === Перспективная 3D-сцена школы Baldi's Basics Plus === */
+#schoolViewport{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+.p3d-stage{
+  position:relative;width:100%;height:100%;
+  background:#223026;overflow:hidden;
+  transition:filter .4s ease;
+}
+.p3d-stage.chase-alert{
+  box-shadow:inset 0 0 90px rgba(220,38,38,.45);
+}
+
+/* Потолок с объёмными светильниками и часами */
+.p3d-ceiling{
+  position:absolute;left:0;right:0;top:0;height:26%;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 110px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,transparent 2px 70px),
+    linear-gradient(180deg,#5a6156 0%,#7a8274 68%,#969e8f 100%);
+  border-bottom:3px solid #2b3329;
+  z-index:1;
+}
+.ceiling-lamps{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+  pointer-events:none;
+}
+.lamp-bar{
+  width:26%;height:12px;border-radius:6px;
+  background:linear-gradient(180deg,#ffffff,#e6fcf5);
+  border:2px solid #3b4238;
+  box-shadow:0 0 24px rgba(255,255,235,.75),0 6px 14px rgba(0,0,0,.25);
+}
+.lamp-bar:last-child{width:18%;height:9px;opacity:.88}
+
+.school-clock{
+  position:absolute;top:52px;left:50%;transform:translateX(-50%);
+  background:rgba(13,24,18,.94);border:2.5px solid #ffd43b;border-radius:999px;
+  padding:5px 14px;display:flex;align-items:center;gap:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,.42);cursor:pointer;z-index:5;
+  transition:transform .15s;
+}
+.school-clock:hover{transform:translateX(-50%) scale(1.04)}
+.clock-dot{width:8px;height:8px;border-radius:50%;background:#ff5252;box-shadow:0 0 8px #ff5252}
+.clock-face{font-family:"Press Start 2P",monospace;font-size:.78rem;color:#fff}
+.clock-tag{
+  background:#e03131;color:#fff;font-size:.66rem;font-weight:900;
+  padding:2px 7px;border-radius:999px;letter-spacing:.04em;
+}
+
+/* Перспективный плиточный пол */
+.p3d-floor{
+  position:absolute;left:0;right:0;bottom:0;height:36%;
+  background:linear-gradient(180deg,#6c624d 0%,#8d8066 38%,#ab9c7e 100%);
+  border-top:3px solid #3d372b;
+  overflow:hidden;z-index:1;
+}
+.floor-grid{
+  position:absolute;inset:-40% -25% 0;
+  background:
+    repeating-linear-gradient(90deg,rgba(45,38,26,.22) 0 3px,transparent 3px 96px),
+    repeating-linear-gradient(0deg,rgba(45,38,26,.22) 0 3px,transparent 3px 74px);
+  transform:perspective(420px) rotateX(62deg);
+  transform-origin:top center;
+}
+.floor-shadow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,0,0,.32),transparent 68%);
+  pointer-events:none;
+}
+
+/* Боковые стены коридора с трапециевидной перспективой и шкафчиками */
+.p3d-sidewall{
+  position:absolute;top:0;bottom:0;width:22%;z-index:2;
+  background:linear-gradient(180deg,#529936 0%,#69b846 58%,#3e7827 100%);
+  overflow:hidden;
+}
+.p3d-sidewall.left{
+  left:0;
+  clip-path:polygon(0 0,100% 24%,100% 72%,0 100%);
+  border-right:3px solid #234716;
+  box-shadow:inset -18px 0 30px rgba(0,0,0,.22);
+}
+.p3d-sidewall.right{
+  right:0;
+  clip-path:polygon(0 24%,100% 0,100% 100%,0 72%);
+  border-left:3px solid #234716;
+  box-shadow:inset 18px 0 30px rgba(0,0,0,.22);
+}
+.side-trim-top{
+  position:absolute;left:0;right:0;top:24%;height:10px;
+  background:#2d5c1c;opacity:.65;
+}
+.side-trim-bot{
+  position:absolute;left:0;right:0;bottom:26%;height:14px;
+  background:#284d1a;
+}
+.side-lockers{
+  position:absolute;left:12%;right:12%;top:34%;bottom:28%;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.s-locker{
+  background:linear-gradient(180deg,#3b6cb7,#274b82);
+  border:2.5px solid #182f54;border-radius:6px;position:relative;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.22);
+}
+.s-locker::before{
+  content:'';position:absolute;top:12%;left:22%;right:22%;height:12%;
+  background:repeating-linear-gradient(180deg,#182f54 0 2px,transparent 2px 5px);
+}
+.s-locker::after{
+  content:'';position:absolute;right:18%;top:48%;width:5px;height:12px;
+  border-radius:3px;background:#ffd43b;
+}
+
+/* Дальняя стена комнаты */
+.p3d-backwall{
+  position:absolute;left:21%;right:21%;top:23%;bottom:27%;z-index:3;
+  background:linear-gradient(180deg,#7bc950 0%,#63b03c 68%,#4a8c2b 100%);
+  border:4px solid #254a17;border-radius:10px;
+  display:flex;align-items:flex-end;justify-content:center;gap:26px;padding-bottom:0;
+  box-shadow:0 14px 36px rgba(0,0,0,.38),inset 0 0 36px rgba(0,0,0,.16);
+  transition:transform .24s cubic-bezier(.2,1.3,.4,1),background .35s ease,border-color .35s ease;
+  overflow:hidden;
+}
+.p3d-backwall.step-pulse{transform:scale(1.035)}
+.p3d-backwall.archive-room{
+  background:linear-gradient(180deg,#334e68 0%,#243b53 72%,#102a43 100%);
+  border-color:#7ce8ff;
+}
+.p3d-backwall.beyond-room{
+  background:linear-gradient(180deg,#1b263b 0%,#0d1b2a 100%);
+  border-color:#7ce8ff;
+}
+.wall-wainscot{
+  position:absolute;left:0;right:0;bottom:0;height:28%;
+  background:rgba(18,38,16,.24);border-top:2px solid rgba(18,38,16,.32);
+  pointer-events:none;
+}
+
+.wall-poster{
+  position:absolute;top:12%;left:6%;
+  padding:8px 13px;border-radius:10px;
+  background:#fff9db;border:2.5px solid #1e241b;
+  font-weight:900;font-size:.78rem;color:#1e241b;
+  transform:rotate(-2deg);box-shadow:0 4px 10px rgba(0,0,0,.22);
+}
+.poster-pin{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#e03131;margin-right:5px;vertical-align:middle;
+}
+.wall-sign{
+  position:absolute;top:12%;right:6%;
+  padding:8px 13px;border-radius:10px;
+  background:#ffd43b;border:2.5px solid #1e241b;
+  font-weight:900;font-size:.82rem;color:#862e9c;
+  box-shadow:0 4px 10px rgba(0,0,0,.22);
+}
+
+/* Школьная дверь со стеклом и табличкой */
+.p3d-door{
+  position:relative;width:132px;height:78%;max-height:220px;
+  background:linear-gradient(180deg,#8c5327,#663a19);
+  border:3.5px solid #2b180a;border-bottom:0;border-radius:12px 12px 0 0;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:14px 10px 14px;cursor:pointer;
+  box-shadow:0 0 0 4px rgba(0,0,0,.18),inset -10px 0 0 rgba(0,0,0,.2);
+  transition:transform .16s,filter .16s;
+}
+.p3d-door:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.p3d-door.locked{background:linear-gradient(180deg,#59361c,#3d2412)}
+.p3d-door::after{
+  content:'';position:absolute;right:14px;top:56%;
+  width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff3bf,#f59f00);
+  border:2px solid #2b180a;
+}
+.door-glass{
+  width:52%;height:34%;border-radius:7px;
+  background:linear-gradient(135deg,rgba(165,243,252,.45),rgba(30,58,138,.55));
+  border:2.5px solid #2b180a;
+}
+.door-label{
+  background:#ffffff;color:#111827;border:2px solid #1e241b;border-radius:8px;
+  padding:4px 9px;font-size:.74rem;font-weight:900;text-align:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+
+/* Окно в Эпизоде 5: нестабильная структура мультяшных миров */
+.outside-window{
+  position:relative;width:168px;height:66%;max-height:175px;margin-bottom:14px;
+  border:4px solid #1e241b;border-radius:12px;background:#0d1326;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;
+  cursor:pointer;box-shadow:0 0 26px rgba(124,232,255,.45);
+}
+.multiverse-glow{
+  position:absolute;inset:-25%;
+  background:conic-gradient(from 0deg,#ff5fa2,#ffd93b,#5ce1e6,#9775fa,#ff5fa2);
+  opacity:.88;animation:spinWorlds 6s linear infinite;
+}
+@keyframes spinWorlds{to{transform:rotate(360deg)}}
+.window-frame-cross{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 48%,#1e241b 48% 52%,transparent 52%),
+             linear-gradient(180deg,transparent 48%,#1e241b 48% 52%,transparent 52%);
+}
+.win-caption{
+  position:relative;z-index:2;background:#fff;color:#111;border-radius:7px;
+  border:2px solid #1e241b;padding:2px 8px;font-size:.72rem;font-weight:900;
+}
+
+/* Персонаж Балди (стоит на полу коридора) */
+.char-sprite{
+  position:absolute;bottom:23%;z-index:4;
+  transition:transform .38s cubic-bezier(.25,1.2,.4,1),left .45s ease,opacity .3s ease;
+  pointer-events:none;
+}
+.baldi-sprite{left:60%;transform:translateX(-50%) scale(1)}
+.baldi-sprite.walk-bob{animation:baldiBob .38s infinite alternate}
+@keyframes baldiBob{from{margin-bottom:0}to{margin-bottom:9px}}
+
+.baldi-shadow{
+  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  width:84px;height:14px;border-radius:50%;background:rgba(10,18,12,.38);
+}
+.baldi-head{
+  position:relative;width:72px;height:80px;margin:0 auto;
+  background:linear-gradient(180deg,#fbd0ae,#eab289);
+  border:3px solid #1e241b;border-radius:44% 44% 40% 40%;
+}
+.baldi-hair-tuft{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  width:16px;height:14px;background:#2b1d0e;border:2px solid #1e241b;
+  clip-path:polygon(15% 100%,48% 0,85% 100%);
+}
+.baldi-brow{position:absolute;top:22px;width:16px;height:4px;border-radius:2px;background:#1e241b}
+.baldi-brow.l{left:13px;transform:rotate(6deg)}
+.baldi-brow.r{right:13px;transform:rotate(-6deg)}
+.baldi-eye{
+  position:absolute;top:28px;width:13px;height:13px;
+  background:#fff;border:2px solid #1e241b;border-radius:50%;
+}
+.baldi-eye::after{
+  content:'';position:absolute;left:4px;top:4px;width:4.5px;height:4.5px;background:#1e241b;border-radius:50%;
+}
+.baldi-eye.l{left:14px}
+.baldi-eye.r{right:14px}
+.baldi-nose{
+  position:absolute;top:40px;left:50%;transform:translateX(-50%);
+  width:8px;height:11px;border-radius:4px;border-right:2.5px solid #b57b56;border-bottom:2px solid #b57b56;
+}
+.baldi-mouth{
+  position:absolute;bottom:13px;left:50%;transform:translateX(-50%);
+  width:24px;height:10px;border-bottom:3px solid #1e241b;border-radius:0 0 12px 12px;
+}
+.baldi-mouth.serious{
+  width:22px;height:4px;border-bottom:3px solid #1e241b;border-radius:0;
+}
+.baldi-torso{
+  position:relative;width:76px;height:74px;margin:-2px auto 0;
+  background:linear-gradient(180deg,#2fb344,#1b8a2e);
+  border:3px solid #1e241b;border-radius:14px 14px 6px 6px;
+}
+.baldi-arm{
+  position:absolute;top:6px;width:16px;height:52px;
+  background:#239e37;border:3px solid #1e241b;border-radius:8px;
+}
+.baldi-arm.l{left:-16px}
+.baldi-arm.r{right:-16px;transform:rotate(-22deg);transform-origin:top center;transition:transform .3s ease}
+.baldi-arm.r.wave{animation:baldiWave .45s ease-in-out infinite alternate}
+@keyframes baldiWave{from{transform:rotate(-135deg)}to{transform:rotate(-165deg)}}
+.baldi-ruler{
+  position:absolute;bottom:-16px;right:-2px;width:10px;height:68px;
+  background:linear-gradient(180deg,#ffe066,#e6a82e);border:2px solid #1e241b;border-radius:3px;
+}
+.baldi-legs{display:flex;justify-content:center;gap:10px}
+.baldi-leg{width:22px;height:48px;background:#2252c4;border:3px solid #1e241b;border-top:0}
+.baldi-shoes{display:flex;justify-content:center;gap:8px;margin-top:-2px}
+.baldi-shoe{width:26px;height:10px;background:#4a2e16;border:2.5px solid #1e241b;border-radius:8px 8px 3px 3px}
+
+/* Спрайт Мати: стоит ногами прямо на полу коридора (не летает) */
+#matyaCast{
+  position:fixed;left:22%;bottom:66px;width:160px;height:202px;
+  z-index:6;pointer-events:none;
+  transition:left .75s cubic-bezier(.3,1.2,.45,1);
+}
+.matya-stand{animation:matyaStand 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes matyaStand{50%{transform:scaleY(.975) translateY(2px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+
+/* Индикатор задачи и предметов (в едином аккуратном стиле) */
+.proximity-bar{
+  position:fixed;top:56px;left:12px;right:12px;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  pointer-events:none;
+}
+#proxLabel,#itemsBadge{
+  padding:6px 14px;border-radius:999px;
+  background:rgba(12,28,20,.92);color:#eefbf2;
+  border:2px solid #69db7c;font-weight:900;font-size:.82rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+#proxLabel.warn{background:rgba(66,42,8,.95);border-color:#ffd43b;color:#ffe066}
+
+/* Навигация от первого лица */
+.nav-pad{
+  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:8;
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+}
+.nav-btn{
+  font:inherit;font-weight:800;font-size:.86rem;padding:8px 14px;min-height:40px;border-radius:12px;
+  background:rgba(15,34,24,.94);color:#f4f7f2;border:2px solid #69db7c;
+  box-shadow:0 4px 0 #143620;cursor:pointer;
+  transition:transform .12s,background .15s;
+}
+.nav-btn:hover{transform:translateY(-1px);background:#1b432e}
+.nav-btn.primary{background:#2b8a3e;border-color:#ffd43b;color:#fff}
+.nav-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #143620}
+
+/* Верхний HUD */
+#hud{
+  position:fixed;top:12px;left:12px;right:12px;z-index:12;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  pointer-events:none;
+}
+#hud .badge,#hud #hudEp{
+  padding:6px 14px;border-radius:999px;
+  background:rgba(11,24,18,.94);color:#f4f7f2;
+  border:2px solid rgba(105,219,124,.88);font-weight:900;font-size:.82rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+#hud #hudEp{border-color:#ffd43b;color:#fff9db}
+.hud-exit{
+  pointer-events:auto;font:inherit;font-weight:900;font-size:.82rem;
+  padding:6px 14px;min-height:36px;border-radius:999px;
+  background:#2b8a3e;color:#fff;border:2px solid rgba(255,255,255,.5);cursor:pointer;
+}
+
+/* Системное уведомление */
+#sysNotify{
+  position:fixed;right:14px;top:98px;width:min(380px,92vw);z-index:14;
+  background:rgba(12,26,20,.96);color:#f4f7f2;
+  border:2px solid #69db7c;border-radius:16px;
+  box-shadow:0 12px 32px rgba(0,0,0,.45);padding:12px 14px;
+  animation:pop .32s cubic-bezier(.2,1.35,.4,1);
+}
+.sn-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.82rem;color:#8ce99a;margin-bottom:4px}
+.sn-dot{width:9px;height:9px;border-radius:50%;background:#69db7c;display:inline-block}
+.sn-close{margin-left:auto;background:transparent;border:0;color:#d3f9d8;font-weight:900;cursor:pointer;padding:2px 6px}
+.sn-body{font-size:.88rem;font-weight:700;line-height:1.38}
+
+/* Рабочая панель эпизодов */
+#epPanel{
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(700px,95vw);max-height:74vh;overflow-y:auto;z-index:16;
+  background:rgba(13,28,21,.97);color:#f4f7f2;
+  border:3.5px solid #69db7c;border-radius:22px;
+  box-shadow:0 16px 44px rgba(0,0,0,.58),0 0 26px rgba(105,219,124,.2);
+  padding:18px 20px;
+  animation:pop .34s cubic-bezier(.2,1.35,.4,1);
+}
+.ep-title{font-size:1.16rem;font-weight:900;margin-bottom:5px;color:#ffd43b}
+.ep-sub{font-size:.9rem;font-weight:700;margin-bottom:12px;color:#d3f9d8;line-height:1.4}
+.comp-screen{
+  background:#081219;color:#63e6be;border:2px solid #3bc9db;border-radius:14px;padding:12px 14px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86rem;line-height:1.55;
+  margin-bottom:12px;
+}
+.comp-screen .alert-line{color:#ffd43b;font-weight:900}
+
+.item-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.item-card{
+  padding:12px;border-radius:16px;
+  background:linear-gradient(180deg,#183828,#0f2419);
+  border:2px solid #51cf66;
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:left;
+  transition:transform .16s,border-color .16s;
+}
+.item-card:hover{transform:translateY(-2px);border-color:#ffd43b}
+.item-card.got{background:linear-gradient(180deg,#1d4d35,#113020);border-color:#ffd43b}
+.item-card-name{font-weight:900;font-size:.9rem;color:#fff}
+.item-card-loc{font-size:.8rem;color:#b2f2bb;line-height:1.34}
+
+.math-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.math-input{
+  font:inherit;font-weight:900;font-size:1.05rem;width:116px;padding:8px 12px;border-radius:12px;
+  border:2px solid #69db7c;background:#08140e;color:#fff;
+}
+.ep-feedback{margin-top:8px;font-weight:800;font-size:.9rem;color:#8ce99a;min-height:1.4em}
+.ep-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.btn-bb{
+  font:inherit;font-weight:800;font-size:.88rem;padding:8px 14px;min-height:42px;border-radius:12px;
+  background:#2b8a3e;color:#fff;border:1.5px solid #8ce99a;cursor:pointer;
+  transition:transform .12s,background .15s;
+}
+.btn-bb:hover:not(:disabled){background:#37b24d;transform:translateY(-1px)}
+.btn-bb.green{background:#2f9e44;border-color:#ffd43b}
+.btn-bb.sec{background:#263b30;border-color:#69db7c}
+.btn-bb:disabled{opacity:.45;cursor:default}
+
+/* Диалоговое окно с плавной печатью текста */
+#dlg{
+  position:fixed;left:50%;bottom:60px;transform:translateX(-50%);
+  width:min(760px,94vw);min-height:122px;z-index:15;
+  background:rgba(12,26,20,.97);color:#ffffff;
+  border:3.5px solid #69db7c;border-radius:20px;
+  box-shadow:0 12px 34px rgba(0,0,0,.55);padding:24px 20px 16px;cursor:pointer;
+}
+#dlg.matya{border-color:#ff5fa2}
+#who{
+  position:absolute;top:-17px;left:20px;padding:4px 16px;border-radius:12px;
+  background:#2f9e44;color:#fff;font-weight:900;font-size:.9rem;
+}
+#dlg.matya #who{background:#ff5fa2;color:#fff}
+#emoBadge{
+  position:absolute;top:-14px;right:18px;padding:3px 11px;border-radius:10px;
+  background:#22382b;border:1.5px solid #ffd43b;color:#fff9db;font-size:.78rem;font-weight:800;
+}
+#txt{margin:0;font-size:clamp(.98rem,2.3vw,1.2rem);font-weight:700;line-height:1.45;min-height:2.5em}
+#nx{position:absolute;right:16px;bottom:9px;font-weight:900;color:#69db7c;animation:nx 1s infinite}
+@keyframes nx{50%{transform:translateX(5px)}}
+
+#choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.choice-btn{
+  font:inherit;font-weight:800;font-size:.88rem;padding:8px 13px;min-height:40px;border-radius:11px;
+  background:#1f3d2c;color:#fff;border:2px solid #ffd43b;cursor:pointer;
+}
+
+/* Оверлеи и финал */
+[hidden]{display:none!important}
+.ov{
+  position:fixed;inset:0;display:grid;place-items:center;padding:16px;
+  background:rgba(8,18,12,.86);backdrop-filter:blur(5px);z-index:25;
+}
+.box{
+  width:min(460px,94vw);border-radius:24px;
+  background:linear-gradient(180deg,rgba(20,46,32,.97),rgba(11,26,18,.98));
+  color:#f4f7f2;border:3.5px solid #69db7c;
+  box-shadow:0 16px 46px rgba(0,0,0,.55);
+  padding:24px 22px;text-align:center;display:flex;flex-direction:column;gap:12px;
+  animation:pop .48s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes pop{from{transform:scale(.82);opacity:0}}
+.act-pill{
+  align-self:center;padding:4px 12px;border-radius:999px;
+  background:rgba(105,219,124,.16);color:#8ce99a;
+  border:1px solid #69db7c;font-weight:900;font-size:.76rem;letter-spacing:.05em;
+}
+.box h1{margin:0;font-size:clamp(1.45rem,5vw,1.95rem);color:#fff;text-shadow:0 3px 0 #144d24}
+.box h2{margin:0;font-size:1.02rem;color:#ffd43b}
+.menu-sub{margin:0;font-size:.86rem;color:#b2f2bb}
+.box p{margin:0;font-weight:700;line-height:1.4}
+.final-term{
+  background:#081219;color:#63e6be;border:2px solid #3bc9db;border-radius:14px;padding:11px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.84rem;line-height:1.55;
+}
+
+.act{
+  font:inherit;font-weight:900;font-size:1rem;padding:.68em 1.15em;min-height:44px;border-radius:13px;
+  background:#2f9e44;color:#fff;border:0;box-shadow:0 5px 0 #195e27;cursor:pointer;
+  transition:transform .12s;
+}
+.act:hover{transform:translateY(-2px)}.act:active{transform:translateY(3px);box-shadow:0 1px 0 #195e27}
+.act.ghost{background:#344e41;box-shadow:0 5px 0 #1b2a22}
+label{font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+
+#blackout{position:fixed;inset:0;background:#07120c;opacity:0;pointer-events:none;z-index:28;transition:opacity .85s ease}
+#blackout.on{opacity:1}
+
+#toast{
+  position:fixed;left:50%;top:15%;transform:translateX(-50%);z-index:35;
+  background:#f4fbf6;color:#11291b;border:2px solid #69db7c;border-radius:13px;padding:.68em 1.2em;
+  font-weight:800;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .28s;
+  max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+#toast.show{opacity:1}
+
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
+
+@media (max-width:740px){
+  .item-cards{grid-template-columns:1fr}
+  .p3d-backwall{left:10%;right:10%}
+  .p3d-sidewall{width:12%}
+  .p3d-door{width:106px}
+  #matyaCast{width:116px;height:148px;bottom:64px;left:8%}
+}

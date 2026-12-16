@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Глава 26. БУДУЩЕЕ УЖЕ НАСТУПИЛО — Meet the Robinsons</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Стартовое меню главы 26 -->
+<div id="menu" class="ov"><div class="box">
+  <div class="act-pill">ГЛАВА 26 ИЗ 60 · WORLD 01 — THE FUTURE</div>
+  <h1>Матя и потерянный<br>Новый год</h1>
+  <h2>Глава 26. БУДУЩЕЕ УЖЕ НАСТУПИЛО</h2>
+  <p class="menu-sub">Вселенная: «В гости к Робинсонам» (Meet the Robinsons, 2007)</p>
+  <button type="button" class="act" id="bStart">Начать главу</button>
+  <button type="button" class="act ghost" id="bMenuBack">В главное меню</button>
+  <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+  <label><input type="checkbox" id="oSnd" checked> Звук</label>
+</div></div>
+
+<!-- Основное интерактивное пространство мира будущего (Meet the Robinsons) -->
+<div id="futureViewport" hidden>
+  <div id="worldStage" class="world-stage loc-city">
+    <!-- Небо и панорама футуристического города Робинсонов (Эпизоды 1, 2, 3, 5, 6) -->
+    <div id="cityBackdrop" class="city-backdrop">
+      <div class="sun-halo"></div>
+      <div class="sky-cloud sc1"></div>
+      <div class="sky-cloud sc2"></div>
+
+      <!-- Летающий транспорт в пузырях -->
+      <div class="bubble-car bc1" id="flyCar1" title="Аэро-пузырь будущего">
+        <div class="car-dome"></div>
+        <div class="car-hull"></div>
+        <div class="car-thruster"></div>
+      </div>
+      <div class="bubble-car bc2" id="flyCar2" title="Скоростной аэромобиль">
+        <div class="car-dome"></div>
+        <div class="car-hull"></div>
+        <div class="car-thruster"></div>
+      </div>
+
+      <!-- Футуристические небоскрёбы-тюльпаны и монорельс -->
+      <div class="retro-tower t1">
+        <div class="tower-spire"></div>
+        <div class="tower-pod"></div>
+        <div class="tower-stem"></div>
+      </div>
+      <div class="retro-tower t2">
+        <div class="tower-spire"></div>
+        <div class="tower-ring"></div>
+        <div class="tower-pod"></div>
+        <div class="tower-stem"></div>
+      </div>
+      <div class="retro-tower t3">
+        <div class="tower-pod"></div>
+        <div class="tower-stem"></div>
+      </div>
+
+      <div class="monorail-track">
+        <div class="monorail-train" id="monoTrain"></div>
+      </div>
+
+      <!-- Городские часы-башня (в Эпизоде 5 вращаются назад) -->
+      <div class="chrono-tower" id="chronoTower" title="Городские хроно-часы">
+        <div class="chrono-dial">
+          <div class="chrono-hand h1"></div>
+          <div class="chrono-hand h2"></div>
+        </div>
+        <span class="chrono-tag" id="chronoTag">TODAYLAND · OK</span>
+      </div>
+
+      <!-- Левитирующие сады и платформа -->
+      <div class="sky-plaza">
+        <div class="plaza-rail"></div>
+        <div class="plaza-deck"></div>
+      </div>
+    </div>
+
+    <!-- Интерьер дома семьи Робинсонов (Эпизод 4) -->
+    <div id="houseBackdrop" class="house-backdrop" hidden>
+      <div class="house-arch-window">
+        <div class="house-sky-view"></div>
+      </div>
+      <div class="house-wall-panel left">
+        <div class="tube-pipe"></div>
+      </div>
+      <div class="house-wall-panel right">
+        <div class="gear-wheel"></div>
+      </div>
+      <div class="house-floor"></div>
+    </div>
+
+    <!-- Интерактивные объекты сцены (появляются по сюжету локации) -->
+    <div id="sceneProps" class="scene-props">
+      <!-- Фантастическая машина времени (пузыреобразный летающий аппарат с хроно-куполом) -->
+      <div class="prop-item time-machine" id="propTimeMachine" hidden title="Машина времени Робинсонов">
+        <div class="tm-antenna"></div>
+        <div class="tm-canopy">
+          <div class="tm-console-glow"></div>
+        </div>
+        <div class="tm-body">
+          <span class="tm-stripe"></span>
+          <span class="tm-thruster-l"></span>
+          <span class="tm-thruster-r"></span>
+        </div>
+        <span class="prop-label" id="tmLabel">МАШИНА ВРЕМЕНИ</span>
+      </div>
+
+      <!-- Главный временной механизм (Эпизоды 5-6) -->
+      <div class="prop-item chrono-core" id="propChronoCore" hidden title="Главный временной механизм">
+        <div class="core-rings">
+          <div class="c-ring r1"></div>
+          <div class="c-ring r2"></div>
+          <div class="c-orb"></div>
+        </div>
+        <span class="prop-label" id="coreLabel">ХРОНО-МЕХАНИЗМ</span>
+      </div>
+    </div>
+
+    <!-- Эффект вспышки межпространственного устройства и превью мира Троллей -->
+    <div id="portalFlash" class="portal-flash" hidden>
+      <div class="portal-card" id="portalCard">
+        <div class="portal-badge" id="portalBadge">WORLD 01 — THE FUTURE</div>
+        <div class="troll-preview" id="trollPreview" hidden>
+          <div class="troll-notes">♪ ♫ ♩ ♬</div>
+          <div class="troll-silhouettes">
+            <div class="troll-sil s1"></div>
+            <div class="troll-sil s2"></div>
+            <div class="troll-sil s3"></div>
+          </div>
+          <div class="troll-flowers">🌸 🌈 ✨ 🌺</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Уилбур Робинсон (оригинальный образ из Meet the Robinsons: взъерошенные чёрные волосы с вихром, белая рубашка с зелёным воротником и манжетами, чёрные брюки, кеды) -->
+    <svg id="wilburCast" viewBox="0 0 300 400" aria-label="Уилбур Робинсон" hidden>
+      <g id="wilburRig" class="actor" transform="translate(150,384)">
+        <ellipse cx="0" cy="4" rx="54" ry="10" fill="rgba(16,32,58,.32)"/>
+        <g id="wilburMotion" class="char-idle">
+          <!-- Кеды и чёрные брюки -->
+          <path d="M-34 -22h28v15q-14 7 -28 0zM8 -22h28v15q-14 7 -28 0z" fill="#1e293b" stroke="#111827" stroke-width="2.5"/>
+          <path d="M-34 -12h28M8 -12h28" stroke="#f8fafc" stroke-width="3"/>
+          <rect x="-25" y="-116" width="17" height="96" rx="6" fill="#1f2430" stroke="#111827" stroke-width="2.5"/>
+          <rect x="8" y="-116" width="17" height="96" rx="6" fill="#1f2430" stroke="#111827" stroke-width="2.5"/>
+          <!-- Белая рубашка/футболка с зелёным воротником и манжетами -->
+          <rect x="-42" y="-206" width="84" height="94" rx="16" fill="#f8fafc" stroke="#111827" stroke-width="3"/>
+          <path d="M-22 -206 L0 -184 L22 -206" fill="none" stroke="#16a34a" stroke-width="6" stroke-linejoin="round"/>
+          <!-- Левая рука -->
+          <g id="wilburArmL">
+            <path d="M-42 -192 L-72 -146" stroke="#f8fafc" stroke-width="15" stroke-linecap="round"/>
+            <path d="M-42 -192 L-72 -146" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M-66 -156 L-73 -145" stroke="#16a34a" stroke-width="15" stroke-linecap="round"/>
+            <circle cx="-75" cy="-141" r="8.5" fill="#f6c39b" stroke="#111827" stroke-width="2.5"/>
+          </g>
+          <!-- Правая рука -->
+          <g id="wilburArmR">
+            <path d="M42 -192 L72 -146" stroke="#f8fafc" stroke-width="15" stroke-linecap="round"/>
+            <path d="M42 -192 L72 -146" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M66 -156 L73 -145" stroke="#16a34a" stroke-width="15" stroke-linecap="round"/>
+            <circle cx="75" cy="-141" r="8.5" fill="#f6c39b" stroke="#111827" stroke-width="2.5"/>
+          </g>
+
+          <!-- Шея и выразительная голова Уилбура -->
+          <rect x="-11" y="-232" width="22" height="30" rx="6" fill="#f6c39b" stroke="#111827" stroke-width="2.5"/>
+          <path d="M-44 -282 Q-44 -328 0 -328 Q44 -328 44 -282 Q42 -236 0 -230 Q-42 -236 -44 -282 Z" fill="#f6c39b" stroke="#111827" stroke-width="3"/>
+
+          <!-- Фирменная взъерошенная чёрная причёска Уилбура с приподнятым вихром -->
+          <path d="M-47 -284 Q-54 -334 -16 -344 Q-4 -368 18 -354 Q36 -364 44 -338 Q56 -318 47 -282 Q34 -304 12 -304 Q-10 -298 -28 -308 Q-40 -298 -47 -284 Z" fill="#18181b" stroke="#09090b" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Выразительные брови, глаза и рот Уилбура -->
+          <g id="wBrows" stroke="#18181b" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M-31 -294 Q-18 -303 -7 -293"/>
+            <path d="M7 -296 Q20 -306 33 -294"/>
+          </g>
+          <g class="blink">
+            <ellipse cx="-18" cy="-279" rx="10" ry="11" fill="#fff" stroke="#111827" stroke-width="2.5"/>
+            <ellipse cx="18" cy="-279" rx="10" ry="11" fill="#fff" stroke="#111827" stroke-width="2.5"/>
+            <circle cx="-17" cy="-279" r="5" fill="#4a2c18"/>
+            <circle cx="19" cy="-279" r="5" fill="#4a2c18"/>
+            <circle cx="-18.5" cy="-281" r="2" fill="#fff"/>
+            <circle cx="17.5" cy="-281" r="2" fill="#fff"/>
+          </g>
+          <path d="M0 -276 L-4 -262 L4 -261" fill="none" stroke="#c88a62" stroke-width="2.5" stroke-linecap="round"/>
+          <path id="wMouth" d="M-16 -248 Q2 -236 20 -251" fill="none" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Матя с утверждённой внешностью (пушистые кудри, карие глаза, розовая куртка с воротником и жёлтыми звёздочками, полосатая шапочка) -->
+    <svg id="matyaCast" viewBox="0 0 300 380" aria-label="Матя">
+      <g id="matyaRig" class="actor" transform="translate(150,364)">
+        <ellipse cx="0" cy="4" rx="54" ry="10" fill="rgba(16,32,58,.32)"/>
+        <g class="char-idle">
+          <rect x="-24" y="-92" width="12" height="72" rx="4" fill="#f7c59f"/>
+          <rect x="12" y="-92" width="12" height="72" rx="4" fill="#f7c59f"/>
+          <path d="M-34 -22h28v14q-14 8 -28 0zM8 -22h28v14q-14 8 -28 0z" fill="#3a284c"/>
+          <path d="M-13 -212 L13 -212 L16 -164 L-16 -164 Z" fill="#f7c59f" stroke="#1e1b2e" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Розовая куртка с воротником и жёлтыми звёздочками -->
+          <rect x="-48" y="-170" width="96" height="82" rx="16" fill="#ff5fa2" stroke="#1e1b2e" stroke-width="3"/>
+          <polygon points="-24,-170 0,-150 -14,-140 -34,-156" fill="#fff0f6" stroke="#1e1b2e" stroke-width="2.5"/>
+          <polygon points="24,-170 0,-150 14,-140 34,-156" fill="#fff0f6" stroke="#1e1b2e" stroke-width="2.5"/>
+          <line x1="0" y1="-150" x2="0" y2="-88" stroke="#c92a6d" stroke-width="3"/>
+          <polygon points="-26,-126 -23,-119 -16,-119 -22,-114 -19,-107 -26,-111 -33,-107 -30,-114 -36,-119 -29,-119" fill="#ffd93b"/>
+          <polygon points="26,-126 29,-119 36,-119 30,-114 33,-107 26,-111 19,-107 22,-114 16,-119 23,-119" fill="#ffd93b"/>
+          <path d="M-48 -156L-80 -122M48 -156L80 -122" stroke="#ff5fa2" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="-82" cy="-120" r="8" fill="#f7c59f"/>
+          <circle cx="82" cy="-120" r="8" fill="#f7c59f"/>
+          <!-- Пушистые кудрявые светло-русые волосы -->
+          <g fill="#dfb872" stroke="#1e1b2e" stroke-width="3">
+            <circle cx="-54" cy="-255" r="23"/><circle cx="54" cy="-255" r="23"/>
+            <circle cx="-58" cy="-222" r="21"/><circle cx="58" cy="-222" r="21"/>
+            <circle cx="-48" cy="-194" r="17"/><circle cx="48" cy="-194" r="17"/>
+            <circle cx="-44" cy="-288" r="22"/><circle cx="44" cy="-288" r="22"/>
+          </g>
+          <circle cx="0" cy="-246" r="52" fill="#f7c59f" stroke="#1e1b2e" stroke-width="3"/>
+          <ellipse cx="-30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65"/>
+          <ellipse cx="30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65"/>
+          <path d="M-50 -264Q-26 -306 0 -288Q26 -306 50 -264Q26 -284 0 -274Q-26 -284 -50 -264Z" fill="#dfb872" stroke="#1e1b2e" stroke-width="3"/>
+          <!-- Большие карие глаза -->
+          <g class="blink">
+            <circle cx="-20" cy="-248" r="13.5" fill="#fff" stroke="#1e1b2e" stroke-width="3"/>
+            <circle cx="20" cy="-248" r="13.5" fill="#fff" stroke="#1e1b2e" stroke-width="3"/>
+            <circle cx="-19" cy="-247" r="7.5" fill="#6b3e1e"/>
+            <circle cx="21" cy="-247" r="7.5" fill="#6b3e1e"/>
+            <circle cx="-21" cy="-250" r="2.8" fill="#fff"/>
+            <circle cx="19" cy="-250" r="2.8" fill="#fff"/>
+          </g>
+          <g id="mBrows" stroke="#5a3818" stroke-width="3.5" stroke-linecap="round">
+            <path d="M-33 -267Q-20 -273 -9 -267"/>
+            <path d="M9 -267Q20 -273 33 -267"/>
+          </g>
+          <g id="mMouth">
+            <path id="mPath" d="M-17 -219Q0 -205 17 -219" fill="none" stroke="#1e1b2e" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- Небольшая полосатая праздничная шапочка -->
+          <g transform="translate(14,-295) rotate(14)">
+            <polygon points="-24,0 24,0 0,-56" fill="#ff5fa2" stroke="#1e1b2e" stroke-width="2.5"/>
+            <path d="M-17 -16L17 -16M-10 -34L10 -34" stroke="#ffd93b" stroke-width="5"/>
+            <circle cx="0" cy="-60" r="8" fill="#fff" stroke="#1e1b2e" stroke-width="2"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Верхняя панель статуса миссии -->
+    <div class="status-bar" id="statusBar">
+      <span id="missionBadge">WORLD 01 — THE FUTURE · ОСМОТР ПЛОЩАДКИ</span>
+      <span id="counterBadge">Прогресс: Эпизод 1/6</span>
+    </div>
+
+    <!-- Кнопка возврата к активному заданию эпизода (если панель свернули для осмотра локации) -->
+    <div class="action-dock" id="actionDock" hidden>
+      <button type="button" class="dock-btn" id="bOpenTask">Открыть задание эпизода</button>
+    </div>
+  </div>
+
+  <!-- Верхний HUD -->
+  <div id="hud">
+    <span class="badge">Глава 26 из 60 · Будущее уже наступило</span>
+    <span id="hudEp">Эпизод 1/6: Прибытие в будущее</span>
+    <button type="button" class="hud-exit" id="bHudMenu">Меню</button>
+  </div>
+
+  <!-- Системное уведомление устройства -->
+  <div id="sysNotify" hidden>
+    <div class="sn-head">
+      <span class="sn-dot"></span>
+      <span id="snTitle">CHRONO-DEVICE</span>
+      <button type="button" class="sn-close" id="bSnClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sn-body" id="snBody"></div>
+  </div>
+
+  <!-- Интерактивная рабочая панель эпизодов -->
+  <div id="epPanel" hidden></div>
+
+  <!-- Диалоговое окно (не перекрывает персонажей и верхние объекты) -->
+  <div id="dlg" hidden>
+    <div id="who"></div>
+    <span id="emoBadge" hidden></span>
+    <div id="txt"></div>
+    <div id="choices" hidden></div>
+    <span id="nx">▶</span>
+  </div>
+</div>
+
+<!-- Финальный экран главы 26 -->
+<div id="end" class="ov" hidden><div class="box">
+  <div class="act-pill">CHAPTER 26 COMPLETED</div>
+  <div class="final-term">
+    <div>CHAPTER 26 COMPLETED</div>
+    <div class="term-hi">THE FUTURE HAS BEEN RESTORED</div>
+    <div>NEXT: CHAPTER 27 — THE TROLL WORLD</div>
+  </div>
+  <h1>THE FUTURE HAS BEEN RESTORED</h1>
+  <p>Временная линия города Робинсонов восстановлена, но впереди открывается новый яркий музыкальный мир.</p>
+  <button type="button" class="act" id="bNext">Продолжить: Глава 27 — The Troll World</button>
+  <button type="button" class="act ghost" id="bMenu">В главное меню</button>
+  <button type="button" class="act ghost" id="bAgain">Пройти главу заново</button>
+</div></div>
+
+<div id="fadeScreen"></div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

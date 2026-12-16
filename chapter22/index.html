@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Глава 22. Класс, которого нет</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hud">
+  <div id="matyaPortrait" title="Матя — герой">
+    <svg viewBox="0 0 80 100" width="64" height="80" aria-label="Матя">
+      <polygon points="40,2 28,22 52,22" fill="#e53935"/>
+      <rect x="28" y="18" width="24" height="6" fill="#fff"/>
+      <rect x="28" y="14" width="24" height="4" fill="#e53935"/>
+      <rect x="28" y="10" width="24" height="4" fill="#fff"/>
+      <circle cx="40" cy="4" r="3" fill="#ffd54f"/>
+      <ellipse cx="40" cy="38" rx="28" ry="22" fill="#c9a66b"/>
+      <ellipse cx="18" cy="36" rx="10" ry="12" fill="#b8955a"/>
+      <ellipse cx="62" cy="36" rx="10" ry="12" fill="#b8955a"/>
+      <ellipse cx="26" cy="24" rx="9" ry="10" fill="#d4b483"/>
+      <ellipse cx="54" cy="24" rx="9" ry="10" fill="#d4b483"/>
+      <ellipse cx="40" cy="20" rx="12" ry="10" fill="#c9a66b"/>
+      <ellipse cx="14" cy="48" rx="7" ry="9" fill="#b8955a"/>
+      <ellipse cx="66" cy="48" rx="7" ry="9" fill="#b8955a"/>
+      <ellipse cx="40" cy="44" rx="18" ry="16" fill="#f5d0b0"/>
+      <ellipse cx="32" cy="42" rx="6" ry="7" fill="#fff"/>
+      <ellipse cx="48" cy="42" rx="6" ry="7" fill="#fff"/>
+      <ellipse cx="32" cy="43" rx="3.5" ry="4" fill="#5d4037"/>
+      <ellipse cx="48" cy="43" rx="3.5" ry="4" fill="#5d4037"/>
+      <circle cx="33" cy="42" r="1.5" fill="#fff"/>
+      <circle cx="49" cy="42" r="1.5" fill="#fff"/>
+      <path d="M34 52 Q40 56 46 52" stroke="#8d6e63" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M22 60 L22 96 L58 96 L58 60 Q40 68 22 60Z" fill="#ff4d9a"/>
+      <path d="M22 60 Q40 52 58 60 L52 66 Q40 60 28 66Z" fill="#ff7eb3"/>
+      <polygon points="30,72 31.5,76 36,76 32.5,79 34,83 30,80.5 26,83 27.5,79 24,76 28.5,76" fill="#ffd54f"/>
+      <polygon points="50,78 51.2,81 55,81 52,83.5 53.2,87 50,84.5 46.8,87 48,83.5 45,81 48.8,81" fill="#ffd54f"/>
+    </svg>
+  </div>
+  <div id="session">CHAPTER 22 / 60<br>CLASS 0-B?</div>
+  <div id="epLabel">Эпизод 1/5</div>
+  <div id="goal">Цель: осмотреть расписание</div>
+  <div id="inv" hidden>
+    <span class="inv-label">Предметы:</span>
+    <span id="invItems">—</span>
+  </div>
+</div>
+
+<div id="matyaDlg" hidden>
+  <svg viewBox="0 0 80 100" width="72" height="90" aria-hidden="true">
+    <polygon points="40,2 28,22 52,22" fill="#e53935"/>
+    <rect x="28" y="18" width="24" height="6" fill="#fff"/>
+    <rect x="28" y="14" width="24" height="4" fill="#e53935"/>
+    <rect x="28" y="10" width="24" height="4" fill="#fff"/>
+    <circle cx="40" cy="4" r="3" fill="#ffd54f"/>
+    <ellipse cx="40" cy="38" rx="28" ry="22" fill="#c9a66b"/>
+    <ellipse cx="18" cy="36" rx="10" ry="12" fill="#b8955a"/>
+    <ellipse cx="62" cy="36" rx="10" ry="12" fill="#b8955a"/>
+    <ellipse cx="26" cy="24" rx="9" ry="10" fill="#d4b483"/>
+    <ellipse cx="54" cy="24" rx="9" ry="10" fill="#d4b483"/>
+    <ellipse cx="40" cy="20" rx="12" ry="10" fill="#c9a66b"/>
+    <ellipse cx="14" cy="48" rx="7" ry="9" fill="#b8955a"/>
+    <ellipse cx="66" cy="48" rx="7" ry="9" fill="#b8955a"/>
+    <ellipse cx="40" cy="44" rx="18" ry="16" fill="#f5d0b0"/>
+    <ellipse cx="32" cy="42" rx="6" ry="7" fill="#fff"/>
+    <ellipse cx="48" cy="42" rx="6" ry="7" fill="#fff"/>
+    <ellipse cx="32" cy="43" rx="3.5" ry="4" fill="#5d4037"/>
+    <ellipse cx="48" cy="43" rx="3.5" ry="4" fill="#5d4037"/>
+    <circle cx="33" cy="42" r="1.5" fill="#fff"/>
+    <circle cx="49" cy="42" r="1.5" fill="#fff"/>
+    <path d="M34 52 Q40 56 46 52" stroke="#8d6e63" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M22 60 L22 96 L58 96 L58 60 Q40 68 22 60Z" fill="#ff4d9a"/>
+    <path d="M22 60 Q40 52 58 60 L52 66 Q40 60 28 66Z" fill="#ff7eb3"/>
+    <polygon points="30,72 31.5,76 36,76 32.5,79 34,83 30,80.5 26,83 27.5,79 24,76 28.5,76" fill="#ffd54f"/>
+    <polygon points="50,78 51.2,81 55,81 52,83.5 53.2,87 50,84.5 46.8,87 48,83.5 45,81 48.8,81" fill="#ffd54f"/>
+  </svg>
+</div>
+
+<div id="scene" class="school">
+  <div id="view">
+    <div class="ceiling"></div>
+    <div class="floor"></div>
+    <div class="wall left"></div>
+    <div class="wall right"></div>
+    <div class="far"></div>
+    <div id="props"></div>
+    <div id="hotspots"></div>
+    <div id="characters"></div>
+    <div id="matyaPlayer" class="matya-player" aria-label="Матя">
+      <svg viewBox="0 0 80 120" width="100%" height="100%">
+        <g class="matya-body">
+          <polygon points="40,2 28,20 52,20" fill="#e53935"/>
+          <rect x="28" y="16" width="24" height="5" fill="#fff"/>
+          <rect x="28" y="12" width="24" height="4" fill="#e53935"/>
+          <rect x="28" y="8" width="24" height="4" fill="#fff"/>
+          <circle cx="40" cy="3" r="3" fill="#ffd54f"/>
+          <ellipse cx="40" cy="36" rx="28" ry="20" fill="#c9a66b"/>
+          <ellipse cx="16" cy="34" rx="11" ry="13" fill="#b8955a"/>
+          <ellipse cx="64" cy="34" rx="11" ry="13" fill="#b8955a"/>
+          <ellipse cx="24" cy="22" rx="10" ry="11" fill="#d4b483"/>
+          <ellipse cx="56" cy="22" rx="10" ry="11" fill="#d4b483"/>
+          <ellipse cx="40" cy="18" rx="13" ry="11" fill="#c9a66b"/>
+          <ellipse cx="12" cy="46" rx="8" ry="10" fill="#b8955a"/>
+          <ellipse cx="68" cy="46" rx="8" ry="10" fill="#b8955a"/>
+          <ellipse cx="40" cy="42" rx="17" ry="15" fill="#f5d0b0"/>
+          <ellipse cx="32" cy="40" rx="6" ry="7" fill="#fff"/>
+          <ellipse cx="48" cy="40" rx="6" ry="7" fill="#fff"/>
+          <ellipse cx="32" cy="41" rx="3.5" ry="4" fill="#5d4037"/>
+          <ellipse cx="48" cy="41" rx="3.5" ry="4" fill="#5d4037"/>
+          <circle cx="33.5" cy="40" r="1.5" fill="#fff"/>
+          <circle cx="49.5" cy="40" r="1.5" fill="#fff"/>
+          <path d="M34 50 Q40 54 46 50" stroke="#8d6e63" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M20 58 L20 98 L60 98 L60 58 Q40 66 20 58Z" fill="#ff4d9a"/>
+          <path d="M20 58 Q40 50 60 58 L54 64 Q40 58 26 64Z" fill="#ff7eb3"/>
+          <polygon points="28,72 29.5,76 34,76 30.5,79 32,83 28,80.5 24,83 25.5,79 22,76 26.5,76" fill="#ffd54f"/>
+          <polygon points="52,76 53.2,79.5 57,79.5 54,82 55.2,85.5 52,83 48.8,85.5 50,82 47,79.5 50.8,79.5" fill="#ffd54f"/>
+        </g>
+        <g class="leg-l" transform-origin="33 98">
+          <rect x="26" y="96" width="11" height="18" rx="3" fill="#5d4037"/>
+          <ellipse cx="31.5" cy="114" rx="7" ry="3.5" fill="#3e2723"/>
+        </g>
+        <g class="leg-r" transform-origin="49 98">
+          <rect x="43" y="96" width="11" height="18" rx="3" fill="#5d4037"/>
+          <ellipse cx="48.5" cy="114" rx="7" ry="3.5" fill="#3e2723"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div id="nav">
+    <button class="nav-btn" id="nLeft" title="Влево">◀</button>
+    <button class="nav-btn" id="nForward" title="Вперёд">▲</button>
+    <button class="nav-btn" id="nRight" title="Вправо">▶</button>
+    <button class="nav-btn" id="nBack" title="Назад">▼</button>
+  </div>
+</div>
+
+<div id="overlay" hidden>
+  <div class="panel-box" id="panelContent"></div>
+</div>
+
+<div id="dlg" hidden>
+  <div id="who"></div>
+  <p id="txt"></p>
+  <span id="nx">▶</span>
+</div>
+
+<div id="choices" hidden></div>
+
+<div id="hint" hidden>
+  <div class="hint-box">
+    <h3>Глава 22 — Класс, которого нет</h3>
+    <p>Матя продолжает исследовать школу. В архиве мелькало что-то странное…</p>
+    <ul>
+      <li><b>▲ ▼ ◀ ▶</b> / <b>WASD</b> — ходить</li>
+      <li>Нажимай на <b>мигающие</b> объекты</li>
+      <li>Справа сверху — <b>цель</b> и номер эпизода</li>
+    </ul>
+    <p class="hint-goal">Сначала найди <b>расписание</b> и ищи запись <b>CLASS 0-B</b>.</p>
+    <button class="act" id="hintOk">Начать исследование</button>
+  </div>
+</div>
+
+<div id="menu" class="ov">
+  <div class="box">
+    <h1>Матя и потерянный<br>Новый год</h1>
+    <h2>Глава 22. Класс, которого нет</h2>
+    <p class="sub">22 из 60 · Baldi's Basics Plus</p>
+    <button class="act" id="bStart">Начать</button>
+    <button class="act ghost" id="bNew" hidden>Начать заново</button>
+    <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+    <label><input type="checkbox" id="oSnd" checked> Звук</label>
+  </div>
+</div>
+
+<div id="end" class="ov" hidden>
+  <div class="box">
+    <h1 class="fin">CHAPTER 22<br>COMPLETED</h1>
+    <p><b>CLASS 0-B — ACCESS RESTRICTED</b></p>
+    <p class="sub">STUDENT 002 — STATUS: MISSING</p>
+    <button class="act" id="bNext">Глава 23</button>
+    <button class="act ghost" id="bAgain">Пройти заново</button>
+    <button class="act ghost" id="bMenu">В главное меню</button>
+  </div>
+</div>
+
+<div id="fade"></div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

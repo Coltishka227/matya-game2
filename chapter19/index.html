@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Глава 19. Добро пожаловать!</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="win11Sky" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#071d4d"/>
+    <stop offset=".5" stop-color="#154ab0"/>
+    <stop offset="1" stop-color="#3a2378"/>
+  </linearGradient>
+  <radialGradient id="win11Halo" cx="50%" cy="42%" r="56%">
+    <stop offset="0" stop-color="#7ce8ff" stop-opacity=".75"/>
+    <stop offset=".48" stop-color="#9775fa" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#071d4d" stop-opacity="0"/>
+  </radialGradient>
+</defs></svg>
+
+<!-- Цифровой мир новой Windows 11 -->
+<div id="world">
+  <div class="panel">
+    <svg id="sceneWin11World" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <rect id="worldBgRect" width="1600" height="900" fill="url(#win11Sky)"/>
+      <circle cx="800" cy="370" r="570" fill="url(#win11Halo)"/>
+
+      <!-- Мягкие световые волны цифрового мира Windows 11 -->
+      <g stroke="#7ce8ff" stroke-width="2.5" opacity=".32" fill="none">
+        <path d="M0 185 Q420 120 800 185 T1600 160"/>
+        <path d="M0 535 Q480 600 800 530 T1600 560"/>
+      </g>
+
+      <!-- Логотип Windows 11 и экран первого старта (вступление) -->
+      <g id="bootHeroGroup" transform="translate(800,315)">
+        <rect x="-340" y="-175" width="680" height="310" rx="26" fill="#0b2459" fill-opacity=".86" stroke="#7ce8ff" stroke-width="4"/>
+        <rect x="-314" y="-148" width="628" height="256" rx="18" fill="#07183d" stroke="#b197fc" stroke-width="2.2"/>
+
+        <!-- Четыре плитки логотипа Windows -->
+        <g id="winLogoTiles" transform="translate(-44,-120)">
+          <rect x="0" y="0" width="40" height="40" rx="5" fill="#4dabf7"/>
+          <rect x="46" y="0" width="40" height="40" rx="5" fill="#74c0fc"/>
+          <rect x="0" y="46" width="40" height="40" rx="5" fill="#339af0"/>
+          <rect x="46" y="46" width="40" height="40" rx="5" fill="#9775fa"/>
+        </g>
+
+        <text id="bootTitleTxt" x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="900" font-family="Nunito,sans-serif">WINDOWS 11</text>
+        <text id="bootSubTxt" x="0" y="42" text-anchor="middle" fill="#aef6ff" font-size="20" font-weight="800" font-family="ui-monospace,Consolas,monospace">FIRST BOOT INITIALIZATION...</text>
+        <text id="bootWelcomeTxt" x="0" y="78" text-anchor="middle" fill="#e5dbff" font-size="18" font-weight="900" font-family="Nunito,sans-serif" opacity="0">WELCOME TO YOUR NEW SYSTEM.</text>
+      </g>
+
+      <!-- Цифровая платформа пола -->
+      <path d="M0 682 Q400 668 800 682 T1600 678 L1600 900 L0 900 Z" fill="#091d47" stroke="#7ce8ff" stroke-width="4"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Спрайт Мати (единственная главная героиня) -->
+<svg id="cast" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <g id="matG" class="actor" style="transform:translate(450px,818px)"><g class="bounce">
+    <rect x="-24" y="-92" width="12" height="72" rx="4" fill="#f7c59f"/>
+    <rect x="12" y="-92" width="12" height="72" rx="4" fill="#f7c59f"/>
+    <path d="M-34 -22h28v14q-14 8 -28 0zM8 -22h28v14q-14 8 -28 0z" fill="#3a284c"/>
+    <path id="matNeck" d="M-13 -212 L13 -212 L16 -164 L-16 -164 Z" fill="#f7c59f" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-12 -192 Q0 -184 12 -192" fill="none" stroke="#d89672" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="-48" y="-170" width="96" height="82" rx="16" fill="#ff5fa2" stroke="#222" stroke-width="3"/>
+    <polygon points="-24,-170 0,-150 -14,-140 -34,-156" fill="#fff0f6" stroke="#222" stroke-width="2.5"/>
+    <polygon points="24,-170 0,-150 14,-140 34,-156" fill="#fff0f6" stroke="#222" stroke-width="2.5"/>
+    <line x1="0" y1="-150" x2="0" y2="-88" stroke="#c92a6d" stroke-width="3"/>
+    <polygon points="-26,-126 -23,-119 -16,-119 -22,-114 -19,-107 -26,-111 -33,-107 -30,-114 -36,-119 -29,-119" fill="#ffd93b"/>
+    <polygon points="26,-126 29,-119 36,-119 30,-114 33,-107 26,-111 19,-107 22,-114 16,-119 23,-119" fill="#ffd93b"/>
+    <path d="M-48 -156L-80 -122M48 -156L80 -122" stroke="#ff5fa2" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="-82" cy="-120" r="8" fill="#f7c59f"/><circle cx="82" cy="-120" r="8" fill="#f7c59f"/>
+    <g fill="#dfb872" stroke="#222" stroke-width="3">
+      <circle cx="-54" cy="-255" r="23"/><circle cx="54" cy="-255" r="23"/>
+      <circle cx="-58" cy="-222" r="21"/><circle cx="58" cy="-222" r="21"/>
+      <circle cx="-48" cy="-194" r="17"/><circle cx="48" cy="-194" r="17"/>
+      <circle cx="-44" cy="-288" r="22"/><circle cx="44" cy="-288" r="22"/>
+    </g>
+    <circle cx="0" cy="-246" r="52" fill="#f7c59f" stroke="#222" stroke-width="3"/>
+    <ellipse cx="-30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65"/>
+    <ellipse cx="30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65"/>
+    <path d="M-50 -264Q-26 -306 0 -288Q26 -306 50 -264Q26 -284 0 -274Q-26 -284 -50 -264Z" fill="#dfb872" stroke="#222" stroke-width="3"/>
+    <g class="blink">
+      <circle cx="-20" cy="-248" r="13.5" fill="#fff" stroke="#222" stroke-width="3"/>
+      <circle cx="20" cy="-248" r="13.5" fill="#fff" stroke="#222" stroke-width="3"/>
+      <circle cx="-19" cy="-247" r="7.5" fill="#6b3e1e"/>
+      <circle cx="21" cy="-247" r="7.5" fill="#6b3e1e"/>
+      <circle cx="-21" cy="-250" r="2.8" fill="#fff"/>
+      <circle cx="19" cy="-250" r="2.8" fill="#fff"/>
+    </g>
+    <g id="mBrows" stroke="#5a3818" stroke-width="3.5" stroke-linecap="round">
+      <path d="M-33 -267Q-20 -273 -9 -267"/>
+      <path d="M9 -267Q20 -273 33 -267"/>
+    </g>
+    <g id="mMouth">
+      <path id="mPath" d="M-17 -219Q0 -205 17 -219" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(14,-295) rotate(14)">
+      <polygon points="-24,0 24,0 0,-56" fill="#ff5fa2" stroke="#222" stroke-width="2.5"/>
+      <path d="M-17 -16L17 -16M-10 -34L10 -34" stroke="#ffd93b" stroke-width="5"/>
+      <circle cx="0" cy="-60" r="8" fill="#fff" stroke="#222" stroke-width="2"/>
+    </g>
+  </g></g>
+</svg>
+
+<!-- Верхний HUD -->
+<div id="hud" hidden>
+  <span class="badge">Арка: «Операция: Новая система» · Глава 19 из 60</span>
+  <span id="hudTask">WINDOWS 11 · ПЕРВЫЙ ЗАПУСК</span>
+  <button class="hud-exit" id="bHudMenu" type="button">Меню</button>
+</div>
+
+<!-- Системное уведомление -->
+<div id="sysNotify" hidden>
+  <div class="sn-head">
+    <span class="sn-dot" id="snDot"></span>
+    <span id="snTitle">WINDOWS 11</span>
+    <button type="button" class="sn-close" id="bSnClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="sn-body" id="snBody"></div>
+</div>
+
+<!-- Основная интерактивная панель для 5 заданий и персонализированного рабочего стола -->
+<div id="tray" hidden></div>
+
+<!-- Диалоговое окно -->
+<div id="dlg" hidden>
+  <div id="who"></div>
+  <span id="emoBadge" hidden></span>
+  <p id="txt"></p>
+  <div id="choices" hidden></div>
+  <span id="nx">▶</span>
+</div>
+
+<!-- Финальная системная карточка завершения арки (ГЛАВА №019) -->
+<div id="cardModal" hidden>
+  <div class="card-modal-box">
+    <div class="act-pill">АРКА «ОПЕРАЦИЯ: НОВАЯ СИСТЕМА» · ГЛАВА №019</div>
+    <div class="final-sys-card">
+      <div class="fsc-kicker">СИСТЕМНАЯ КАРТОЧКА ЗАВЕРШЕНИЯ АРКИ</div>
+      <div class="fsc-num">ГЛАВА №019</div>
+      <div class="fsc-title">«ОПЕРАЦИЯ: НОВАЯ СИСТЕМА — ЗАВЕРШЕНА»</div>
+      <div class="fsc-metrics">
+        <div>5 ГЛАВ ПРОЙДЕНО.</div>
+        <div>WINDOWS RESTORATION: SUCCESSFUL.</div>
+      </div>
+      <div class="fsc-tbc">ПРОДОЛЖЕНИЕ СЛЕДУЕТ...</div>
+    </div>
+    <button class="act" id="bCardFinish">Завершить главу 19</button>
+  </div>
+</div>
+
+<!-- Меню главы -->
+<div id="menu" class="ov"><div class="box">
+  <div class="act-pill">ФИНАЛ АРКИ «ОПЕРАЦИЯ: НОВАЯ СИСТЕМА» · ГЛАВА 19 ИЗ 60</div>
+  <h1>Матя и потерянный<br>Новый год</h1>
+  <h2>Глава 19. Добро пожаловать!</h2>
+  <button class="act" id="bStart">Запустить новую систему</button>
+  <button class="act ghost" id="bMenuBack">В главное меню</button>
+  <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+  <label><input type="checkbox" id="oSnd" checked> Звук</label>
+</div></div>
+
+<!-- Экран завершения главы 19 -->
+<div id="end" class="ov" hidden><div class="box">
+  <div class="act-pill">ГЛАВА 19 ЗАВЕРШЕНА · АРКА WINDOWS ПРОЙДЕНА</div>
+  <h1 class="fin">СЛЕДУЮЩАЯ ГЛАВА — №020</h1>
+  <p><b>WINDOWS RESTORATION: SUCCESSFUL.</b> Все 5 глав арки «Операция: Новая система» пройдены.</p>
+  <p class="tbc">ПРОДОЛЖЕНИЕ СЛЕДУЕТ... Следующая глава — №020.</p>
+  <button class="act" id="bNext">Перейти к главе 20</button>
+  <button class="act ghost" id="bMenu">В главное меню</button>
+  <button class="act ghost" id="bAgain">Пройти главу заново</button>
+</div></div>
+
+<div id="blackout"></div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

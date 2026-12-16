@@ -1,0 +1,610 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  font-family:Nunito,ui-rounded,"Segoe UI",sans-serif;
+  color:#102542;
+  background:#0c2240;
+  user-select:none;-webkit-user-select:none;
+  touch-action:manipulation;
+}
+
+/* === Сцена футуристического города Meet the Robinsons (2007) === */
+#futureViewport{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+.world-stage{
+  position:relative;width:100%;height:100%;
+  background:linear-gradient(180deg,#38bdf8 0%,#7dd3fc 46%,#bae6fd 78%,#fef3c7 100%);
+  overflow:hidden;
+  transition:filter .45s ease,background .45s ease;
+}
+
+/* Эпизод 5: визуальные временные сбои (не страшные, но ощутимые) */
+.world-stage.anomaly-glitch .fly-reverse,
+.world-stage.anomaly-glitch .bubble-car{
+  animation-direction:alternate-reverse !important;
+  animation-duration:3.2s !important;
+}
+.world-stage.anomaly-glitch .chrono-hand{
+  animation:spinReverse 1.8s linear infinite !important;
+}
+.world-stage.anomaly-glitch .retro-tower.t2{
+  transform:translateY(-14px) rotate(-2deg);
+}
+.world-stage.anomaly-glitch{
+  box-shadow:inset 0 0 85px rgba(245,158,11,.36);
+}
+
+/* Панорама города будущего */
+.city-backdrop{position:absolute;inset:0;pointer-events:none}
+.sun-halo{
+  position:absolute;top:7%;right:14%;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,#fffbeb 0%,#fde68a 45%,rgba(253,230,138,0) 74%);
+}
+.sky-cloud{
+  position:absolute;height:36px;border-radius:999px;background:rgba(255,255,255,.88);
+  box-shadow:0 6px 18px rgba(14,116,144,.12);
+}
+.sky-cloud::before,.sky-cloud::after{
+  content:'';position:absolute;background:rgba(255,255,255,.92);border-radius:50%;
+}
+.sc1{top:13%;left:12%;width:130px;animation:driftCloud 28s linear infinite}
+.sc1::before{width:54px;height:54px;top:-24px;left:18px}
+.sc1::after{width:42px;height:42px;top:-16px;right:20px}
+.sc2{top:20%;left:56%;width:156px;animation:driftCloud 34s linear infinite reverse}
+.sc2::before{width:62px;height:62px;top:-28px;left:24px}
+.sc2::after{width:48px;height:48px;top:-18px;right:24px}
+@keyframes driftCloud{0%{transform:translateX(-25px)}50%{transform:translateX(35px)}100%{transform:translateX(-25px)}}
+
+/* Небоскрёбы в ретро-футуристическом стиле Todayland / Meet the Robinsons */
+.retro-tower{
+  position:absolute;bottom:23%;display:flex;flex-direction:column;align-items:center;
+  transition:transform .6s cubic-bezier(.25,1.3,.4,1);
+}
+.retro-tower.t1{left:8%;width:116px}
+.retro-tower.t2{left:24%;width:146px}
+.retro-tower.t3{right:11%;width:124px}
+
+.tower-spire{
+  width:6px;height:34px;border-radius:4px;
+  background:linear-gradient(180deg,#f97316,#facc15);
+}
+.tower-ring{
+  width:136px;height:14px;border-radius:999px;
+  border:4px solid #38bdf8;margin-bottom:-6px;
+  box-shadow:0 0 12px rgba(56,189,248,.6);
+}
+.tower-pod{
+  width:100%;height:54px;border-radius:50px 50px 24px 24px;
+  background:linear-gradient(180deg,#ffffff 0%,#e0f2fe 70%,#7dd3fc 100%);
+  border:3px solid #0284c7;
+  box-shadow:0 8px 20px rgba(3,105,161,.2),inset 0 -8px 0 rgba(14,165,233,.25);
+  position:relative;
+}
+.tower-pod::after{
+  content:'';position:absolute;left:14%;right:14%;top:36%;height:12px;border-radius:999px;
+  background:linear-gradient(90deg,#0284c7,#38bdf8,#0284c7);
+}
+.tower-stem{
+  width:28%;height:175px;
+  background:linear-gradient(90deg,#bae6fd,#ffffff,#7dd3fc);
+  border-left:3px solid #0284c7;border-right:3px solid #0284c7;
+}
+.retro-tower.t1 .tower-stem{height:145px}
+.retro-tower.t3 .tower-stem{height:165px}
+
+/* Монорельс будущего */
+.monorail-track{
+  position:absolute;left:0;right:0;bottom:34%;height:8px;
+  background:linear-gradient(90deg,#0284c7,#38bdf8,#f97316,#38bdf8,#0284c7);
+  opacity:.85;
+}
+.monorail-train{
+  position:absolute;top:-14px;left:-140px;width:130px;height:20px;
+  border-radius:999px;background:linear-gradient(90deg,#f97316,#fbbf24,#ffffff);
+  border:2.5px solid #0c4a6e;
+  box-shadow:0 4px 12px rgba(249,115,22,.4);
+  animation:trainMove 14s linear infinite;
+}
+@keyframes trainMove{0%{left:-150px}100%{left:108%}}
+
+/* Летающие пузыре-машины */
+.bubble-car{
+  position:absolute;width:88px;height:52px;pointer-events:auto;cursor:pointer;
+}
+.bc1{top:24%;left:14%;animation:flyPath1 13s ease-in-out infinite}
+.bc2{top:31%;right:16%;animation:flyPath2 16s ease-in-out infinite}
+.car-dome{
+  position:absolute;top:0;left:18px;width:52px;height:30px;
+  border-radius:30px 30px 6px 6px;
+  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(125,211,252,.65));
+  border:2.5px solid #0284c7;
+}
+.car-hull{
+  position:absolute;bottom:8px;left:6px;right:6px;height:22px;border-radius:999px;
+  background:linear-gradient(180deg,#fb7185,#e11d48);
+  border:2.5px solid #881337;
+}
+.bc2 .car-hull{background:linear-gradient(180deg,#fbbf24,#f97316);border-color:#7c2d12}
+.car-thruster{
+  position:absolute;bottom:2px;left:50%;transform:translateX(-50%);
+  width:34px;height:8px;border-radius:999px;
+  background:#38bdf8;box-shadow:0 0 14px #38bdf8;
+}
+@keyframes flyPath1{
+  0%{transform:translate(0,0)}
+  50%{transform:translate(240px,-18px)}
+  100%{transform:translate(0,0)}
+}
+@keyframes flyPath2{
+  0%{transform:translate(0,0)}
+  50%{transform:translate(-260px,16px)}
+  100%{transform:translate(0,0)}
+}
+
+/* Городские хроно-часы */
+.chrono-tower{
+  position:absolute;top:102px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  pointer-events:auto;cursor:pointer;z-index:4;
+}
+.chrono-dial{
+  position:relative;width:56px;height:56px;border-radius:50%;
+  background:radial-gradient(circle,#ffffff,#e0f2fe);
+  border:4px solid #0284c7;box-shadow:0 6px 18px rgba(2,132,199,.3);
+}
+.chrono-hand{
+  position:absolute;left:50%;bottom:50%;width:3px;border-radius:2px;
+  background:#f97316;transform-origin:bottom center;
+}
+.chrono-hand.h1{height:18px;animation:spinClock 12s linear infinite}
+.chrono-hand.h2{height:13px;background:#0284c7;animation:spinClock 48s linear infinite}
+@keyframes spinClock{to{transform:rotate(360deg)}}
+@keyframes spinReverse{to{transform:rotate(-360deg)}}
+.chrono-tag{
+  padding:2px 10px;border-radius:999px;font-size:.7rem;font-weight:900;
+  background:#0c4a6e;color:#e0f2fe;border:1.5px solid #38bdf8;
+}
+
+/* Футуристическая обзорная платформа */
+.sky-plaza{
+  position:absolute;left:0;right:0;bottom:0;height:25%;
+}
+.plaza-rail{
+  position:absolute;left:4%;right:4%;top:-14px;height:14px;border-radius:999px;
+  background:rgba(255,255,255,.75);border:2.5px solid #0284c7;
+}
+.plaza-deck{
+  position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(2,132,199,.14) 0 2px,transparent 2px 92px),
+    linear-gradient(180deg,#f8fafc 0%,#e2e8f0 42%,#94a3b8 100%);
+  border-top:4px solid #0284c7;
+}
+
+/* === Интерьер дома Робинсонов (Эпизод 4) === */
+.house-backdrop{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,#fff7ed 0%,#ffedd5 55%,#fed7aa 100%);
+  pointer-events:none;
+}
+.house-arch-window{
+  position:absolute;top:11%;left:50%;transform:translateX(-50%);
+  width:min(460px,62vw);height:44%;border-radius:230px 230px 24px 24px;
+  border:6px solid #f97316;overflow:hidden;
+  box-shadow:0 10px 30px rgba(249,115,22,.22);
+}
+.house-sky-view{
+  width:100%;height:100%;
+  background:linear-gradient(180deg,#38bdf8,#bae6fd 70%,#fef08a);
+}
+.house-wall-panel{
+  position:absolute;top:16%;bottom:24%;width:16%;
+  background:rgba(255,255,255,.72);border:3px solid #fb923c;border-radius:24px;
+}
+.house-wall-panel.left{left:4%}
+.house-wall-panel.right{right:4%}
+.tube-pipe{
+  position:absolute;left:35%;top:0;bottom:0;width:24px;
+  background:linear-gradient(90deg,rgba(56,189,248,.35),rgba(255,255,255,.8),rgba(56,189,248,.35));
+  border-left:2px solid #0284c7;border-right:2px solid #0284c7;
+}
+.gear-wheel{
+  position:absolute;top:24%;left:50%;transform:translateX(-50%);
+  width:56px;height:56px;border-radius:50%;border:6px dashed #f97316;
+  animation:spinClock 18s linear infinite;
+}
+.house-floor{
+  position:absolute;left:0;right:0;bottom:0;height:25%;
+  background:
+    repeating-linear-gradient(90deg,rgba(249,115,22,.16) 0 3px,transparent 3px 88px),
+    linear-gradient(180deg,#fef3c7,#fde68a 50%,#f59e0b 100%);
+  border-top:4px solid #ea580c;
+}
+
+/* === Интерактивные объекты сцены === */
+.scene-props{position:absolute;inset:0;z-index:4;pointer-events:none}
+.prop-item{
+  position:absolute;bottom:21%;pointer-events:auto;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  transition:transform .2s cubic-bezier(.2,1.35,.4,1),filter .2s;
+}
+.prop-item:hover{transform:translateY(-4px) scale(1.03);filter:brightness(1.05)}
+.prop-label{
+  padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:900;
+  background:#0c4a6e;color:#fff;border:2px solid #38bdf8;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+
+/* Машина времени Робинсонов (пузырьковый ретро-футуристический флаер) */
+.time-machine{left:50%;transform:translateX(-50%);width:220px}
+.time-machine:hover{transform:translateX(-50%) translateY(-4px) scale(1.03)}
+.tm-antenna{
+  width:6px;height:22px;background:#f97316;border-radius:4px;position:relative;
+}
+.tm-antenna::after{
+  content:'';position:absolute;top:-7px;left:-4px;width:14px;height:14px;border-radius:50%;
+  background:#38bdf8;box-shadow:0 0 12px #38bdf8;
+}
+.tm-canopy{
+  width:146px;height:66px;border-radius:80px 80px 14px 14px;
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(125,211,252,.6));
+  border:3.5px solid #0284c7;position:relative;overflow:hidden;
+}
+.tm-console-glow{
+  position:absolute;bottom:6px;left:22px;right:22px;height:18px;border-radius:10px;
+  background:linear-gradient(90deg,#f97316,#facc15,#38bdf8);
+  animation:pulseGlow 1.6s ease-in-out infinite alternate;
+}
+@keyframes pulseGlow{from{opacity:.55}to{opacity:1}}
+.tm-body{
+  width:204px;height:44px;margin-top:-6px;border-radius:999px;
+  background:linear-gradient(180deg,#f8fafc 0%,#cbd5e1 100%);
+  border:3.5px solid #0f172a;position:relative;
+  box-shadow:0 10px 22px rgba(15,23,42,.32);
+}
+.tm-stripe{
+  position:absolute;left:14px;right:14px;top:14px;height:10px;border-radius:999px;
+  background:linear-gradient(90deg,#e11d48,#f97316,#facc15);
+}
+.tm-thruster-l,.tm-thruster-r{
+  position:absolute;bottom:-10px;width:36px;height:12px;border-radius:999px;
+  background:#38bdf8;border:2px solid #0284c7;box-shadow:0 4px 12px #38bdf8;
+}
+.tm-thruster-l{left:26px}.tm-thruster-r{right:26px}
+
+/* Главный временной механизм (Эпизод 5) */
+.chrono-core{left:50%;transform:translateX(-50%);width:190px}
+.chrono-core:hover{transform:translateX(-50%) translateY(-4px) scale(1.03)}
+.core-rings{
+  position:relative;width:136px;height:136px;display:grid;place-items:center;
+}
+.c-ring{position:absolute;border-radius:50%;border:5px solid #f97316}
+.c-ring.r1{inset:0;border-style:dashed;animation:spinClock 9s linear infinite}
+.c-ring.r2{inset:18px;border-color:#0284c7;animation:spinReverse 6s linear infinite}
+.c-orb{
+  width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle,#fffbeb,#facc15 55%,#f97316);
+  box-shadow:0 0 24px #facc15;
+}
+
+/* Вспышка портала и превью мира Троллей */
+.portal-flash{
+  position:fixed;inset:0;z-index:20;
+  display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(255,255,255,.96),rgba(56,189,248,.88));
+  animation:flashIn .4s ease;
+}
+@keyframes flashIn{from{opacity:0}to{opacity:1}}
+.portal-card{
+  padding:24px 28px;border-radius:26px;text-align:center;
+  background:rgba(12,34,64,.94);color:#fff;
+  border:3.5px solid #38bdf8;box-shadow:0 18px 46px rgba(0,0,0,.45);
+}
+.portal-badge{
+  font-weight:900;font-size:1.15rem;letter-spacing:.05em;color:#fde047;
+}
+.troll-preview{
+  margin-top:14px;padding:16px 20px;border-radius:20px;
+  background:linear-gradient(135deg,#ec4899,#a855f7,#38bdf8,#facc15);
+  color:#fff;box-shadow:inset 0 0 20px rgba(255,255,255,.35);
+}
+.troll-notes{font-size:1.5rem;font-weight:900;letter-spacing:.2em;margin-bottom:8px}
+.troll-silhouettes{display:flex;justify-content:center;align-items:flex-end;gap:18px;height:66px}
+.troll-sil{width:28px;border-radius:14px 14px 6px 6px;background:rgba(24,16,44,.72);position:relative}
+.troll-sil::before{
+  content:'';position:absolute;bottom:85%;left:50%;transform:translateX(-50%);
+  width:22px;height:34px;border-radius:50% 50% 0 0;background:rgba(24,16,44,.72);
+}
+.troll-sil.s1{height:34px}.troll-sil.s2{height:44px}.troll-sil.s3{height:30px}
+.troll-flowers{margin-top:8px;font-size:1.15rem}
+
+/* === Персонажи на полу сцены (не летают) === */
+#matyaCast,#wilburCast{
+  position:fixed;bottom:62px;z-index:6;pointer-events:none;
+  transition:left .7s cubic-bezier(.3,1.2,.45,1),right .7s cubic-bezier(.3,1.2,.45,1);
+}
+#matyaCast{left:14%;width:158px;height:200px}
+#wilburCast{right:14%;width:162px;height:212px}
+.char-idle{animation:charIdle 2.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes charIdle{50%{transform:scaleY(.976) translateY(2px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+
+/* Верхняя строка статуса миссии */
+.status-bar{
+  position:fixed;top:56px;left:12px;right:12px;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  pointer-events:none;
+}
+#missionBadge,#counterBadge{
+  padding:6px 14px;border-radius:999px;
+  background:rgba(12,34,64,.92);color:#f0f9ff;
+  border:2px solid #38bdf8;font-weight:900;font-size:.82rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.28);
+}
+#counterBadge{border-color:#fb923c;color:#ffedd5}
+
+.action-dock{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;
+}
+.dock-btn{
+  font:inherit;font-weight:900;font-size:.9rem;padding:9px 18px;border-radius:999px;
+  background:linear-gradient(180deg,#f97316,#ea580c);color:#fff;
+  border:2px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;
+}
+
+/* Верхний HUD */
+#hud{
+  position:fixed;top:12px;left:12px;right:12px;z-index:12;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  pointer-events:none;
+}
+#hud .badge,#hud #hudEp{
+  padding:6px 14px;border-radius:999px;
+  background:rgba(10,28,54,.94);color:#f0f9ff;
+  border:2px solid #38bdf8;font-weight:900;font-size:.82rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.3);
+}
+#hud #hudEp{border-color:#fde047;color:#fef9c3}
+.hud-exit{
+  pointer-events:auto;font:inherit;font-weight:900;font-size:.82rem;
+  padding:6px 14px;min-height:36px;border-radius:999px;
+  background:#0284c7;color:#fff;border:2px solid rgba(255,255,255,.65);cursor:pointer;
+}
+
+/* Системное уведомление */
+#sysNotify{
+  position:fixed;right:14px;top:98px;width:min(380px,92vw);z-index:14;
+  background:rgba(11,31,58,.96);color:#f0f9ff;
+  border:2px solid #38bdf8;border-radius:16px;
+  box-shadow:0 12px 32px rgba(0,0,0,.38);padding:12px 14px;
+  animation:pop .32s cubic-bezier(.2,1.35,.4,1);
+}
+.sn-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.82rem;color:#7dd3fc;margin-bottom:4px}
+.sn-dot{width:9px;height:9px;border-radius:50%;background:#38bdf8;display:inline-block}
+.sn-close{margin-left:auto;background:transparent;border:0;color:#bae6fd;font-weight:900;cursor:pointer;padding:2px 6px}
+.sn-body{font-size:.88rem;font-weight:700;line-height:1.38}
+
+/* Рабочая панель эпизодов и головоломок */
+#epPanel{
+  position:fixed;left:50%;top:49%;transform:translate(-50%,-50%);
+  width:min(740px,95vw);max-height:74vh;overflow-y:auto;z-index:16;
+  background:rgba(12,32,60,.97);color:#f8fafc;
+  border:3.5px solid #38bdf8;border-radius:24px;
+  box-shadow:0 18px 46px rgba(0,0,0,.52),0 0 26px rgba(56,189,248,.22);
+  padding:18px 20px;
+  animation:pop .34s cubic-bezier(.2,1.35,.4,1);
+}
+.ep-head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ep-title{font-size:1.15rem;font-weight:900;color:#fde047}
+.ep-min-btn{
+  font:inherit;font-weight:800;font-size:.78rem;padding:4px 10px;border-radius:999px;
+  background:rgba(56,189,248,.18);color:#bae6fd;border:1.5px solid #38bdf8;cursor:pointer;
+}
+.ep-sub{font-size:.9rem;font-weight:700;margin-bottom:12px;color:#e0f2fe;line-height:1.4}
+
+.dev-screen{
+  background:#07172b;color:#38bdf8;border:2px solid #0284c7;border-radius:14px;padding:12px 14px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86rem;line-height:1.55;
+  margin-bottom:12px;
+}
+.dev-screen .warn-txt{color:#fde047;font-weight:900}
+.dev-screen .ok-txt{color:#4ade80;font-weight:900}
+
+/* Карточки локаций / объектов / деталей */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.f-card{
+  padding:12px;border-radius:16px;
+  background:linear-gradient(180deg,#163e6e,#0e294a);
+  border:2px solid #38bdf8;
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:left;
+  transition:transform .16s,border-color .16s;
+}
+.f-card:hover{transform:translateY(-2px);border-color:#fde047}
+.f-card.done{background:linear-gradient(180deg,#154c46,#0d332f);border-color:#4ade80}
+.f-card-ico{font-size:1.45rem}
+.f-card-title{font-weight:900;font-size:.9rem;color:#fff}
+.f-card-desc{font-size:.8rem;color:#bae6fd;line-height:1.35}
+
+/* Головоломка сборки машины времени (drag & drop + клик/тап) */
+.repair-bench{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.bench-col{
+  background:rgba(7,23,43,.75);border:2px solid #0284c7;border-radius:16px;padding:10px;
+}
+.bench-col-title{font-weight:900;font-size:.84rem;color:#7dd3fc;margin-bottom:8px}
+.part-chip{
+  padding:9px 11px;margin-bottom:7px;border-radius:12px;
+  background:#174276;border:2px solid #38bdf8;color:#fff;
+  font-weight:800;font-size:.84rem;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+}
+.part-chip.selected{border-color:#fde047;background:#235899;box-shadow:0 0 0 2px rgba(253,224,71,.35)}
+.part-chip.used{opacity:.45;cursor:default}
+
+.slot-box{
+  padding:10px 12px;margin-bottom:7px;border-radius:12px;
+  background:#0c2240;border:2px dashed #38bdf8;color:#bae6fd;
+  font-weight:800;font-size:.84rem;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+}
+.slot-box.over{border-color:#fde047;background:#163a68}
+.slot-box.filled{border-style:solid;border-color:#4ade80;background:#113d38;color:#dcfce7}
+
+/* Финальная головоломка Эпизода 5: восстановление последовательности */
+.seq-clue{
+  background:rgba(7,23,43,.85);border:2px solid #fb923c;border-radius:14px;
+  padding:10px 12px;margin-bottom:10px;font-size:.86rem;font-weight:800;color:#ffedd5;
+}
+.seq-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.seq-slot{
+  padding:10px 6px;border-radius:12px;text-align:center;
+  background:#07172b;border:2px dashed #38bdf8;font-weight:900;font-size:.82rem;color:#7dd3fc;
+}
+.seq-slot.set{border-style:solid;border-color:#fde047;background:#163e6e;color:#fff}
+.seq-pool{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+
+.ep-feedback{margin-top:8px;font-weight:800;font-size:.88rem;color:#7dd3fc;min-height:1.4em}
+.ep-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.btn-f{
+  font:inherit;font-weight:800;font-size:.86rem;padding:8px 14px;min-height:40px;border-radius:12px;
+  background:#0284c7;color:#fff;border:1.5px solid #7dd3fc;cursor:pointer;
+  transition:transform .12s,background .15s;
+}
+.btn-f:hover:not(:disabled){background:#0369a1;transform:translateY(-1px)}
+.btn-f.orange{background:#ea580c;border-color:#fde047}
+.btn-f.green{background:#16a34a;border-color:#bbf7d0}
+.btn-f.sec{background:#1e3a5f;border-color:#38bdf8}
+.btn-f:disabled{opacity:.45;cursor:default}
+
+/* Диалоговое окно (аккуратно внизу, не перекрывает лица героев) */
+#dlg{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
+  width:min(760px,94vw);min-height:118px;z-index:15;
+  background:rgba(10,28,54,.97);color:#ffffff;
+  border:3.5px solid #38bdf8;border-radius:20px;
+  box-shadow:0 12px 34px rgba(0,0,0,.48);padding:24px 20px 16px;cursor:pointer;
+}
+#dlg.matya{border-color:#ff5fa2}
+#dlg.wilbur{border-color:#22c55e}
+#who{
+  position:absolute;top:-17px;left:20px;padding:4px 16px;border-radius:12px;
+  background:#0284c7;color:#fff;font-weight:900;font-size:.9rem;
+}
+#dlg.matya #who{background:#ff5fa2;color:#fff}
+#dlg.wilbur #who{background:#16a34a;color:#fff}
+#emoBadge{
+  position:absolute;top:-14px;right:18px;padding:3px 11px;border-radius:10px;
+  background:#17365d;border:1.5px solid #fde047;color:#fef9c3;font-size:.78rem;font-weight:800;
+}
+#txt{margin:0;font-size:clamp(.98rem,2.2vw,1.18rem);font-weight:700;line-height:1.45;min-height:2.4em}
+#nx{position:absolute;right:16px;bottom:9px;font-weight:900;color:#38bdf8;animation:nx 1s infinite}
+@keyframes nx{50%{transform:translateX(5px)}}
+
+#choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.choice-btn{
+  font:inherit;font-weight:800;font-size:.86rem;padding:8px 13px;min-height:40px;border-radius:11px;
+  background:#163e6e;color:#fff;border:2px solid #fde047;cursor:pointer;
+}
+.choice-btn:hover{background:#1d4ed8}
+
+/* Оверлеи и финал */
+[hidden]{display:none!important}
+.ov{
+  position:fixed;inset:0;display:grid;place-items:center;padding:16px;
+  background:rgba(8,22,44,.86);backdrop-filter:blur(5px);z-index:25;
+}
+.box{
+  width:min(470px,94vw);border-radius:24px;
+  background:linear-gradient(180deg,rgba(16,44,82,.97),rgba(10,26,50,.98));
+  color:#f8fafc;border:3.5px solid #38bdf8;
+  box-shadow:0 16px 46px rgba(0,0,0,.5);
+  padding:24px 22px;text-align:center;display:flex;flex-direction:column;gap:12px;
+  animation:pop .48s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes pop{from{transform:scale(.82);opacity:0}}
+.act-pill{
+  align-self:center;padding:4px 12px;border-radius:999px;
+  background:rgba(56,189,248,.16);color:#7dd3fc;
+  border:1px solid #38bdf8;font-weight:900;font-size:.76rem;letter-spacing:.05em;
+}
+.box h1{margin:0;font-size:clamp(1.42rem,4.8vw,1.9rem);color:#fff;text-shadow:0 3px 0 #0c4a6e}
+.box h2{margin:0;font-size:1.02rem;color:#fde047}
+.menu-sub{margin:0;font-size:.86rem;color:#bae6fd}
+.box p{margin:0;font-weight:700;line-height:1.4}
+.final-term{
+  background:#07172b;color:#38bdf8;border:2px solid #0284c7;border-radius:14px;padding:11px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.84rem;line-height:1.55;
+}
+.final-term .term-hi{color:#4ade80;font-weight:900}
+
+.act{
+  font:inherit;font-weight:900;font-size:.98rem;padding:.7em 1.15em;min-height:44px;border-radius:13px;
+  background:#ea580c;color:#fff;border:0;box-shadow:0 5px 0 #9a3412;cursor:pointer;
+  transition:transform .12s;
+}
+.act:hover{transform:translateY(-2px)}.act:active{transform:translateY(3px);box-shadow:0 1px 0 #9a3412}
+.act.ghost{background:#1e3a5f;box-shadow:0 5px 0 #0f2138}
+label{font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+
+#fadeScreen{position:fixed;inset:0;background:#07172b;opacity:0;pointer-events:none;z-index:28;transition:opacity .85s ease}
+#fadeScreen.on{opacity:1}
+
+#toast{
+  position:fixed;left:50%;top:15%;transform:translateX(-50%);z-index:35;
+  background:#f0f9ff;color:#0c4a6e;border:2px solid #38bdf8;border-radius:13px;padding:.68em 1.2em;
+  font-weight:800;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .28s;
+  max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+#toast.show{opacity:1}
+
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
+
+@media (max-width:740px){
+  .cards-grid,.repair-bench{grid-template-columns:1fr}
+  .seq-slots,.seq-pool{grid-template-columns:repeat(2,1fr)}
+  #matyaCast{left:4%;width:116px;height:148px;bottom:66px}
+  #wilburCast{right:4%;width:120px;height:158px;bottom:66px}
+  .time-machine{width:170px}
+  .tm-body{width:162px}
+}
+
+
+/* Анимации и реакции Уилбура Робинсона */
+#wilburCast{
+  position:fixed;bottom:62px;right:14%;width:162px;height:212px;
+  z-index:6;pointer-events:auto;cursor:pointer;
+  transition:left .7s cubic-bezier(.3,1.2,.45,1),right .7s cubic-bezier(.3,1.2,.45,1),transform .35s ease;
+}
+#wilburCast.enter-pop{animation:wilburEnter .65s cubic-bezier(.2,1.4,.4,1)}
+@keyframes wilburEnter{
+  0%{transform:translateX(120px) scale(.85);opacity:0}
+  70%{transform:translateX(-8px) scale(1.03);opacity:1}
+  100%{transform:translateX(0) scale(1);opacity:1}
+}
+#wilburCast.react-surprised #wilburMotion{animation:wilburJump .45s ease-out}
+@keyframes wilburJump{
+  0%{transform:translateY(0)}
+  40%{transform:translateY(-14px)}
+  100%{transform:translateY(0)}
+}
+#wilburCast.react-joy #wilburMotion{animation:wilburJoy .55s ease-in-out 2}
+@keyframes wilburJoy{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-10px) rotate(-2deg)}
+}
+#wilburCast.speaking #wilburArmR{
+  animation:wilburGesture .75s ease-in-out infinite alternate;
+  transform-box:fill-box;transform-origin:20% 20%;
+}
+@keyframes wilburGesture{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(-16deg)}
+}
+#wilburCast.react-joy #wilburArmR,
+#wilburCast.react-joy #wilburArmL{
+  transform-box:fill-box;transform-origin:50% 15%;
+}
+#wilburCast.react-joy #wilburArmR{animation:wilburWaveR .5s ease-in-out infinite alternate}
+#wilburCast.react-joy #wilburArmL{animation:wilburWaveL .5s ease-in-out infinite alternate}
+@keyframes wilburWaveR{from{transform:rotate(-10deg)}to{transform:rotate(-34deg)}}
+@keyframes wilburWaveL{from{transform:rotate(10deg)}to{transform:rotate(28deg)}}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Глава 15. Добро пожаловать в Windows</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <!-- Обои Windows 11 Bloom в синей цветовой гамме -->
+  <linearGradient id="win11Bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0a1f4d"/>
+    <stop offset=".48" stop-color="#144496"/>
+    <stop offset="1" stop-color="#0b2861"/>
+  </linearGradient>
+  <radialGradient id="bloomLight" cx="50%" cy="46%" r="54%">
+    <stop offset="0" stop-color="#7ce8ff" stop-opacity=".75"/>
+    <stop offset=".45" stop-color="#2b86e8" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#0a1f4d" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="bloomPetal1" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#9beeff" stop-opacity=".82"/>
+    <stop offset="1" stop-color="#1d6fd8" stop-opacity=".35"/>
+  </linearGradient>
+  <linearGradient id="bloomPetal2" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#53b8ff" stop-opacity=".76"/>
+    <stop offset="1" stop-color="#0f3d8a" stop-opacity=".3"/>
+  </linearGradient>
+  <linearGradient id="bsodGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0067c0"/>
+    <stop offset="1" stop-color="#00458a"/>
+  </linearGradient>
+</defs></svg>
+
+<!-- Экран загрузки Windows (Сцена 1) -->
+<div id="bootScreen" hidden>
+  <div class="win-logo" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="boot-title">MICROSOFT WINDOWS</div>
+  <div class="boot-spinner" aria-hidden="true"></div>
+  <div class="boot-sub">Идёт загрузка...</div>
+</div>
+
+<!-- Игровой мир: Рабочий стол Windows 11 и Зона восстановления -->
+<div id="world">
+  <div class="panel">
+    <svg id="sceneDesktop" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <rect width="1600" height="900" fill="url(#win11Bg)"/>
+      <circle cx="800" cy="420" r="540" fill="url(#bloomLight)"/>
+
+      <!-- Стилизованный лепесток Windows 11 Bloom -->
+      <g transform="translate(800,405)">
+        <path d="M-210 30 C-190 -150, -30 -210, 65 -115 C155 -25, 110 145, -35 165 C-140 180, -225 120, -210 30 Z" fill="url(#bloomPetal1)"/>
+        <path d="M-55 -145 C85 -195, 235 -95, 205 45 C175 170, 15 190, -75 95 C-145 20, -145 -110, -55 -145 Z" fill="url(#bloomPetal2)"/>
+        <path d="M-125 65 C-80 -55, 85 -75, 145 25 C195 105, 85 205, -25 180 C-110 160, -155 135, -125 65 Z" fill="#7ce8ff" opacity=".28"/>
+      </g>
+
+      <!-- Парящие полупрозрачные окна и цифровые контуры -->
+      <g opacity=".35">
+        <rect x="260" y="130" width="240" height="145" rx="16" fill="#e8f4ff" fill-opacity=".14" stroke="#9beeff" stroke-width="2.5"/>
+        <line x1="260" y1="162" x2="500" y2="162" stroke="#9beeff" stroke-width="2"/>
+        <rect x="1110" y="160" width="260" height="160" rx="16" fill="#e8f4ff" fill-opacity=".14" stroke="#9beeff" stroke-width="2.5"/>
+        <line x1="1110" y1="194" x2="1370" y2="194" stroke="#9beeff" stroke-width="2"/>
+      </g>
+
+      <!-- Синие светящиеся линии среды и пол рабочего стола -->
+      <g stroke="#7ce8ff" stroke-width="2" opacity=".32">
+        <line x1="120" y1="680" x2="1480" y2="680"/>
+        <line x1="240" y1="735" x2="1360" y2="735"/>
+      </g>
+      <path d="M0 675 Q400 660 800 675 T1600 670 L1600 900 L0 900 Z" fill="#0d2759" fill-opacity=".86" stroke="#7ce8ff" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <svg id="sceneRecovery" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <rect width="1600" height="900" fill="url(#bsodGrad)"/>
+      <g stroke="#7ce8ff" stroke-width="2" opacity=".18">
+        <rect x="180" y="120" width="1240" height="620" rx="24" fill="none"/>
+        <line x1="180" y1="220" x2="1420" y2="220"/>
+      </g>
+      <text x="230" y="210" fill="#ffffff" font-size="94" font-weight="900" font-family="Nunito,sans-serif">:(</text>
+      <text x="230" y="275" fill="#e6f4ff" font-size="30" font-weight="800" font-family="Nunito,sans-serif">На вашем компьютере возникла проблема</text>
+      <text x="230" y="318" fill="#bfe3ff" font-size="21" font-weight="700" font-family="Nunito,sans-serif">СРЕДА ВОССТАНОВЛЕНИЯ WINDOWS · ОЖИДАНИЕ ПРОВЕРКИ КОМПОНЕНТОВ</text>
+      <path d="M0 685 L1600 685 L1600 900 L0 900 Z" fill="#00356b" stroke="#7ce8ff" stroke-width="3"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Спрайт Мати в установленном стиле проекта (единственный главный персонаж главы) -->
+<svg id="cast" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <g id="matG" class="actor" style="transform:translate(800px,815px)"><g class="bounce">
+    <rect x="-24" y="-92" width="12" height="72" rx="4" fill="#f7c59f"/>
+    <rect x="12" y="-92" width="12" height="72" rx="4" fill="#f7c59f"/>
+    <path d="M-34 -22h28v14q-14 8 -28 0zM8 -22h28v14q-14 8 -28 0z" fill="#3a284c"/>
+    <path id="matNeck" d="M-13 -212 L13 -212 L16 -164 L-16 -164 Z" fill="#f7c59f" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-12 -192 Q0 -184 12 -192" fill="none" stroke="#d89672" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="-48" y="-170" width="96" height="82" rx="16" fill="#ff5fa2" stroke="#222" stroke-width="3"/>
+    <polygon points="-24,-170 0,-150 -14,-140 -34,-156" fill="#fff0f6" stroke="#222" stroke-width="2.5"/>
+    <polygon points="24,-170 0,-150 14,-140 34,-156" fill="#fff0f6" stroke="#222" stroke-width="2.5"/>
+    <line x1="0" y1="-150" x2="0" y2="-88" stroke="#c92a6d" stroke-width="3"/>
+    <polygon points="-26,-126 -23,-119 -16,-119 -22,-114 -19,-107 -26,-111 -33,-107 -30,-114 -36,-119 -29,-119" fill="#ffd93b"/>
+    <polygon points="26,-126 29,-119 36,-119 30,-114 33,-107 26,-111 19,-107 22,-114 16,-119 23,-119" fill="#ffd93b"/>
+    <path d="M-48 -156L-80 -122M48 -156L80 -122" stroke="#ff5fa2" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="-82" cy="-120" r="8" fill="#f7c59f"/><circle cx="82" cy="-120" r="8" fill="#f7c59f"/>
+    <g fill="#dfb872" stroke="#222" stroke-width="3">
+      <circle cx="-54" cy="-255" r="23"/><circle cx="54" cy="-255" r="23"/>
+      <circle cx="-58" cy="-222" r="21"/><circle cx="58" cy="-222" r="21"/>
+      <circle cx="-48" cy="-194" r="17"/><circle cx="48" cy="-194" r="17"/>
+      <circle cx="-44" cy="-288" r="22"/><circle cx="44" cy="-288" r="22"/>
+    </g>
+    <circle cx="0" cy="-246" r="52" fill="#f7c59f" stroke="#222" stroke-width="3"/>
+    <ellipse cx="-30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65"/>
+    <ellipse cx="30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65"/>
+    <path d="M-50 -264Q-26 -306 0 -288Q26 -306 50 -264Q26 -284 0 -274Q-26 -284 -50 -264Z" fill="#dfb872" stroke="#222" stroke-width="3"/>
+    <g class="blink">
+      <circle cx="-20" cy="-248" r="13.5" fill="#fff" stroke="#222" stroke-width="3"/>
+      <circle cx="20" cy="-248" r="13.5" fill="#fff" stroke="#222" stroke-width="3"/>
+      <circle cx="-19" cy="-247" r="7.5" fill="#6b3e1e"/>
+      <circle cx="21" cy="-247" r="7.5" fill="#6b3e1e"/>
+      <circle cx="-21" cy="-250" r="2.8" fill="#fff"/>
+      <circle cx="19" cy="-250" r="2.8" fill="#fff"/>
+    </g>
+    <g id="mBrows" stroke="#5a3818" stroke-width="3.5" stroke-linecap="round">
+      <path d="M-33 -267Q-20 -273 -9 -267"/>
+      <path d="M9 -267Q20 -273 33 -267"/>
+    </g>
+    <g id="mMouth">
+      <path id="mPath" d="M-17 -219Q0 -205 17 -219" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(14,-295) rotate(14)">
+      <polygon points="-24,0 24,0 0,-56" fill="#ff5fa2" stroke="#222" stroke-width="2.5"/>
+      <path d="M-17 -16L17 -16M-10 -34L10 -34" stroke="#ffd93b" stroke-width="5"/>
+      <circle cx="0" cy="-60" r="8" fill="#fff" stroke="#222" stroke-width="2"/>
+    </g>
+  </g></g>
+</svg>
+
+<!-- Верхняя строка статуса главы -->
+<div id="hud" hidden>
+  <span class="badge">Арка 2 · Операция «Новая система» · Глава 15</span>
+  <span id="hudTask">Рабочий стол Windows 11</span>
+  <button class="hud-exit" id="bHudMenu" type="button">Меню</button>
+</div>
+
+<!-- Значки рабочего стола Windows 11 -->
+<div id="desktopIcons" hidden>
+  <button type="button" class="d-icon" data-app="thispc">
+    <span class="ico-box blue">🖥️</span>
+    <span class="ico-lbl">Этот компьютер</span>
+  </button>
+  <button type="button" class="d-icon" data-app="recycle">
+    <span class="ico-box cyan">🗑️</span>
+    <span class="ico-lbl">Корзина</span>
+  </button>
+  <button type="button" class="d-icon" data-app="explorer">
+    <span class="ico-box gold">📁</span>
+    <span class="ico-lbl">Проводник</span>
+  </button>
+  <button type="button" class="d-icon" data-app="settings">
+    <span class="ico-box slate">⚙️</span>
+    <span class="ico-lbl">Параметры</span>
+  </button>
+  <button type="button" class="d-icon" data-app="unknown">
+    <span class="ico-box alert">❓</span>
+    <span class="ico-lbl">Неизвестный файл</span>
+  </button>
+  <button type="button" class="d-icon" data-app="core" id="iconCore" hidden>
+    <span class="ico-box dark">⬛</span>
+    <span class="ico-lbl">SYSTEM CORE</span>
+  </button>
+</div>
+
+<!-- Контекстное меню рабочего стола (правый клик / долгое нажатие) -->
+<div id="ctxMenu" hidden>
+  <button type="button" data-ctx="refresh">🔄 Обновить рабочий стол</button>
+  <button type="button" data-ctx="status">🛡️ Проверить статус системы</button>
+  <button type="button" data-ctx="hint">💡 Подсказка по текущему заданию</button>
+</div>
+
+<!-- Системное уведомление Windows 11 -->
+<div id="winNotify" hidden>
+  <div class="wn-head">
+    <span class="wn-dot" id="wnDot"></span>
+    <span id="wnTitle">SYSTEM STATUS: UNSTABLE</span>
+    <button type="button" class="wn-close" id="bWnClose" aria-label="Закрыть уведомление">✕</button>
+  </div>
+  <div class="wn-body" id="wnBody">Некоторые компоненты системы работают неправильно</div>
+</div>
+
+<!-- Окна Windows 11 (Задание 1-3, 5) -->
+<div id="winWindow" hidden>
+  <div class="win-card" id="winCard">
+    <div class="win-titlebar">
+      <div class="win-tleft">
+        <span class="win-ticon" id="winTicon">📁</span>
+        <span class="win-ttext" id="winTitle">Окно Windows</span>
+      </div>
+      <div class="win-tbtns">
+        <button type="button" class="wbtn" id="bWinBack" hidden>← Назад</button>
+        <button type="button" class="wbtn close" id="bWinClose" aria-label="Закрыть окно">✕</button>
+      </div>
+    </div>
+    <div class="win-body" id="winBody"></div>
+  </div>
+</div>
+
+<!-- Сцена синего экрана и восстановления (Задание 4) -->
+<div id="tray" hidden></div>
+
+<!-- Меню «Пуск» Windows 11 -->
+<div id="startMenu" hidden>
+  <div class="sm-head">Пуск · Windows 11</div>
+  <div class="sm-grid">
+    <button type="button" class="sm-item" data-sm="thispc">🖥️ Этот компьютер</button>
+    <button type="button" class="sm-item" data-sm="explorer">📁 Проводник</button>
+    <button type="button" class="sm-item" data-sm="settings">⚙️ Параметры</button>
+    <button type="button" class="sm-item" data-sm="recycle">🗑️ Корзина</button>
+    <button type="button" class="sm-item" data-sm="hint">💡 Подсказка</button>
+    <button type="button" class="sm-item" data-sm="menu">🏠 Меню игры</button>
+  </div>
+  <div class="sm-foot" id="smStatus">Статус: требуется диагностика</div>
+</div>
+
+<!-- Панель задач Windows 11 -->
+<div id="taskbar" hidden>
+  <div class="tb-center">
+    <button type="button" class="tb-btn start" id="bStartWin" title="Пуск" aria-label="Пуск">
+      <span class="tb-win-grid"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button type="button" class="tb-btn" data-tb="explorer" title="Проводник">📁</button>
+    <button type="button" class="tb-btn" data-tb="settings" title="Параметры">⚙️</button>
+    <button type="button" class="tb-btn" data-tb="thispc" title="Этот компьютер">🖥️</button>
+    <button type="button" class="tb-btn" data-tb="core" id="tbCoreBtn" title="SYSTEM CORE" hidden>⬛</button>
+  </div>
+  <div class="tb-tray">
+    <span class="tb-badge" id="tbSysBadge">⚠️ UNSTABLE</span>
+    <span class="tb-clock" id="tbClock">12:00</span>
+  </div>
+</div>
+
+<!-- Диалоговое окно -->
+<div id="dlg" hidden>
+  <div id="who"></div>
+  <span id="emoBadge" hidden></span>
+  <p id="txt"></p>
+  <div id="choices" hidden></div>
+  <span id="nx">▶</span>
+</div>
+
+<!-- Финальная золотая карточка №015 -->
+<div id="cardModal" hidden>
+  <div class="card-modal-box">
+    <div class="act-pill">СИСТЕМНЫЙ АРТЕФАКТ · ЗАПИСЬ №015</div>
+    <div class="gold-card" id="goldCard" tabindex="0" role="button" aria-label="Перевернуть золотую карточку">
+      <div class="card-face card-front">
+        <div class="card-label">ЗОЛОТАЯ КАРТОЧКА</div>
+        <div class="card-title">ЗАПИСЬ №015</div>
+        <div class="card-note">Нажмите, чтобы прочесть оборотную сторону</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">ОБОРОТНАЯ СТОРОНА</div>
+        <div class="card-quote">«СЛЕДУЮЩИЙ ЭТАП — СОЗДАНИЕ ЗАГРУЗОЧНОГО НОСИТЕЛЯ»</div>
+        <div class="card-note">Нажмите, чтобы повернуть карточку</div>
+      </div>
+    </div>
+    <button class="act" id="bCardDone">Продолжить</button>
+  </div>
+</div>
+
+<!-- Меню главы -->
+<div id="menu" class="ov"><div class="box">
+  <div class="act-pill">АРКА 2 · ОПЕРАЦИЯ «НОВАЯ СИСТЕМА» · ГЛАВА 15</div>
+  <h1>Матя и потерянный<br>Новый год</h1>
+  <h2>Глава 15. Добро пожаловать в Windows</h2>
+  <button class="act" id="bStart">Войти в систему</button>
+  <button class="act ghost" id="bMenuBack">В главное меню</button>
+  <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+  <label><input type="checkbox" id="oSnd" checked> Звук</label>
+</div></div>
+
+<!-- Экран завершения главы 15 -->
+<div id="end" class="ov" hidden><div class="box">
+  <div class="act-pill">КОНЕЦ ГЛАВЫ 15</div>
+  <h1 class="fin">ГЛАВА 16<br>«ФЛЕШКА СПАСЕНИЯ»</h1>
+  <p><b>Система частично восстановлена.</b> Загрузочный носитель станет ключом к следующему шагу.</p>
+  <p class="tbc">Конец главы 15.</p>
+  <button class="act" id="bNext">Перейти к главе 16</button>
+  <button class="act ghost" id="bMenu">В главное меню</button>
+  <button class="act ghost" id="bAgain">Пройти главу заново</button>
+</div></div>
+
+<div id="blackout"></div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Глава 35. Ночь ещё не закончилась</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hud">
+  <div id="who"><b>CHAPTER 35 / 60</b><br>NOVA MEGAPLEX</div>
+  <div id="epLabel">Эпизод 1/6</div>
+  <div id="goal">Цель: —</div>
+  <div id="lamp" hidden>Фонарик</div>
+</div>
+<div id="game" hidden>
+  <canvas id="cv"></canvas>
+  <div id="prompt" hidden>E — смотреть</div>
+  <div id="hint" hidden></div>
+</div>
+<div id="touch" hidden>
+  <div id="joy"><div id="knob"></div></div>
+  <button type="button" id="btnRun">RUN</button>
+  <button type="button" id="btnLamp">F</button>
+  <button type="button" id="btnE">E</button>
+</div>
+<div id="dlg" hidden>
+  <div class="dlg-card">
+    <div id="portrait"></div>
+    <div class="dlg-main">
+      <div id="dlgName"></div>
+      <p id="dlgText"></p>
+    </div>
+    <span id="caret">▌</span>
+  </div>
+</div>
+<div id="overlay" hidden><div class="panel" id="panel"></div></div>
+<div id="menu" class="ov">
+  <div class="box">
+    <h1>Матя и потерянный<br>Новый год</h1>
+    <h2>Глава 35. Ночь ещё не закончилась</h2>
+    <p class="sub">35 из 60 · неоновый мегаплекс · без голосов</p>
+    <button class="act" id="bStart">Начать</button>
+    <button class="act ghost" id="bNew" hidden>Начать заново</button>
+  </div>
+</div>
+<div id="pause" class="ov" hidden>
+  <div class="box">
+    <h2>Пауза</h2>
+    <label>Музыка <input id="vM" type="range" min="0" max="100" value="40"></label>
+    <label>Эффекты <input id="vS" type="range" min="0" max="100" value="55"></label>
+    <label>Печать текста <input id="vT" type="range" min="0" max="100" value="35"></label>
+    <button class="act" id="bResume">Продолжить</button>
+  </div>
+</div>
+<div id="end" class="ov" hidden>
+  <div class="box">
+    <h1>CHAPTER 35<br>COMPLETED</h1>
+    <p><b>THE NIGHT IS NOT OVER...</b></p>
+    <p class="sub">NEXT DESTINATION: UNKNOWN</p>
+    <button class="act" id="bNext">Глава 36</button>
+    <button class="act ghost" id="bAgain">Пройти заново</button>
+    <button class="act ghost" id="bMenu">В главное меню</button>
+  </div>
+</div>
+<div id="fade"></div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

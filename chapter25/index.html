@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Глава 25. МУЛЬТЯШНЫЙ РАЗЛОМ — THE CARTOON DIMENSION</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Стартовое меню главы 25 в стиле 19 главы -->
+<div id="menu" class="ov"><div class="box">
+  <div class="act-pill">ГЛАВА 25 ИЗ 60 · THE CARTOON DIMENSION</div>
+  <h1>Матя и потерянный<br>Новый год</h1>
+  <h2>Глава 25. МУЛЬТЯШНЫЙ РАЗЛОМ</h2>
+  <button type="button" class="act" id="bStart">Начать главу</button>
+  <button type="button" class="act ghost" id="bMenuBack">В главное меню</button>
+  <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+  <label><input type="checkbox" id="oSnd" checked> Звук</label>
+</div></div>
+
+<!-- Основное мультяшное пространство: THE CARTOON DIMENSION -->
+<div id="dimViewport" hidden>
+  <div id="sceneStage" class="scene-stage">
+    <!-- Небо, нарисованные облака, плавающие острова, геометрические объекты и декорации -->
+    <div class="sky-backdrop">
+      <div class="drawn-cloud c1"></div>
+      <div class="drawn-cloud c2"></div>
+      <div class="drawn-cloud c3"></div>
+
+      <!-- Летающие геометрические объекты и декорации разных мультяшных миров -->
+      <div class="geo-orb"></div>
+      <div class="geo-prism"></div>
+      <div class="geo-ring"></div>
+
+      <!-- Плавающие острова и необычные деревья -->
+      <div class="floating-island left-isl">
+        <div class="cartoon-tree">
+          <div class="tree-trunk"></div>
+          <div class="tree-canopy t1"></div>
+          <div class="tree-canopy t2"></div>
+        </div>
+        <div class="island-rock"></div>
+      </div>
+
+      <div class="floating-island right-isl">
+        <div class="weird-prop"></div>
+        <div class="island-rock"></div>
+      </div>
+    </div>
+
+    <!-- Кадр «телевизионного переключения каналов» между мирами (Эпизод 5) -->
+    <div id="channelFlicker" class="channel-flicker" hidden>
+      <div class="flicker-banner" id="flickerBanner">CHANNEL SCAN</div>
+    </div>
+
+    <!-- Главная платформа, на которой твёрдо стоит Матя -->
+    <div class="main-platform" id="mainPlatform">
+      <div class="platform-top"></div>
+      <div class="platform-base"></div>
+    </div>
+
+    <!-- Утверждённый мультяшный образ Мати (стоит на платформе, не летает) -->
+    <svg id="matyaArt" viewBox="0 0 300 380" aria-label="Матя">
+      <g id="matyaRig" class="actor" transform="translate(150,364)">
+        <g class="bounce">
+          <rect x="-24" y="-92" width="12" height="72" rx="4" fill="#f7c59f"/>
+          <rect x="12" y="-92" width="12" height="72" rx="4" fill="#f7c59f"/>
+          <path d="M-34 -22h28v14q-14 8 -28 0zM8 -22h28v14q-14 8 -28 0z" fill="#3a284c"/>
+          <path d="M-13 -212 L13 -212 L16 -164 L-16 -164 Z" fill="#f7c59f" stroke="#1e1b2e" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Розовая куртка с воротником и жёлтыми звёздочками -->
+          <rect x="-48" y="-170" width="96" height="82" rx="16" fill="#ff5fa2" stroke="#1e1b2e" stroke-width="3"/>
+          <polygon points="-24,-170 0,-150 -14,-140 -34,-156" fill="#fff0f6" stroke="#1e1b2e" stroke-width="2.5"/>
+          <polygon points="24,-170 0,-150 14,-140 34,-156" fill="#fff0f6" stroke="#1e1b2e" stroke-width="2.5"/>
+          <line x1="0" y1="-150" x2="0" y2="-88" stroke="#c92a6d" stroke-width="3"/>
+          <polygon points="-26,-126 -23,-119 -16,-119 -22,-114 -19,-107 -26,-111 -33,-107 -30,-114 -36,-119 -29,-119" fill="#ffd93b"/>
+          <polygon points="26,-126 29,-119 36,-119 30,-114 33,-107 26,-111 19,-107 22,-114 16,-119 23,-119" fill="#ffd93b"/>
+          <path d="M-48 -156L-80 -122M48 -156L80 -122" stroke="#ff5fa2" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="-82" cy="-120" r="8" fill="#f7c59f"/>
+          <circle cx="82" cy="-120" r="8" fill="#f7c59f"/>
+          <!-- Пушистые кудрявые светло-русые волосы -->
+          <g fill="#dfb872" stroke="#1e1b2e" stroke-width="3">
+            <circle cx="-54" cy="-255" r="23"/><circle cx="54" cy="-255" r="23"/>
+            <circle cx="-58" cy="-222" r="21"/><circle cx="58" cy="-222" r="21"/>
+            <circle cx="-48" cy="-194" r="17"/><circle cx="48" cy="-194" r="17"/>
+            <circle cx="-44" cy="-288" r="22"/><circle cx="44" cy="-288" r="22"/>
+          </g>
+          <circle cx="0" cy="-246" r="52" fill="#f7c59f" stroke="#1e1b2e" stroke-width="3"/>
+          <ellipse cx="-30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65"/>
+          <ellipse cx="30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65"/>
+          <path d="M-50 -264Q-26 -306 0 -288Q26 -306 50 -264Q26 -284 0 -274Q-26 -284 -50 -264Z" fill="#dfb872" stroke="#1e1b2e" stroke-width="3"/>
+          <!-- Большие карие глаза с морганием как в главе 19 -->
+          <g class="blink">
+            <circle cx="-20" cy="-248" r="13.5" fill="#fff" stroke="#1e1b2e" stroke-width="3"/>
+            <circle cx="20" cy="-248" r="13.5" fill="#fff" stroke="#1e1b2e" stroke-width="3"/>
+            <circle cx="-19" cy="-247" r="7.5" fill="#6b3e1e"/>
+            <circle cx="21" cy="-247" r="7.5" fill="#6b3e1e"/>
+            <circle cx="-21" cy="-250" r="2.8" fill="#fff"/>
+            <circle cx="19" cy="-250" r="2.8" fill="#fff"/>
+          </g>
+          <g id="mBrows" stroke="#5a3818" stroke-width="3.5" stroke-linecap="round">
+            <path d="M-33 -267Q-20 -273 -9 -267"/>
+            <path d="M9 -267Q20 -273 33 -267"/>
+          </g>
+          <g id="mMouth">
+            <path id="mPath" d="M-17 -219Q0 -205 17 -219" fill="none" stroke="#1e1b2e" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- Полосатая праздничная шапочка -->
+          <g transform="translate(14,-295) rotate(14)">
+            <polygon points="-24,0 24,0 0,-56" fill="#ff5fa2" stroke="#1e1b2e" stroke-width="2.5"/>
+            <path d="M-17 -16L17 -16M-10 -34L10 -34" stroke="#ffd93b" stroke-width="5"/>
+            <circle cx="0" cy="-60" r="8" fill="#fff" stroke="#1e1b2e" stroke-width="2"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Верхний статус-бар задачи и прогресса -->
+    <div class="status-strip">
+      <span id="taskBadge">EXPLORE THE NEW WORLD</span>
+      <span id="fragBadge">Фрагменты: 0/3</span>
+    </div>
+
+    <!-- Кнопки осмотра пространства -->
+    <div class="look-pad" id="lookPad">
+      <button type="button" class="look-btn" id="bLookLeft">◀ Осмотреть левый край</button>
+      <button type="button" class="look-btn primary" id="bLookCenter">✦ Центр измерения</button>
+      <button type="button" class="look-btn" id="bLookRight">Осмотреть правый край ▶</button>
+    </div>
+  </div>
+
+  <!-- Верхний HUD -->
+  <div id="hud">
+    <span class="badge">Глава 25 из 60 · Мультяшный разлом</span>
+    <span id="hudEp">THE CARTOON DIMENSION</span>
+    <button type="button" class="hud-exit" id="bHudMenu">Меню</button>
+  </div>
+
+  <!-- Системное уведомление -->
+  <div id="sysNotify" hidden>
+    <div class="sn-head">
+      <span class="sn-dot"></span>
+      <span id="snTitle">THE CARTOON DIMENSION</span>
+      <button type="button" class="sn-close" id="bSnClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sn-body" id="snBody"></div>
+  </div>
+
+  <!-- Интерактивная панель эпизодов -->
+  <div id="epPanel" hidden></div>
+
+  <!-- Диалоговое окно с эффектом печати текста и эмоциями как в 19 главе -->
+  <div id="dlg" hidden>
+    <div id="who">Матя</div>
+    <span id="emoBadge" hidden></span>
+    <p id="txt"></p>
+    <div id="choices" hidden></div>
+    <span id="nx">▶</span>
+  </div>
+</div>
+
+<!-- Финал главы 25 -->
+<div id="end" class="ov" hidden><div class="box">
+  <div class="act-pill">CHAPTER 25 COMPLETED.</div>
+  <div class="map-term">
+    <div>WORLD 01 — THE FUTURE [LOCKED]</div>
+    <div>WORLD 02 — TROLL WORLD [LOCKED]</div>
+    <div>WORLD 03 — THE GALAXY [LOCKED]</div>
+    <div>WORLD 04 — UNKNOWN CITY [LOCKED]</div>
+    <div class="hi">FIRST DIMENSIONAL SCAN: COMPLETE.</div>
+    <div class="hi">NEXT DESTINATION: THE FUTURE.</div>
+  </div>
+  <h1 class="fin">THE CARTOON DIMENSION IS OPEN.</h1>
+  <p>Сеть мультяшных миров обнаружена. Следующая остановка — мир будущего.</p>
+  <button type="button" class="act" id="bNext">Перейти к главе 26</button>
+  <button type="button" class="act ghost" id="bMenu">В главное меню</button>
+  <button type="button" class="act ghost" id="bAgain">Пройти главу заново</button>
+</div></div>
+
+<div id="fadeScreen"></div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

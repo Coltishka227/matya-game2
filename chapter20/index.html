@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Глава 20. BALDI'S BASICS: THE MISSING STUDENT</title>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Привычное меню главы 20 -->
+<div id="menu" class="ov"><div class="box">
+  <div class="act-pill">ГЛАВА 20 ИЗ 60 · ПРОПАВШАЯ УЧЕНИЦА</div>
+  <h1>Матя и потерянный<br>Новый год</h1>
+  <h2>Глава 20. BALDI'S BASICS: THE MISSING STUDENT</h2>
+  <button type="button" class="act" id="bStart">Начать главу</button>
+  <button type="button" class="act ghost" id="bMenuBack">В главное меню</button>
+  <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+  <label><input type="checkbox" id="oSnd" checked> Звук</label>
+</div></div>
+
+<!-- Запуск SCHOOL_PROJECT.exe внутри мира Windows -->
+<div id="exeLaunchOv" class="exe-ov" hidden>
+  <div class="exe-win">
+    <div class="exe-bar">
+      <span>CHAPTER_20\SCHOOL_PROJECT.exe</span>
+      <span class="exe-dots">■</span>
+    </div>
+    <div class="exe-body">
+      <div id="exeFreezeText">Запуск SCHOOL_PROJECT.exe...</div>
+      <div id="baldiSplash" hidden>
+        <div class="splash-title">BALDI'S BASICS</div>
+        <div class="splash-sub">WELCOME TO MY SCHOOL!</div>
+      </div>
+      <button type="button" class="act" id="bEnterSchool" hidden>Войти в школу</button>
+    </div>
+  </div>
+</div>
+
+<!-- Перспектива от первого лица внутри псевдо-3D школы в стиле Baldi's Basics Plus -->
+<div id="schoolViewport" hidden>
+  <div id="p3dStage" class="p3d-stage">
+    <!-- Потолок, пол и перспективный коридор/комната -->
+    <div class="p3d-ceiling"></div>
+    <div class="p3d-floor"></div>
+    <div class="p3d-backwall" id="p3dBackwall">
+      <div class="wall-poster" id="wallPoster">MATH IS FUN!</div>
+      <div class="wall-locker-left"></div>
+      <div class="wall-locker-right"></div>
+      <div class="wall-door" id="p3dDoor" title="Дверь">
+        <span class="door-label" id="p3dDoorLabel">ДВЕРЬ</span>
+      </div>
+    </div>
+
+    <!-- Матя — персонаж в коридоре, нарисованный средствами HTML/CSS -->
+    <div id="baldiSprite" class="char-sprite matya-sprite" aria-label="Матя" hidden>
+      <div class="matya-hat"><span></span></div>
+      <div class="matya-hair">
+        <div class="matya-face">
+          <div class="matya-eye l"><i></i></div>
+          <div class="matya-eye r"><i></i></div>
+          <div class="matya-smile" id="baldiMouth"></div>
+        </div>
+      </div>
+      <div class="matya-coat">
+        <div class="matya-collar left"></div>
+        <div class="matya-collar right"></div>
+        <span class="matya-star star-one">★</span>
+        <span class="matya-star star-two">★</span>
+        <span class="matya-star star-three">★</span>
+        <span class="matya-star star-four">★</span>
+        <div class="matya-arm left"></div>
+        <div class="matya-arm right"></div>
+      </div>
+      <div class="matya-legs">
+        <div></div><div></div>
+      </div>
+    </div>
+
+    <div id="principalSprite" class="char-sprite principal-sprite" hidden>
+      <div class="prin-hat"></div>
+      <div class="prin-head">
+        <div class="prin-eye l"></div>
+        <div class="prin-eye r"></div>
+        <div class="prin-mouth"></div>
+      </div>
+      <div class="prin-suit"></div>
+    </div>
+
+    <!-- Индикатор состояния школьного коридора -->
+    <div class="proximity-bar" id="proximityBar">
+      <span id="proxLabel">Школа: спокойная обстановка</span>
+      <span id="nbCountBadge">Тетради: 0/3</span>
+    </div>
+
+    <!-- Панель управления от первого лица (мышь / сенсор / кнопки) -->
+    <div class="nav-pad" id="navPad">
+      <button type="button" class="nav-btn" id="bTurnLeft">◀ Повернуть влево</button>
+      <button type="button" class="nav-btn primary" id="bMoveForward">▲ Шаг вперёд</button>
+      <button type="button" class="nav-btn" id="bTurnRight">Повернуть вправо ▶</button>
+    </div>
+  </div>
+
+  <!-- Верхний HUD -->
+  <div id="hud">
+    <span class="badge">Глава 20 из 60 · Пропавшая ученица</span>
+    <span id="hudEp">Эпизод 1/5: Добро пожаловать в школу!</span>
+    <button class="hud-exit" id="bHudMenu" type="button">Меню</button>
+  </div>
+
+  <!-- Системное уведомление -->
+  <div id="sysNotify" hidden>
+    <div class="sn-head">
+      <span class="sn-dot"></span>
+      <span id="snTitle">BALDI'S BASICS</span>
+      <button type="button" class="sn-close" id="bSnClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sn-body" id="snBody"></div>
+  </div>
+
+  <!-- Рабочая панель эпизодов (тетради, правила/кабинет, побег, компьютерная комната) -->
+  <div id="epPanel" hidden></div>
+
+  <!-- Диалоговое окно -->
+  <div id="dlg" hidden>
+    <div id="who"></div>
+    <div id="txt"></div>
+    <div id="choices" hidden></div>
+    <span id="nx">▶</span>
+  </div>
+</div>
+
+<!-- Финал главы 20 -->
+<div id="end" class="ov" hidden><div class="box">
+  <div class="act-pill">ГЛАВА 20 ЗАВЕРШЕНА</div>
+  <h1 class="fin">THE SCHOOL KNOWS YOU.</h1>
+  <p>Запись на экране гласила: <b>STUDENT: MATYA · ARRIVAL: EXPECTED · EXIT: NOT FOUND</b>.</p>
+  <p class="tbc">Балди произнёс: «Well... that's strange.» Впереди — Глава 21.</p>
+  <button type="button" class="act" id="bNext">Перейти к следующей главе</button>
+  <button type="button" class="act ghost" id="bMenu">В главное меню</button>
+  <button type="button" class="act ghost" id="bAgain">Пройти главу заново</button>
+</div></div>
+
+<div id="blackout"></div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

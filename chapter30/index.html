@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Глава 30. Мультяшный коллапс</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Share+Tech+Mono&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Terminal episode overlay -->
+<div id="terminal" hidden>
+  <div class="term-inner">
+    <pre id="termOut"></pre>
+    <div class="term-line"><span class="prompt">&gt;</span> <input id="termIn" autocomplete="off" spellcheck="false"></div>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="matyaPortrait" title="Матя">
+    <svg viewBox="0 0 80 100" width="48" height="60"><use href="#matyaSvg"></use></svg>
+  </div>
+  <div id="session">CHAPTER 30 / 60<br>CARTOON COLLAPSE</div>
+  <div id="epLabel">Эпизод 1/6</div>
+  <div id="goal">Цель: —</div>
+  <div id="inv" hidden><span id="invItems"></span></div>
+</div>
+
+<!-- World -->
+<div id="gameWrap" hidden>
+  <div id="world">
+    <div id="map"></div>
+    <div id="entities"></div>
+    <div id="player" class="matya-char idle">
+      <svg viewBox="0 0 80 120" width="100%" height="100%">
+        <g class="body">
+          <polygon points="40,2 28,20 52,20" fill="#e53935"/>
+          <rect x="28" y="16" width="24" height="5" fill="#fff"/>
+          <rect x="28" y="12" width="24" height="4" fill="#e53935"/>
+          <rect x="28" y="8" width="24" height="4" fill="#fff"/>
+          <circle cx="40" cy="3" r="3" fill="#ffd54f"/>
+          <ellipse cx="40" cy="36" rx="28" ry="20" fill="#c9a66b"/>
+          <ellipse cx="16" cy="34" rx="11" ry="13" fill="#b8955a"/>
+          <ellipse cx="64" cy="34" rx="11" ry="13" fill="#b8955a"/>
+          <ellipse cx="24" cy="22" rx="10" ry="11" fill="#d4b483"/>
+          <ellipse cx="56" cy="22" rx="10" ry="11" fill="#d4b483"/>
+          <ellipse cx="40" cy="18" rx="13" ry="11" fill="#c9a66b"/>
+          <ellipse cx="12" cy="46" rx="8" ry="10" fill="#b8955a"/>
+          <ellipse cx="68" cy="46" rx="8" ry="10" fill="#b8955a"/>
+          <ellipse cx="40" cy="42" rx="17" ry="15" fill="#f5d0b0"/>
+          <ellipse cx="32" cy="40" rx="6" ry="7" fill="#fff"/>
+          <ellipse cx="48" cy="40" rx="6" ry="7" fill="#fff"/>
+          <ellipse cx="32" cy="41" rx="3.5" ry="4" fill="#5d4037"/>
+          <ellipse cx="48" cy="41" rx="3.5" ry="4" fill="#5d4037"/>
+          <circle cx="33.5" cy="40" r="1.5" fill="#fff"/>
+          <circle cx="49.5" cy="40" r="1.5" fill="#fff"/>
+          <path d="M34 50 Q40 54 46 50" stroke="#8d6e63" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M20 58 L20 98 L60 98 L60 58 Q40 66 20 58Z" fill="#ff4d9a"/>
+          <path d="M20 58 Q40 50 60 58 L54 64 Q40 58 26 64Z" fill="#ff7eb3"/>
+          <polygon points="28,72 29.5,76 34,76 30.5,79 32,83 28,80.5 24,83 25.5,79 22,76 26.5,76" fill="#ffd54f"/>
+          <polygon points="52,76 53.2,79.5 57,79.5 54,82 55.2,85.5 52,83 48.8,85.5 50,82 47,79.5 50.8,79.5" fill="#ffd54f"/>
+        </g>
+        <g class="leg-l"><rect x="26" y="96" width="11" height="18" rx="3" fill="#5d4037"/><ellipse cx="31.5" cy="114" rx="7" ry="3.5" fill="#3e2723"/></g>
+        <g class="leg-r"><rect x="43" y="96" width="11" height="18" rx="3" fill="#5d4037"/><ellipse cx="48.5" cy="114" rx="7" ry="3.5" fill="#3e2723"/></g>
+      </svg>
+    </div>
+    <div id="prompt" hidden>E — взаимодействовать</div>
+  </div>
+</div>
+
+<!-- Touch controls -->
+<div id="touch" hidden>
+  <div id="joyBase"><div id="joyKnob"></div></div>
+  <button id="btnE" type="button">E</button>
+</div>
+
+<!-- Dialogue -->
+<div id="dlg" hidden>
+  <div id="who"></div>
+  <p id="txt"></p>
+  <span id="nx">▶</span>
+</div>
+
+<!-- Overlay panels / puzzles -->
+<div id="overlay" hidden>
+  <div class="panel-box" id="panelContent"></div>
+</div>
+
+<!-- Silhouette -->
+<div id="silhouette" hidden>
+  <div class="sil-figure"></div>
+  <p id="silText"></p>
+  <button class="act" id="silOk" hidden>Продолжить</button>
+</div>
+
+<!-- Photo scene -->
+<div id="photoScene" hidden>
+  <div id="photoStage"></div>
+  <div id="photoFlash"></div>
+  <div id="photoCaptions" hidden></div>
+</div>
+
+<!-- Menu -->
+<div id="menu" class="ov">
+  <div class="box">
+    <h1>Матя и потерянный<br>Новый год</h1>
+    <h2>Глава 30. Мультяшный коллапс</h2>
+    <p class="sub">30 из 60 · Финал мультяшной арки</p>
+    <button class="act" id="bStart">Начать</button>
+    <button class="act ghost" id="bNew" hidden>Начать заново</button>
+    <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+    <label><input type="checkbox" id="oSnd" checked> Звук</label>
+  </div>
+</div>
+
+<div id="end" class="ov" hidden>
+  <div class="box">
+    <h1 class="fin">CHAPTER 30<br>COMPLETED</h1>
+    <p><b>CARTOON ARC: COMPLETED</b></p>
+    <p class="sub">THE CARTOON ADVENTURE HAS COME TO AN END.</p>
+    <p class="sub">NEXT: GAME UNIVERSE</p>
+    <button class="act" id="bNext">Глава 31</button>
+    <button class="act ghost" id="bAgain">Пройти заново</button>
+    <button class="act ghost" id="bMenu">В главное меню</button>
+  </div>
+</div>
+
+<div id="fade"></div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

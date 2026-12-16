@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Глава 39. Самые странные соседи</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="hud">
+    <div id="matyaPortrait" title="Матя"><div class="mp"></div></div>
+    <div id="session">CHAPTER 39 / 60<br>AQUA TEEN HUNGER FORCE</div>
+    <div id="epLabel">Эпизод 1/6</div>
+    <div id="goal">Цель: —</div>
+    <button id="btnInv" type="button" class="hud-btn alt" aria-label="Инвентарь">🎒</button>
+    <button id="btnPause" type="button" class="hud-btn" aria-label="Пауза">ESC</button>
+  </header>
+
+  <main id="gameWrap" hidden>
+    <canvas id="cv"></canvas>
+    <div id="hintBar" hidden></div>
+    <div id="dlgBox" hidden>
+      <div id="dlgWho"></div>
+      <div id="dlgText"></div>
+      <div class="dlg-hint">Нажми E или кликни, чтобы продолжить</div>
+    </div>
+    <div id="touch" hidden>
+      <div id="joyBase"><div id="joyKnob"></div></div>
+      <div class="touch-btns">
+        <button id="tAct" type="button" aria-label="Взаимодействовать">E</button>
+        <button id="tInv" type="button" aria-label="Инвентарь">🎒</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="menu" class="ov">
+    <div class="box">
+      <h1>Матя и потерянный<br>Новый год</h1>
+      <h2>Глава 39. Самые странные соседи</h2>
+      <p class="sub">39 из 60 · Aqua Teen Hunger Force · без звука</p>
+      <button class="act" id="bStart" type="button">Начать</button>
+      <button class="act ghost" id="bNew" type="button" hidden>Начать заново</button>
+      <button class="act ghost" id="bMenuBack" type="button">В главное меню</button>
+      <label class="chk"><input type="checkbox" id="oAnim" checked> Анимации</label>
+    </div>
+  </div>
+
+  <div id="overlay" class="ov" hidden>
+    <div class="box modal-box">
+      <button class="x-btn" id="bCloseModal" type="button" aria-label="Закрыть">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

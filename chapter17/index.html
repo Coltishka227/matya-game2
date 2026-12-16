@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Глава 17. Установщик Windows</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="setupSky" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#081e4a"/>
+    <stop offset=".52" stop-color="#14459c"/>
+    <stop offset="1" stop-color="#282266"/>
+  </linearGradient>
+  <radialGradient id="setupAura" cx="50%" cy="42%" r="55%">
+    <stop offset="0" stop-color="#7ce8ff" stop-opacity=".72"/>
+    <stop offset=".48" stop-color="#9775fa" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#081e4a" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="winPaneGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".24"/>
+    <stop offset="1" stop-color="#b197fc" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="diskDoorMetal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3b5b94"/>
+    <stop offset=".5" stop-color="#1a2c4e"/>
+    <stop offset="1" stop-color="#2b1e54"/>
+  </linearGradient>
+</defs></svg>
+
+<!-- Огромный цифровой мир установщика Windows 11 -->
+<div id="world">
+  <!-- Панель 1: Залы установщика WINDOWS SETUP -->
+  <div class="panel">
+    <svg id="sceneSetupWorld" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <rect width="1600" height="900" fill="url(#setupSky)"/>
+      <circle cx="800" cy="370" r="560" fill="url(#setupAura)"/>
+
+      <!-- Коридоры и светящиеся системные панели -->
+      <g stroke="#8ceeff" stroke-width="2.5" opacity=".32" fill="none">
+        <path d="M0 175 Q420 120 800 180 T1600 155"/>
+        <path d="M0 515 Q480 570 800 505 T1600 535"/>
+        <rect x="130" y="95" width="320" height="190" rx="18" fill="url(#winPaneGrad)"/>
+        <rect x="1150" y="105" width="320" height="190" rx="18" fill="url(#winPaneGrad)"/>
+      </g>
+
+      <!-- Большой экран / окно WINDOWS SETUP в центре -->
+      <g id="setupHeroScreen" transform="translate(800,320)">
+        <rect x="-330" y="-175" width="660" height="310" rx="24" fill="#0d2963" fill-opacity=".86" stroke="#7ce8ff" stroke-width="4"/>
+        <rect x="-306" y="-150" width="612" height="258" rx="16" fill="#091b42" stroke="#b197fc" stroke-width="2"/>
+        <text x="0" y="-82" text-anchor="middle" fill="#aef6ff" font-size="34" font-weight="900" font-family="Nunito,sans-serif">WINDOWS SETUP</text>
+        <text x="0" y="-34" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" font-family="Nunito,sans-serif">Добро пожаловать в среду установки Windows</text>
+        <text id="worldModeBadge" x="0" y="18" text-anchor="middle" fill="#d0bfff" font-size="18" font-weight="800" font-family="Nunito,sans-serif">ЭТАП ПОДГОТОВКИ ПАРАМЕТРОВ СИСТЕМЫ</text>
+        <rect x="-190" y="52" width="380" height="32" rx="16" fill="#173b82" stroke="#7ce8ff" stroke-width="2"/>
+        <text id="worldConfigLine" x="0" y="74" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" font-family="Nunito,sans-serif">Язык: Русский · Редакция: —</text>
+      </g>
+
+      <!-- Пять светящихся дверей этапов настройки (вступление) -->
+      <g id="fiveStageDoors" transform="translate(800,565)">
+        <rect x="-390" y="-58" width="128" height="92" rx="14" fill="#123578" stroke="#7ce8ff" stroke-width="3"/>
+        <text x="-326" y="-6" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Nunito,sans-serif">1. ЯЗЫК</text>
+
+        <rect x="-232" y="-58" width="128" height="92" rx="14" fill="#123578" stroke="#9775fa" stroke-width="3"/>
+        <text x="-168" y="-6" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Nunito,sans-serif">2. РЕДАКЦИЯ</text>
+
+        <rect x="-74" y="-58" width="148" height="92" rx="14" fill="#123578" stroke="#7ce8ff" stroke-width="3"/>
+        <text x="0" y="-6" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Nunito,sans-serif">3. ЛИЦЕНЗИЯ</text>
+
+        <rect x="104" y="-58" width="148" height="92" rx="14" fill="#123578" stroke="#9775fa" stroke-width="3"/>
+        <text x="178" y="-6" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Nunito,sans-serif">4. УСТАНОВКА</text>
+
+        <rect x="282" y="-58" width="118" height="92" rx="14" fill="#123578" stroke="#7ce8ff" stroke-width="3"/>
+        <text x="341" y="-6" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Nunito,sans-serif">5. ПРОВЕРКА</text>
+      </g>
+
+      <!-- Платформа пола коридора установщика -->
+      <path d="M0 682 Q400 668 800 682 T1600 678 L1600 900 L0 900 Z" fill="#0b1f4c" stroke="#7ce8ff" stroke-width="4"/>
+    </svg>
+  </div>
+
+  <!-- Панель 2: Зал финальной двери DISK MANAGEMENT -->
+  <div class="panel">
+    <svg id="sceneDiskGateWorld" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <rect width="1600" height="900" fill="url(#setupSky)"/>
+      <circle cx="980" cy="430" r="520" fill="url(#setupAura)"/>
+
+      <!-- Огромная металлическая дверь DISK MANAGEMENT -->
+      <g id="diskManagementGate" transform="translate(1060,445)">
+        <rect x="-155" y="-235" width="310" height="445" rx="22" fill="url(#diskDoorMetal)" stroke="#7ce8ff" stroke-width="5"/>
+        <rect x="-126" y="-202" width="252" height="378" rx="14" fill="#0c1b3a" stroke="#b197fc" stroke-width="3"/>
+        <text x="0" y="-128" text-anchor="middle" fill="#aef6ff" font-size="24" font-weight="900" font-family="ui-monospace,Consolas,monospace">DISK MANAGEMENT</text>
+        <!-- Виртуальные диски и потоки данных за дверью -->
+        <rect x="-92" y="-76" width="184" height="58" rx="10" fill="#153775" stroke="#5ce1e6" stroke-width="2.5"/>
+        <text x="0" y="-40" text-anchor="middle" fill="#fff" font-size="16" font-weight="800" font-family="Nunito,sans-serif">VIRTUAL DISK 0</text>
+        <rect x="-92" y="-2" width="184" height="58" rx="10" fill="#23296e" stroke="#b197fc" stroke-width="2.5"/>
+        <text x="0" y="34" text-anchor="middle" fill="#e5dbff" font-size="16" font-weight="800" font-family="Nunito,sans-serif">PARTITIONS &amp; DATA</text>
+        <circle cx="114" cy="14" r="11" fill="#ffd166"/>
+      </g>
+
+      <path d="M0 682 L1600 682 L1600 900 L0 900 Z" fill="#0b1f4c" stroke="#7ce8ff" stroke-width="4"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Спрайт Мати (единственная главная героиня арки) -->
+<svg id="cast" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <g id="matG" class="actor" style="transform:translate(470px,818px)"><g class="bounce">
+    <rect x="-24" y="-92" width="12" height="72" rx="4" fill="#f7c59f"/>
+    <rect x="12" y="-92" width="12" height="72" rx="4" fill="#f7c59f"/>
+    <path d="M-34 -22h28v14q-14 8 -28 0zM8 -22h28v14q-14 8 -28 0z" fill="#3a284c"/>
+    <path id="matNeck" d="M-13 -212 L13 -212 L16 -164 L-16 -164 Z" fill="#f7c59f" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-12 -192 Q0 -184 12 -192" fill="none" stroke="#d89672" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="-48" y="-170" width="96" height="82" rx="16" fill="#ff5fa2" stroke="#222" stroke-width="3"/>
+    <polygon points="-24,-170 0,-150 -14,-140 -34,-156" fill="#fff0f6" stroke="#222" stroke-width="2.5"/>
+    <polygon points="24,-170 0,-150 14,-140 34,-156" fill="#fff0f6" stroke="#222" stroke-width="2.5"/>
+    <line x1="0" y1="-150" x2="0" y2="-88" stroke="#c92a6d" stroke-width="3"/>
+    <polygon points="-26,-126 -23,-119 -16,-119 -22,-114 -19,-107 -26,-111 -33,-107 -30,-114 -36,-119 -29,-119" fill="#ffd93b"/>
+    <polygon points="26,-126 29,-119 36,-119 30,-114 33,-107 26,-111 19,-107 22,-114 16,-119 23,-119" fill="#ffd93b"/>
+    <path d="M-48 -156L-80 -122M48 -156L80 -122" stroke="#ff5fa2" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="-82" cy="-120" r="8" fill="#f7c59f"/><circle cx="82" cy="-120" r="8" fill="#f7c59f"/>
+    <g fill="#dfb872" stroke="#222" stroke-width="3">
+      <circle cx="-54" cy="-255" r="23"/><circle cx="54" cy="-255" r="23"/>
+      <circle cx="-58" cy="-222" r="21"/><circle cx="58" cy="-222" r="21"/>
+      <circle cx="-48" cy="-194" r="17"/><circle cx="48" cy="-194" r="17"/>
+      <circle cx="-44" cy="-288" r="22"/><circle cx="44" cy="-288" r="22"/>
+    </g>
+    <circle cx="0" cy="-246" r="52" fill="#f7c59f" stroke="#222" stroke-width="3"/>
+    <ellipse cx="-30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65"/>
+    <ellipse cx="30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65"/>
+    <path d="M-50 -264Q-26 -306 0 -288Q26 -306 50 -264Q26 -284 0 -274Q-26 -284 -50 -264Z" fill="#dfb872" stroke="#222" stroke-width="3"/>
+    <g class="blink">
+      <circle cx="-20" cy="-248" r="13.5" fill="#fff" stroke="#222" stroke-width="3"/>
+      <circle cx="20" cy="-248" r="13.5" fill="#fff" stroke="#222" stroke-width="3"/>
+      <circle cx="-19" cy="-247" r="7.5" fill="#6b3e1e"/>
+      <circle cx="21" cy="-247" r="7.5" fill="#6b3e1e"/>
+      <circle cx="-21" cy="-250" r="2.8" fill="#fff"/>
+      <circle cx="19" cy="-250" r="2.8" fill="#fff"/>
+    </g>
+    <g id="mBrows" stroke="#5a3818" stroke-width="3.5" stroke-linecap="round">
+      <path d="M-33 -267Q-20 -273 -9 -267"/>
+      <path d="M9 -267Q20 -273 33 -267"/>
+    </g>
+    <g id="mMouth">
+      <path id="mPath" d="M-17 -219Q0 -205 17 -219" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(14,-295) rotate(14)">
+      <polygon points="-24,0 24,0 0,-56" fill="#ff5fa2" stroke="#222" stroke-width="2.5"/>
+      <path d="M-17 -16L17 -16M-10 -34L10 -34" stroke="#ffd93b" stroke-width="5"/>
+      <circle cx="0" cy="-60" r="8" fill="#fff" stroke="#222" stroke-width="2"/>
+    </g>
+  </g></g>
+</svg>
+
+<!-- Верхний HUD -->
+<div id="hud" hidden>
+  <span class="badge">Арка: «Операция: Новая система» · Глава 17 из 60</span>
+  <span id="hudTask">WINDOWS SETUP</span>
+  <button class="hud-exit" id="bHudMenu" type="button">Меню</button>
+</div>
+
+<!-- Системное уведомление -->
+<div id="sysNotify" hidden>
+  <div class="sn-head">
+    <span class="sn-dot" id="snDot"></span>
+    <span id="snTitle">WINDOWS SETUP</span>
+    <button type="button" class="sn-close" id="bSnClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="sn-body" id="snBody"></div>
+</div>
+
+<!-- Основная интерактивная панель для 5 заданий -->
+<div id="tray" hidden></div>
+
+<!-- Диалоговое окно -->
+<div id="dlg" hidden>
+  <div id="who"></div>
+  <span id="emoBadge" hidden></span>
+  <p id="txt"></p>
+  <div id="choices" hidden></div>
+  <span id="nx">▶</span>
+</div>
+
+<!-- Золотая карточка ГЛАВА №017 -->
+<div id="cardModal" hidden>
+  <div class="card-modal-box">
+    <div class="act-pill">ПАРАМЕТРЫ УСТАНОВКИ ГОТОВЫ · ГЛАВА №017</div>
+    <div class="gold-card" id="goldCard" tabindex="0" role="button" aria-label="Перевернуть золотую карточку">
+      <div class="card-face card-front">
+        <div class="card-label">ЗОЛОТАЯ КАРТОЧКА</div>
+        <div class="card-title">ГЛАВА №017</div>
+        <div class="card-note">Нажмите, чтобы прочесть оборотную сторону</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">ОБОРОТНАЯ СТОРОНА</div>
+        <div class="card-quote">«СЛЕДУЮЩИЙ ЭТАП — ПОДГОТОВКА ДИСКА»</div>
+        <div class="card-note">Нажмите, чтобы повернуть карточку</div>
+      </div>
+    </div>
+    <button class="act" id="bCardFinish">Завершить главу 17</button>
+  </div>
+</div>
+
+<!-- Меню главы -->
+<div id="menu" class="ov"><div class="box">
+  <div class="act-pill">АРКА «ОПЕРАЦИЯ: НОВАЯ СИСТЕМА» · ГЛАВА 17 ИЗ 60</div>
+  <h1>Матя и потерянный<br>Новый год</h1>
+  <h2>Глава 17. Установщик Windows</h2>
+  <button class="act" id="bStart">Войти в среду установки</button>
+  <button class="act ghost" id="bMenuBack">В главное меню</button>
+  <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+  <label><input type="checkbox" id="oSnd" checked> Звук</label>
+</div></div>
+
+<!-- Экран завершения главы 17 -->
+<div id="end" class="ov" hidden><div class="box">
+  <div class="act-pill">ГЛАВА 17 ЗАВЕРШЕНА</div>
+  <h1 class="fin">ГЛАВА 18<br>«ЧИСТЫЙ ДИСК»</h1>
+  <p><b>Параметры установщика подтверждены.</b> Дверь <b>DISK MANAGEMENT</b> открыта.</p>
+  <p class="tbc">Следующая глава: Глава 18 — «Чистый диск»</p>
+  <button class="act" id="bNext">Перейти к главе 18</button>
+  <button class="act ghost" id="bMenu">В главное меню</button>
+  <button class="act ghost" id="bAgain">Пройти главу заново</button>
+</div></div>
+
+<div id="blackout"></div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

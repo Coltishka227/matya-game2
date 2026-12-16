@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Глава 33. Мир из кубов</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Верхний HUD в стиле глав 31–32 -->
+  <header id="hud">
+    <div id="matyaPortrait" title="Матя"><div class="mp"></div></div>
+    <div id="session">CHAPTER 33 / 60<br>MINECRAFT</div>
+    <div id="epLabel">Эпизод 1/6</div>
+    <div id="goal">Цель: —</div>
+    <button id="btnPause" type="button" class="hud-btn" aria-label="Пауза">ESC</button>
+  </header>
+
+  <!-- Игровое поле -->
+  <main id="gameWrap" hidden>
+    <canvas id="cv"></canvas>
+
+    <!-- Хотбар Minecraft -->
+    <div id="hotbar" aria-label="Хотбар"></div>
+
+    <!-- Подсказка взаимодействия -->
+    <div id="hintBar" hidden></div>
+
+    <!-- Сенсорное управление -->
+    <div id="touch" hidden>
+      <div id="joyBase"><div id="joyKnob"></div></div>
+      <div class="touch-btns">
+        <button id="tJump" type="button" aria-label="Прыжок">▲</button>
+        <button id="tMine" type="button" aria-label="Добыть">⛏</button>
+        <button id="tPlace" type="button" aria-label="Поставить">▣</button>
+        <button id="tUse" type="button" aria-label="Взаимодействовать">E</button>
+        <button id="tInv" type="button" aria-label="Инвентарь">🎒</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Стартовое меню в стиле глав 31–32 -->
+  <div id="menu" class="ov">
+    <div class="box">
+      <h1>Матя и потерянный<br>Новый год</h1>
+      <h2>Глава 33. Мир из кубов</h2>
+      <p class="sub">33 из 60 · Вселенная Minecraft · без звука</p>
+      <button class="act" id="bStart" type="button">Начать</button>
+      <button class="act ghost" id="bNew" type="button" hidden>Начать заново</button>
+      <button class="act ghost" id="bMenuBack" type="button">В главное меню</button>
+      <label class="chk"><input type="checkbox" id="oAnim" checked> Анимации</label>
+    </div>
+  </div>
+
+  <!-- Модальное окно (инвентарь, крафт, книги, пауза, финал) -->
+  <div id="overlay" class="ov" hidden>
+    <div class="box modal-box" id="modalBox">
+      <button class="x-btn" id="bCloseModal" type="button" aria-label="Закрыть">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

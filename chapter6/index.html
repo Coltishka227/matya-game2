@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Глава 7. Город забытых вещей</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="portalRoomBg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#19162e"/><stop offset=".55" stop-color="#292149"/><stop offset="1" stop-color="#14182b"/>
+  </linearGradient>
+  <linearGradient id="lostCityBg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1b264b"/><stop offset=".52" stop-color="#2c3b6e"/><stop offset="1" stop-color="#1e2744"/>
+  </linearGradient>
+  <radialGradient id="goldCardPortal">
+    <stop offset="0" stop-color="#fff8d6" stop-opacity="1"/>
+    <stop offset=".42" stop-color="#ffd166" stop-opacity=".9"/>
+    <stop offset=".78" stop-color="#9b87ff" stop-opacity=".45"/>
+    <stop offset="1" stop-color="#9b87ff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="cityLampGlow">
+    <stop offset="0" stop-color="#ffe885" stop-opacity=".7"/>
+    <stop offset="1" stop-color="#ffe885" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="cyanGlow">
+    <stop offset="0" stop-color="#7ce8ff" stop-opacity=".6"/>
+    <stop offset="1" stop-color="#7ce8ff" stop-opacity="0"/>
+  </radialGradient>
+</defs></svg>
+
+<div id="world">
+  <div class="panel"><svg></svg></div>
+  <div class="panel"><svg></svg></div>
+</div>
+
+<svg id="cast" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Матя -->
+  <g id="matG" class="actor" style="transform:translate(-360px,840px)"><g class="bounce">
+    <rect x="-24" y="-92" width="12" height="72" rx="4" fill="#ffd93b"/><rect x="12" y="-92" width="12" height="72" rx="4" fill="#ffd93b"/>
+    <rect x="-46" y="-165" width="92" height="78" rx="14" fill="#7c5cff" stroke="#222" stroke-width="3"/>
+    <path d="M-46 -155L-78 -122M46 -155L78 -122" stroke="#ffd93b" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="0" cy="-255" r="56" fill="#ffd93b" stroke="#222" stroke-width="3"/>
+    <path d="M-54 -268Q0 -345 54 -268Q36 -306 0 -306Q-36 -306 -54 -268Z" fill="#ff7fb0" stroke="#222" stroke-width="3"/>
+    <g class="blink">
+      <circle cx="-20" cy="-258" r="14" fill="#fff" stroke="#222" stroke-width="3"/>
+      <circle cx="20" cy="-258" r="14" fill="#fff" stroke="#222" stroke-width="3"/>
+      <circle cx="-18" cy="-257" r="6" fill="#2c3e8c"/>
+      <circle cx="22" cy="-257" r="6" fill="#2c3e8c"/>
+    </g>
+    <path d="M-20 -226Q0 -210 20 -226" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-44 -304Q-24 -385 22 -368Q48 -355 44 -304Z" fill="#e5484d"/>
+    <rect x="-50" y="-314" width="100" height="14" rx="7" fill="#fff"/><circle cx="22" cy="-372" r="11" fill="#fff"/>
+  </g></g>
+
+  <!-- Губка Боб -->
+  <g id="bobG" class="actor" style="transform:translate(-220px,840px)"><g class="bounce">
+    <rect x="-30" y="-95" width="14" height="75" fill="#ffd93b"/><rect x="16" y="-95" width="14" height="75" fill="#ffd93b"/>
+    <path d="M-44 -22h44v16q-22 10 -44 0zM16 -22h44v16q-22 10 -44 0z" fill="#222"/>
+    <rect x="-72" y="-160" width="144" height="62" rx="8" fill="#8b5a2b"/><rect x="-72" y="-182" width="144" height="26" fill="#fff"/><polygon points="0,-182 -9,-168 0,-136 9,-168" fill="#e5484d"/>
+    <rect x="-76" y="-345" width="152" height="170" rx="24" fill="#ffd93b"/>
+    <g fill="#e8b92a"><circle cx="-52" cy="-210" r="8"/><circle cx="48" cy="-195" r="6"/><circle cx="-58" cy="-300" r="6"/><circle cx="55" cy="-320" r="9"/></g>
+    <g class="blink"><circle cx="-26" cy="-285" r="26" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="26" cy="-285" r="26" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="-22" cy="-283" r="11" fill="#4aa3e0"/><circle cx="30" cy="-283" r="11" fill="#4aa3e0"/><circle cx="-21" cy="-283" r="5" fill="#111"/><circle cx="31" cy="-283" r="5" fill="#111"/></g>
+    <g id="bBrows" stroke="#222" stroke-width="3" stroke-linecap="round"><path d="M-44 -312l-8 -10M-30 -314l-3 -12M-16 -312l3 -12"/><path d="M16 -312l-3 -12M30 -314l3 -12M44 -312l8 -10"/></g>
+    <ellipse cx="0" cy="-262" rx="9" ry="7" fill="#e8b92a"/><circle cx="-48" cy="-230" r="5" fill="#e8a02a"/><circle cx="48" cy="-230" r="5" fill="#e8a02a"/>
+    <g id="bMouth"><path id="bPath" d="M-42 -240Q0 -190 42 -240Q0 -222 -42 -240Z" fill="#a8262c" stroke="#222" stroke-width="4" stroke-linejoin="round"/><rect x="-14" y="-232" width="12" height="13" fill="#fff" stroke="#222" stroke-width="2"/><rect x="2" y="-232" width="12" height="13" fill="#fff" stroke="#222" stroke-width="2"/></g>
+    <path d="M-76 -160Q-110 -150 -112 -120" stroke="#ffd93b" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <g class="wave"><path d="M76 -160Q110 -200 120 -250" stroke="#ffd93b" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="120" cy="-256" r="11" fill="#ffd93b"/></g>
+    <path d="M-70 -345Q-50 -440 30 -400Q60 -380 72 -345Z" fill="#e5484d"/><rect x="-78" y="-356" width="156" height="18" rx="9" fill="#fff"/><circle cx="30" cy="-408" r="14" fill="#fff"/>
+  </g></g>
+
+  <!-- Патрик -->
+  <g id="patG" class="actor" style="transform:translate(1900px,840px)"><g class="bounce b2">
+    <ellipse cx="-30" cy="-12" rx="30" ry="16" fill="#f4909d"/><ellipse cx="34" cy="-12" rx="30" ry="16" fill="#f4909d"/>
+    <path d="M-78 -120Q-92 -270 -34 -350Q0 -410 34 -350Q92 -270 78 -120Z" fill="#f4909d"/>
+    <path d="M-70 -150L-100 -190Q-120 -215 -95 -230M70 -150L102 -200Q120 -225 96 -240" stroke="#f4909d" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M-78 -150H78L72 -76Q0 -56 -72 -76Z" fill="#4fb35a"/><g fill="#a868d8"><circle cx="-40" cy="-122" r="9"/><circle cx="0" cy="-108" r="9"/><circle cx="42" cy="-124" r="9"/></g>
+    <g class="blink"><circle cx="-22" cy="-290" r="17" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="22" cy="-290" r="17" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="-18" cy="-288" r="6" fill="#111"/><circle cx="26" cy="-288" r="6" fill="#111"/></g>
+    <g id="pBrows" stroke="#8a3a5a" stroke-width="7" stroke-linecap="round"><path d="M-42 -318L-10 -310"/><path d="M42 -318L10 -310"/></g>
+    <g id="pMouth"><path id="pPath" d="M-26 -250Q0 -232 26 -250Q0 -244 -26 -250Z" fill="#b02a50" stroke="#7a1d3a" stroke-width="5" stroke-linecap="round"/></g>
+    <path d="M-56 -330Q-30 -440 20 -420Q60 -400 56 -330Z" fill="#e5484d"/><rect x="-62" y="-342" width="124" height="16" rx="8" fill="#fff"/><circle cx="22" cy="-424" r="13" fill="#fff"/>
+  </g></g>
+</svg>
+
+<div id="hud" hidden>
+  <span class="badge">Акт II · Глава 7</span>
+  <span id="hudTask">Город забытых вещей</span>
+</div>
+
+<div id="bub" hidden></div>
+<div id="tray" hidden></div>
+<div id="dlg" hidden><div id="who"></div><p id="txt"></p><span id="nx">▶</span></div>
+
+<!-- Сюжетный поворот: «Чужое воспоминание» -->
+<div id="twistModal" hidden>
+  <div class="twist-box">
+    <div id="twistRelicSvg" class="twist-relic-wrap"></div>
+    <p class="twist-sub">Среди восстановленных вещей Матя замечает странный небольшой предмет — будто знакомый, но без прямых подсказок, чей он.</p>
+    <div id="twistLines" class="twist-lines"></div>
+    <button class="act gold" id="bTwistContinue" hidden>Продолжить</button>
+  </div>
+</div>
+
+<!-- Финальная золотая карточка -->
+<div id="finalCardOverlay" hidden>
+  <div class="gold-card-wrap">
+    <div class="gold-card flipped" id="finalGoldCard">
+      <div class="gc-face gc-back" style="transform:none">
+        <div class="gc-corner tl">✦</div><div class="gc-corner tr">✦</div>
+        <div class="gc-corner bl">✦</div><div class="gc-corner br">✦</div>
+        <div class="gc-note-title">СЛЕДУЮЩАЯ ОСТАНОВКА —</div>
+        <div class="gc-note-main">МЕСТО, КОТОРОГО НЕ ДОЛЖНО СУЩЕСТВОВАТЬ</div>
+        <svg class="gc-emblem" viewBox="-100 -100 200 200" style="width:74px;height:74px;margin-top:10px">
+          <g fill="none" stroke="#5a3800" stroke-width="7" stroke-linecap="round">
+            <circle r="72" stroke-dasharray="14 8"/>
+            <polygon points="0,-50 44,26 -44,26"/>
+            <circle r="13" fill="#5a3800"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <button class="act gold" id="bFinishChapter7">Завершить главу 7</button>
+  </div>
+</div>
+
+<div id="menu" class="ov"><div class="box">
+  <div class="act-pill">АКТ II · ПОТЕРЯННОЕ ВРЕМЯ</div>
+  <h1>Матя и потерянный<br>Новый год</h1>
+  <h2>Глава 7. Город забытых вещей</h2>
+  <button class="act" id="bStart">Начать</button>
+  <button class="act ghost" id="bNew" hidden>Начать заново</button>
+  <label><input type="checkbox" id="oAnim" checked> Анимации</label>
+  <label><input type="checkbox" id="oSnd" checked> Звук</label>
+</div></div>
+
+<div id="end" class="ov" hidden><div class="box">
+  <h1 class="fin">ГЛАВА 7<br>ЗАВЕРШЕНА</h1>
+  <p><b>ГОРОД ЗАБЫТЫХ ВЕЩЕЙ</b></p>
+  <p>Следующая глава: <b>«МЕСТО, КОТОРОГО НЕ ДОЛЖНО СУЩЕСТВОВАТЬ»</b></p>
+  <p class="tbc">ПРОДОЛЖЕНИЕ СЛЕДУЕТ…</p>
+  <button class="act" id="bNext">Глава 8</button>
+  <button class="act ghost" id="bAgain">Пройти заново</button>
+  <button class="act ghost" id="bMenu">В главное меню</button>
+</div></div>
+
+<div id="portalFlash"></div>
+<div id="blackout"></div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

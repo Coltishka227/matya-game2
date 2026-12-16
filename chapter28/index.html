@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Глава 28 — Галактика не ждёт! | Матя и потерянный Новый год</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="gameRoot">
+    <!-- Стартовое меню главы 28 -->
+    <section id="menu" class="menu-screen" aria-label="Меню главы 28">
+      <div class="menu-card">
+        <div class="world-tag">NEXT CONNECTION: THE GALAXY · WANDER OVER YONDER</div>
+        <h1 class="menu-title">Глава 28: Галактика не ждёт!</h1>
+        <p class="menu-sub">
+          После спасения музыки в Поп-деревне межпространственный сигнал приводит Матю в яркую галактику,
+          где её встречают неунывающий Уондер и решительная Сильвия. Впереди — загадочная планета, энергетический комплекс и столкновение с Лордом Хейтером и Командиром Пиперсом!
+        </p>
+
+        <div class="menu-options">
+          <label class="opt-toggle">
+            <span>Анимации космоса и персонажей</span>
+            <input type="checkbox" id="oAnim" checked />
+          </label>
+          <label class="opt-toggle">
+            <span>Космические звуки и музыка</span>
+            <input type="checkbox" id="oSnd" checked />
+          </label>
+          <label class="opt-range">
+            <span>Громкость звука</span>
+            <input type="range" id="oVol" min="0" max="100" value="75" />
+          </label>
+        </div>
+
+        <div class="menu-actions">
+          <button id="bStart" class="btn-primary">Начать приключение</button>
+          <button id="bMenuBack" class="btn-ghost">В главное меню</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Основной игровой экран -->
+    <main id="galaxyViewport" class="galaxy-viewport loc-space" hidden>
+      <!-- Космическое небо с разноцветными звёздами -->
+      <div id="spaceBackdrop" class="space-backdrop">
+        <div class="nebula n1"></div>
+        <div class="nebula n2"></div>
+        <div class="star-field" id="starField" aria-hidden="true"></div>
+      </div>
+
+      <!-- Стилизованные локации Wander Over Yonder (7 уникальных сцен) -->
+      <svg id="worldSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="planetPink" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#fde047" />
+            <stop offset="55%" stop-color="#fb7185" />
+            <stop offset="100%" stop-color="#9d174d" />
+          </radialGradient>
+          <radialGradient id="planetTeal" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#a7f3d0" />
+            <stop offset="55%" stop-color="#14b8a6" />
+            <stop offset="100%" stop-color="#115e59" />
+          </radialGradient>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="coreDanger" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#fca5a5" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="#ef4444" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- 1. Космическое пространство с разноцветными звёздами и станцией вдалеке -->
+        <g id="locSpace">
+          <circle cx="320" cy="240" r="95" fill="url(#planetPink)" />
+          <ellipse cx="320" cy="240" rx="145" ry="26" fill="none" stroke="#fde047" stroke-width="8" transform="rotate(-16 320 240)" />
+          <circle cx="1290" cy="210" r="68" fill="url(#planetTeal)" />
+          <!-- Стилизованная космическая станция вдалеке -->
+          <g class="float-slow" transform="translate(820, 340)">
+            <ellipse cx="0" cy="0" rx="170" ry="44" fill="#a855f7" stroke="#facc15" stroke-width="5" />
+            <path d="M-95 -10 Q0 -115 95 -10 Z" fill="#38bdf8" stroke="#fef08a" stroke-width="4" />
+            <circle cx="-65" cy="6" r="14" fill="#fef08a" />
+            <circle cx="0" cy="10" r="16" fill="#fef08a" />
+            <circle cx="65" cy="6" r="14" fill="#fef08a" />
+          </g>
+        </g>
+
+        <!-- 2. Необычная космическая станция Уондера и Сильвии (интерьер) -->
+        <g id="locStation" hidden>
+          <rect x="0" y="0" width="1600" height="720" fill="#2e1065" opacity="0.88" />
+          <!-- Большой иллюминатор -->
+          <circle cx="800" cy="295" r="165" fill="#0f172a" stroke="#facc15" stroke-width="10" />
+          <circle cx="755" cy="255" r="34" fill="#fb7185" />
+          <circle cx="855" cy="315" r="22" fill="#38bdf8" />
+          <!-- Панели, инопланетный автомат и стол -->
+          <rect x="190" y="340" width="150" height="270" rx="26" fill="#ec4899" stroke="#fef08a" stroke-width="5" />
+          <rect x="220" y="375" width="90" height="90" rx="14" fill="#fef08a" />
+          <rect x="1180" y="420" width="240" height="190" rx="22" fill="#0284c7" stroke="#38bdf8" stroke-width="5" />
+          <rect x="560" y="540" width="480" height="80" rx="20" fill="#f59e0b" stroke="#78350f" stroke-width="4" />
+          <rect x="0" y="690" width="1600" height="210" fill="#4c1d95" />
+          <line x1="0" y1="690" x2="1600" y2="690" stroke="#facc15" stroke-width="6" />
+        </g>
+
+        <!-- 3. Поверхность неизвестной планеты -->
+        <g id="locPlanetSurface" hidden>
+          <circle cx="1260" cy="180" r="95" fill="#fde047" opacity="0.85" />
+          <!-- Парящие камни и необычные природные образования -->
+          <g class="float-slow">
+            <polygon points="360,260 440,225 495,280 415,320" fill="#c084fc" stroke="#4c1d95" stroke-width="4" />
+            <polygon points="1110,295 1190,265 1235,315 1155,348" fill="#38bdf8" stroke="#0c4a6e" stroke-width="4" />
+          </g>
+          <!-- Странные существа на заднем плане -->
+          <g class="float-slow" transform="translate(940, 520)">
+            <ellipse cx="0" cy="0" rx="34" ry="24" fill="#fb923c" stroke="#431407" stroke-width="3" />
+            <circle cx="-10" cy="-6" r="5" fill="#fff" /><circle cx="10" cy="-6" r="5" fill="#fff" />
+            <circle cx="-10" cy="-6" r="2.5" fill="#000" /><circle cx="10" cy="-6" r="2.5" fill="#000" />
+          </g>
+          <path d="M-60 640 Q420 510 860 630 T1680 590 L1680 900 L-60 900 Z" fill="#a855f7" />
+          <path d="M-60 700 Q800 640 1660 700 L1660 900 L-60 900 Z" fill="#ec4899" />
+        </g>
+
+        <!-- 4. Лес необычных светящихся растений -->
+        <g id="locPlanetForest" hidden>
+          <path d="M-60 630 Q480 510 920 620 T1680 580 L1680 900 L-60 900 Z" fill="#0f766e" />
+          <!-- Необычные деревья и светящиеся растения -->
+          <g transform="translate(310, 440)">
+            <path d="M-18 240 Q0 110 -12 0 L12 0 Q0 110 18 240 Z" fill="#fde047" />
+            <circle cx="0" cy="-15" r="88" fill="#2dd4bf" stroke="#ccfbf1" stroke-width="5" />
+            <circle cx="-48" cy="22" r="46" fill="#f472b6" />
+            <circle cx="52" cy="18" r="48" fill="#a855f7" />
+          </g>
+          <g transform="translate(1280, 450)">
+            <path d="M-18 230 Q0 110 -12 0 L12 0 Q0 110 18 230 Z" fill="#fb923c" />
+            <circle cx="0" cy="-12" r="84" fill="#38bdf8" stroke="#e0f2fe" stroke-width="5" />
+            <circle cx="-46" cy="24" r="44" fill="#facc15" />
+          </g>
+          <path d="M-60 705 Q800 660 1660 705 L1660 900 L-60 900 Z" fill="#14b8a6" />
+        </g>
+
+        <!-- 5. Заброшенный энергетический комплекс -->
+        <g id="locComplex" hidden>
+          <rect x="0" y="0" width="1600" height="710" fill="#1e1b4b" />
+          <polygon points="360,690 520,240 1080,240 1240,690" fill="#312e81" stroke="#38bdf8" stroke-width="5" />
+          <rect x="610" y="300" width="380" height="190" rx="22" fill="#0f172a" stroke="#f43f5e" stroke-width="5" />
+          <circle cx="800" cy="395" r="56" fill="#fb923c" opacity="0.85" />
+          <rect x="0" y="690" width="1600" height="210" fill="#1e293b" />
+          <line x1="0" y1="690" x2="1600" y2="690" stroke="#f43f5e" stroke-width="5" />
+        </g>
+
+        <!-- 6. Внутреннее помещение энергетического ядра -->
+        <g id="locCoreRoom" hidden>
+          <rect x="0" y="0" width="1600" height="720" fill="#14092a" />
+          <circle id="coreAuraSvg" cx="800" cy="330" r="240" fill="url(#coreGlow)" />
+          <!-- Энергетические потоки -->
+          <path d="M220 330 L640 330 M960 330 L1380 330 M800 90 L800 200 M800 460 L800 650" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" opacity="0.7" />
+          <circle id="coreSphereSvg" cx="800" cy="330" r="108" fill="#38bdf8" stroke="#fef08a" stroke-width="8" />
+          <circle cx="800" cy="330" r="54" fill="#fef08a" />
+          <rect x="0" y="695" width="1600" height="205" fill="#1e1b4b" />
+        </g>
+
+        <!-- 7. Площадка для финальной сцены -->
+        <g id="locFinalePad" hidden>
+          <circle cx="1290" cy="185" r="88" fill="#fde047" />
+          <circle cx="310" cy="215" r="64" fill="#f472b6" />
+          <path d="M-60 665 Q800 585 1660 665 L1660 900 L-60 900 Z" fill="#22c55e" />
+          <ellipse cx="800" cy="725" rx="460" ry="52" fill="#fef08a" opacity="0.75" />
+        </g>
+      </svg>
+
+      <!-- Верхний HUD -->
+      <header id="hud" class="hud">
+        <div class="hud-left">
+          <button id="bHudMenu" class="chip-btn">Меню</button>
+          <span id="hudEp" class="hud-ep">Эпизод 1/6: Неизвестная галактика</span>
+        </div>
+        <div class="hud-right">
+          <span id="missionBadge" class="badge">THE GALAXY · СТАНЦИЯ</span>
+          <span id="counterBadge" class="badge alt">Прогресс: 0/6</span>
+          <button id="bQuickMute" class="chip-btn" title="Звук">🔊</button>
+        </div>
+      </header>
+
+      <!-- Системное уведомление -->
+      <div id="sysNotify" class="sys-notify" hidden>
+        <div id="sysNotifyTitle" class="sys-notify-title">GALACTIC STATUS</div>
+        <div id="sysNotifySub" class="sys-notify-sub">Событие</div>
+      </div>
+
+      <!-- Интерактивные горячие точки сцены -->
+      <div id="sceneProps" class="scene-props"></div>
+
+      <!-- Персонажи на сцене -->
+      <div id="castStage" class="cast-stage">
+        <!-- Матя (канонический дизайн проекта) -->
+        <svg id="matyaCast" class="woy-char matya-pos" viewBox="0 0 300 380" aria-label="Матя">
+          <g id="matyaRig" class="actor" transform="translate(150,364)">
+            <ellipse cx="0" cy="4" rx="54" ry="10" fill="rgba(16,32,58,.35)" />
+            <g class="char-idle">
+              <rect x="-24" y="-92" width="12" height="72" rx="4" fill="#f7c59f" />
+              <rect x="12" y="-92" width="12" height="72" rx="4" fill="#f7c59f" />
+              <path d="M-34 -22h28v14q-14 8 -28 0zM8 -22h28v14q-14 8 -28 0z" fill="#3a284c" />
+              <path d="M-13 -212 L13 -212 L16 -164 L-16 -164 Z" fill="#f7c59f" stroke="#1e1b2e" stroke-width="3" stroke-linejoin="round" />
+              <rect x="-48" y="-170" width="96" height="82" rx="16" fill="#ff5fa2" stroke="#1e1b2e" stroke-width="3" />
+              <polygon points="-24,-170 0,-150 -14,-140 -34,-156" fill="#fff0f6" stroke="#1e1b2e" stroke-width="2.5" />
+              <polygon points="24,-170 0,-150 14,-140 34,-156" fill="#fff0f6" stroke="#1e1b2e" stroke-width="2.5" />
+              <line x1="0" y1="-150" x2="0" y2="-88" stroke="#c92a6d" stroke-width="3" />
+              <polygon points="-26,-126 -23,-119 -16,-119 -22,-114 -19,-107 -26,-111 -33,-107 -30,-114 -36,-119 -29,-119" fill="#ffd93b" />
+              <polygon points="26,-126 29,-119 36,-119 30,-114 33,-107 26,-111 19,-107 22,-114 16,-119 23,-119" fill="#ffd93b" />
+              <path d="M-48 -156L-80 -122M48 -156L80 -122" stroke="#ff5fa2" stroke-width="12" stroke-linecap="round" />
+              <circle cx="-82" cy="-120" r="8" fill="#f7c59f" />
+              <circle cx="82" cy="-120" r="8" fill="#f7c59f" />
+              <g fill="#dfb872" stroke="#1e1b2e" stroke-width="3">
+                <circle cx="-54" cy="-255" r="23" /><circle cx="54" cy="-255" r="23" />
+                <circle cx="-58" cy="-222" r="21" /><circle cx="58" cy="-222" r="21" />
+                <circle cx="-48" cy="-194" r="17" /><circle cx="48" cy="-194" r="17" />
+                <circle cx="-44" cy="-288" r="22" /><circle cx="44" cy="-288" r="22" />
+              </g>
+              <circle cx="0" cy="-246" r="52" fill="#f7c59f" stroke="#1e1b2e" stroke-width="3" />
+              <ellipse cx="-30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65" />
+              <ellipse cx="30" cy="-232" rx="8" ry="4.5" fill="#ff8fb8" opacity=".65" />
+              <path d="M-50 -264Q-26 -306 0 -288Q26 -306 50 -264Q26 -284 0 -274Q-26 -284 -50 -264Z" fill="#dfb872" stroke="#1e1b2e" stroke-width="3" />
+              <g class="blink">
+                <circle cx="-20" cy="-248" r="13.5" fill="#fff" stroke="#1e1b2e" stroke-width="3" />
+                <circle cx="20" cy="-248" r="13.5" fill="#fff" stroke="#1e1b2e" stroke-width="3" />
+                <circle cx="-19" cy="-247" r="7.5" fill="#6b3e1e" />
+                <circle cx="21" cy="-247" r="7.5" fill="#6b3e1e" />
+                <circle cx="-21" cy="-250" r="2.8" fill="#fff" />
+                <circle cx="19" cy="-250" r="2.8" fill="#fff" />
+              </g>
+              <g stroke="#5a3818" stroke-width="3.5" stroke-linecap="round">
+                <path d="M-33 -267Q-20 -273 -9 -267" />
+                <path d="M9 -267Q20 -273 33 -267" />
+              </g>
+              <path id="matyaMouth" d="M-17 -219Q0 -205 17 -219" fill="none" stroke="#1e1b2e" stroke-width="4" stroke-linecap="round" />
+              <g transform="translate(14,-295) rotate(14)">
+                <polygon points="-24,0 24,0 0,-56" fill="#ff5fa2" stroke="#1e1b2e" stroke-width="2.5" />
+                <path d="M-17 -16L17 -16M-10 -34L10 -34" stroke="#ffd93b" stroke-width="5" />
+                <circle cx="0" cy="-60" r="8" fill="#fff" stroke="#1e1b2e" stroke-width="2" />
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Уондер (Wander: оранжевое пушистое тело, большая зелёная шляпа со звёздочкой, выразительное лицо и улыбка) -->
+        <svg id="wanderCast" class="woy-char wander-pos" viewBox="0 0 260 340" aria-label="Уондер">
+          <g class="char-idle">
+            <!-- Ноги -->
+            <rect x="98" y="250" width="16" height="58" rx="7" fill="#fb923c" stroke="#431407" stroke-width="3" />
+            <rect x="146" y="250" width="16" height="58" rx="7" fill="#fb923c" stroke="#431407" stroke-width="3" />
+            <ellipse cx="104" cy="310" rx="22" ry="9" fill="#1e293b" stroke="#090d16" stroke-width="3" />
+            <ellipse cx="156" cy="310" rx="22" ry="9" fill="#1e293b" stroke="#090d16" stroke-width="3" />
+            <!-- Руки -->
+            <path d="M88 188 L46 218" stroke="#fb923c" stroke-width="14" stroke-linecap="round" />
+            <path d="M172 188 L214 218" stroke="#fb923c" stroke-width="14" stroke-linecap="round" />
+            <!-- Оранжевое пушистое туловище -->
+            <ellipse cx="130" cy="212" rx="44" ry="52" fill="#f97316" stroke="#431407" stroke-width="3.5" />
+            <ellipse cx="130" cy="216" rx="26" ry="34" fill="#fdba74" />
+            <!-- Голова -->
+            <ellipse cx="130" cy="136" rx="44" ry="38" fill="#f97316" stroke="#431407" stroke-width="3.5" />
+            <!-- Большая зелёная шляпа Уондера с жёлтой лентой и звёздочкой -->
+            <ellipse cx="130" cy="102" rx="86" ry="18" fill="#16a34a" stroke="#052e16" stroke-width="3.5" />
+            <path d="M76 100 Q92 26 136 22 Q178 24 184 100 Z" fill="#22c55e" stroke="#052e16" stroke-width="3.5" />
+            <path d="M80 94 Q130 104 180 94" fill="none" stroke="#facc15" stroke-width="7" />
+            <polygon points="130,52 135,64 148,64 138,71 142,83 130,76 118,83 122,71 112,64 125,64" fill="#fde047" stroke="#854d0e" stroke-width="2" />
+            <!-- Выразительные глаза и широкая улыбка -->
+            <g class="blink">
+              <ellipse cx="114" cy="132" rx="11" ry="13" fill="#fff" stroke="#431407" stroke-width="2.5" />
+              <ellipse cx="146" cy="132" rx="11" ry="13" fill="#fff" stroke="#431407" stroke-width="2.5" />
+              <circle cx="116" cy="132" r="5.5" fill="#1c1917" />
+              <circle cx="148" cy="132" r="5.5" fill="#1c1917" />
+            </g>
+            <path id="wanderMouth" d="M108 152 Q130 172 152 152" fill="none" stroke="#431407" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+        </svg>
+
+        <!-- Сильвия (Sylvia: синий зборнак, вытянутая морда, косичка/грива, жилет/упряжь) -->
+        <svg id="sylviaCast" class="woy-char sylvia-pos" viewBox="0 0 280 370" aria-label="Сильвия">
+          <g class="char-idle">
+            <!-- Ноги -->
+            <rect x="96" y="264" width="24" height="72" rx="10" fill="#2563eb" stroke="#0f172a" stroke-width="3.5" />
+            <rect x="160" y="264" width="24" height="72" rx="10" fill="#2563eb" stroke="#0f172a" stroke-width="3.5" />
+            <ellipse cx="106" cy="338" rx="24" ry="10" fill="#1e3a8a" stroke="#0f172a" stroke-width="3" />
+            <ellipse cx="174" cy="338" rx="24" ry="10" fill="#1e3a8a" stroke="#0f172a" stroke-width="3" />
+            <!-- Хвост -->
+            <path d="M196 244 Q242 232 248 262 Q226 278 192 264 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="3" />
+            <!-- Синее крепкое тело и упряжь -->
+            <ellipse cx="140" cy="212" rx="58" ry="64" fill="#3b82f6" stroke="#0f172a" stroke-width="3.5" />
+            <path d="M96 176 L184 236 M184 176 L96 236" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" />
+            <circle cx="140" cy="206" r="14" fill="#fde047" stroke="#78350f" stroke-width="3" />
+            <!-- Руки -->
+            <path d="M84 186 L46 226" stroke="#3b82f6" stroke-width="18" stroke-linecap="round" />
+            <path d="M196 186 L234 226" stroke="#3b82f6" stroke-width="18" stroke-linecap="round" />
+            <!-- Шея и характерная голова/морда Сильвии -->
+            <rect x="122" y="114" width="36" height="44" rx="12" fill="#3b82f6" stroke="#0f172a" stroke-width="3" />
+            <path d="M158 58 Q194 74 186 116 L158 112 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="3" />
+            <ellipse cx="132" cy="92" rx="46" ry="34" fill="#3b82f6" stroke="#0f172a" stroke-width="3.5" />
+            <ellipse cx="104" cy="100" rx="26" ry="18" fill="#60a5fa" stroke="#0f172a" stroke-width="3" />
+            <!-- Глаза и мимика -->
+            <g class="blink">
+              <circle cx="122" cy="82" r="10.5" fill="#fff" stroke="#0f172a" stroke-width="2.5" />
+              <circle cx="148" cy="82" r="10.5" fill="#fff" stroke="#0f172a" stroke-width="2.5" />
+              <circle cx="120" cy="82" r="5" fill="#0f172a" />
+              <circle cx="146" cy="82" r="5" fill="#0f172a" />
+            </g>
+            <path id="sylviaMouth" d="M94 106 Q112 114 128 105" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+        </svg>
+
+        <!-- Лорд Хейтер (Lord Hater: скелет-злодей в красном плаще с молниями, корона-череп) -->
+        <svg id="haterCast" class="woy-char hater-pos actor-hidden" viewBox="0 0 280 370" aria-label="Лорд Хейтер">
+          <g class="char-idle">
+            <!-- Плащ -->
+            <path d="M74 148 L206 148 L236 338 L44 338 Z" fill="#dc2626" stroke="#450a0a" stroke-width="4" />
+            <path d="M92 152 L188 152 L204 332 L76 332 Z" fill="#18181b" />
+            <!-- Жёлтые молнии на плаще -->
+            <polyline points="68,210 86,232 72,244 92,272" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
+            <polyline points="212,210 194,232 208,244 188,272" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
+            <!-- Голова-череп с короной -->
+            <ellipse cx="140" cy="96" rx="40" ry="38" fill="#f8fafc" stroke="#09090b" stroke-width="3.5" />
+            <polygon points="104,64 116,36 130,58 140,28 150,58 164,36 176,64" fill="#facc15" stroke="#713f12" stroke-width="3" />
+            <!-- Пылающие глаза и злодейский оскал -->
+            <ellipse cx="125" cy="94" rx="10" ry="12" fill="#22c55e" stroke="#09090b" stroke-width="2.5" />
+            <ellipse cx="155" cy="94" rx="10" ry="12" fill="#22c55e" stroke="#09090b" stroke-width="2.5" />
+            <rect x="118" y="114" width="44" height="14" rx="5" fill="#fff" stroke="#09090b" stroke-width="2.5" />
+            <line x1="129" y1="114" x2="129" y2="128" stroke="#09090b" stroke-width="2" />
+            <line x1="140" y1="114" x2="140" y2="128" stroke="#09090b" stroke-width="2" />
+            <line x1="151" y1="114" x2="151" y2="128" stroke="#09090b" stroke-width="2" />
+          </g>
+        </svg>
+
+        <!-- Командир Пиперс (Commander Peepers: одноглазый военачальник с высоким шлемом-молнией) -->
+        <svg id="peepersCast" class="woy-char peepers-pos actor-hidden" viewBox="0 0 210 270" aria-label="Командир Пиперс">
+          <g class="char-idle">
+            <rect x="78" y="196" width="14" height="48" rx="6" fill="#18181b" />
+            <rect x="118" y="196" width="14" height="48" rx="6" fill="#18181b" />
+            <rect x="68" y="138" width="74" height="62" rx="14" fill="#dc2626" stroke="#09090b" stroke-width="3.5" />
+            <!-- Голова-глаз и высокий шлем с жёлтым гребнем -->
+            <circle cx="105" cy="104" r="36" fill="#ffffff" stroke="#09090b" stroke-width="3.5" />
+            <circle cx="105" cy="106" r="14" fill="#ef4444" stroke="#09090b" stroke-width="2.5" />
+            <circle cx="105" cy="106" r="6" fill="#09090b" />
+            <path d="M68 92 Q105 62 142 92 L134 52 L76 52 Z" fill="#18181b" stroke="#09090b" stroke-width="3" />
+            <polygon points="105,12 118,52 92,52" fill="#facc15" stroke="#713f12" stroke-width="2.5" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Панель заданий и головоломок -->
+      <section id="epPanel" class="ep-panel" hidden></section>
+
+      <!-- Диалоговое окно с анимацией текста -->
+      <section id="dlg" class="dlg" hidden>
+        <div class="dlg-head">
+          <span id="dlgWho" class="dlg-who">Персонаж</span>
+          <span id="dlgMood" class="dlg-mood">Эмоция</span>
+        </div>
+        <p id="dlgText" class="dlg-text"></p>
+        <div id="dlgChoices" class="dlg-choices" hidden></div>
+        <div class="dlg-foot">
+          <button id="dlgNext" class="btn-primary sm">Далее</button>
+        </div>
+      </section>
+
+      <!-- Вспышка перехода и системные статусы -->
+      <div id="portalFlash" class="portal-flash" hidden>
+        <div id="portalBadge" class="portal-badge">NEXT CONNECTION: UNKNOWN CITY</div>
+        <div id="nextHintBanner" class="next-hint" hidden></div>
+      </div>
+
+      <div id="fadeScreen" class="fade-screen"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <!-- Финальный экран главы 28 -->
+    <section id="end" class="end-screen" hidden>
+      <div class="end-card">
+        <div class="end-badge">CHAPTER 28 COMPLETED</div>
+        <h2>THE GALAXY IS SAFE</h2>
+        <div class="status-terminal">
+          <div>GALACTIC SYSTEM: STABLE</div>
+          <div>PLANET STATUS: SAVED</div>
+          <div>UNKNOWN SIGNAL: DETECTED · SIGNAL ORIGIN: UNKNOWN</div>
+          <div>DIMENSIONAL NETWORK: CONNECTED · NEXT CONNECTION: UNKNOWN CITY</div>
+        </div>
+        <div class="end-next-label">NEXT: CHAPTER 29 — SMILING FRIENDS</div>
+        <div class="end-actions">
+          <button id="bNext" class="btn-primary">Продолжить (Глава 29)</button>
+          <button id="bAgain" class="btn-ghost">Пройти главу заново</button>
+          <button id="bMenu" class="btn-ghost">В главное меню</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
