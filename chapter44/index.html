@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Глава 44 — Город, которого нет на карте</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="ch44-body">
+  <div id="ch44Root" class="ch44-root">
+    <!-- Стартовое меню -->
+    <section id="ch44Menu" class="ch44-menu">
+      <div class="ch44-menu-card">
+        <div class="ch44-tag">ПРИКЛЮЧЕНИЕ · ИССЛЕДОВАНИЕ · ГЛАВА 44</div>
+        <h1 class="ch44-title">Город, которого нет на карте</h1>
+        <p class="ch44-sub">
+          Огромный загадочный город замер в тишине. Нет прохожих, часы показывают странное время,
+          а улицы приводят не туда, куда должны. Проведи Матю через <b>6 районов</b>, реши загадки
+          и разбуди спящий город.
+        </p>
+        <div class="ch44-menu-actions">
+          <button id="ch44BtnStart" type="button" class="ch44-btn ch44-btn-primary">Начать исследование</button>
+          <button id="ch44BtnContinue" type="button" class="ch44-btn ch44-btn-accent" hidden>Продолжить</button>
+          <button id="ch44BtnMenuBack" type="button" class="ch44-btn ch44-btn-ghost">В главное меню</button>
+        </div>
+        <div class="ch44-menu-hint">Управление: WASD / Стрелки · Shift — бег · E — действие · Esc — пауза</div>
+      </div>
+    </section>
+
+    <!-- Игровой экран -->
+    <main id="ch44Viewport" class="ch44-viewport" hidden>
+      <canvas id="ch44Canvas" class="ch44-canvas"></canvas>
+      <div id="ch44Fade" class="ch44-fade"></div>
+
+      <!-- Компактный HUD -->
+      <header id="ch44Hud" class="ch44-hud">
+        <div class="ch44-hud-group">
+          <button id="ch44BtnPause" type="button" class="ch44-chip" title="Пауза (Esc)">⏸</button>
+          <span id="ch44HudEp" class="ch44-pill ch44-pill-ep">Эпизод 1/6</span>
+          <span id="ch44HudTitle" class="ch44-pill ch44-pill-title">Пустая площадь</span>
+        </div>
+        <div class="ch44-hud-group">
+          <span id="ch44HudTask" class="ch44-pill ch44-pill-task">0/4</span>
+          <span id="ch44HudSecrets" class="ch44-pill ch44-pill-secret">✦ 0/6</span>
+          <button id="ch44BtnMute" type="button" class="ch44-chip" title="Звук">🔊</button>
+        </div>
+      </header>
+
+      <!-- Уведомление -->
+      <div id="ch44Toast" class="ch44-toast" hidden>
+        <div id="ch44ToastTitle" class="ch44-toast-title"></div>
+        <div id="ch44ToastSub" class="ch44-toast-sub"></div>
+      </div>
+
+      <!-- Диалоговое окно (Typewriter) -->
+      <section id="ch44Dlg" class="ch44-dlg" hidden>
+        <div class="ch44-dlg-head">
+          <span id="ch44DlgWho" class="ch44-dlg-who">Матя</span>
+        </div>
+        <p id="ch44DlgText" class="ch44-dlg-text"></p>
+        <div class="ch44-dlg-foot">
+          <span id="ch44DlgHint" class="ch44-dlg-hint">E / Enter / Space / Клик</span>
+          <button id="ch44DlgNext" type="button" class="ch44-btn ch44-btn-sm ch44-btn-primary">Далее ▸</button>
+        </div>
+      </section>
+
+      <!-- Сенсорное управление для мобильных -->
+      <div id="ch44Touch" class="ch44-touch" aria-label="Сенсорное управление">
+        <div class="ch44-dpad">
+          <button type="button" class="ch44-tbtn ch44-up" data-dir="up">▲</button>
+          <button type="button" class="ch44-tbtn ch44-left" data-dir="left">◀</button>
+          <button type="button" class="ch44-tbtn ch44-down" data-dir="down">▼</button>
+          <button type="button" class="ch44-tbtn ch44-right" data-dir="right">▶</button>
+        </div>
+        <button id="ch44TouchE" type="button" class="ch44-tbtn ch44-e">E</button>
+      </div>
+
+      <!-- Пауза -->
+      <section id="ch44PauseModal" class="ch44-modal" hidden>
+        <div class="ch44-modal-card">
+          <h2 class="ch44-modal-title">Пауза</h2>
+          <div class="ch44-pause-row">
+            <label for="ch44VolMusic">Музыка</label>
+            <input id="ch44VolMusic" type="range" min="0" max="100" value="40" />
+          </div>
+          <div class="ch44-pause-row">
+            <label for="ch44VolSfx">Звуковые эффекты</label>
+            <input id="ch44VolSfx" type="range" min="0" max="100" value="75" />
+          </div>
+          <div class="ch44-ep-jump">
+            <span>Эпизоды:</span>
+            <div id="ch44EpBtns" class="ch44-ep-btns"></div>
+          </div>
+          <div class="ch44-menu-actions">
+            <button id="ch44BtnResume" type="button" class="ch44-btn ch44-btn-primary ch44-btn-sm">Продолжить</button>
+            <button id="ch44BtnRestartEp" type="button" class="ch44-btn ch44-btn-ghost ch44-btn-sm">Перезапустить эпизод</button>
+            <button id="ch44BtnPauseMenu" type="button" class="ch44-btn ch44-btn-ghost ch44-btn-sm">В меню главы</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Завершение эпизода -->
+      <section id="ch44EpDoneModal" class="ch44-modal" hidden>
+        <div class="ch44-modal-card">
+          <div class="ch44-tag ch44-tag-ok">РАЙОН ИССЛЕДОВАН</div>
+          <h2 id="ch44EpDoneTitle" class="ch44-modal-title">Эпизод завершён</h2>
+          <p id="ch44EpDoneStats" class="ch44-end-sub"></p>
+          <div class="ch44-menu-actions">
+            <button id="ch44BtnNextEp" type="button" class="ch44-btn ch44-btn-primary">Следующий район →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Финал главы -->
+      <section id="ch44EndModal" class="ch44-modal" hidden>
+        <div class="ch44-modal-card">
+          <div class="ch44-tag ch44-tag-ok">ГОРОД ПРОСНУЛСЯ</div>
+          <h2 class="ch44-end-title">Глава 44 завершена!</h2>
+          <p id="ch44EndSub" class="ch44-end-sub">
+            Фонари зажглись, часы снова пошли, а улицы наполнились тёплым светом и жизнью.
+          </p>
+          <div class="ch44-menu-actions">
+            <button id="ch44BtnNextCh" type="button" class="ch44-btn ch44-btn-primary">К Главе 45 →</button>
+            <button id="ch44BtnReplay" type="button" class="ch44-btn ch44-btn-ghost">Пройти снова</button>
+            <button id="ch44BtnEndMenu" type="button" class="ch44-btn ch44-btn-ghost">В меню главы</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
