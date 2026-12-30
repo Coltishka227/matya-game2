@@ -1,0 +1,15 @@
+.ch47-body{margin:0;background:#0d0a2b;color:#fff;font:700 15px Nunito,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
+.ch47-canvas{width:100vw;height:100vh;height:100dvh;object-fit:contain;display:block}
+.ch47-hud{position:fixed;top:8px;left:8px;right:8px;text-shadow:0 2px 4px #000;pointer-events:none;line-height:1.5}
+.ch47-ov{position:fixed;inset:0;display:grid;place-items:center;background:#08052099;z-index:3}
+.ch47-ov[hidden]{display:none}
+.ch47-card{background:#241a58;border:3px solid #ffd166;border-radius:18px;padding:18px;width:min(440px,86vw);max-height:86vh;overflow:auto;text-align:center}
+.ch47-card button{display:block;width:100%;margin:8px 0;padding:11px;border:0;border-radius:10px;background:#ff4d94;color:#fff;font:inherit;cursor:pointer}
+.ch47-card button:disabled{opacity:.4}
+.ch47-card input{width:100%}
+.ch47-touch{display:none}
+@media (pointer:coarse){.ch47-touch{display:flex;position:fixed;left:8px;right:8px;bottom:8px;justify-content:space-between;align-items:end;z-index:2}}
+.ch47-touch button{width:52px;height:52px;border-radius:50%;border:2px solid #fff8;background:#ffffff26;color:#fff;font:inherit}
+.ch47-pad{display:grid;grid-template:repeat(2,52px)/repeat(3,52px)}
+.ch47-up{grid-column:2}.ch47-left{grid-row:2}.ch47-down{grid-row:2}.ch47-right{grid-row:2}
+.ch47-acts{display:flex;gap:8px}
