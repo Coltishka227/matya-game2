@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Глава 42 — Музыкальный хаос</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="ch42-body">
+<div id="ch42Root" class="ch42-root">
+  <section id="ch42Menu" class="ch42-menu">
+    <div class="ch42-card">
+      <div class="ch42-tag">МУЗЫКАЛЬНОЕ ПРИКЛЮЧЕНИЕ · ГЛАВА 42</div>
+      <h1>Музыкальный хаос</h1>
+      <p>Мир, где всё подчиняется музыке, сбился с ритма. Матя должна пройти шесть зон, поймать такт и вернуть мелодию на место. Звук создаётся прямо в браузере, без загрузок.</p>
+      <div class="ch42-row">
+        <button id="ch42Start" type="button" class="ch42-btn ch42-pri">Начать</button>
+        <button id="ch42Cont" type="button" class="ch42-btn ch42-acc" hidden>Продолжить</button>
+        <button id="ch42ToMenu" type="button" class="ch42-btn ch42-gho">В главное меню</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="ch42Game" class="ch42-game" hidden>
+    <canvas id="ch42Cv"></canvas>
+    <header class="ch42-hud">
+      <button id="ch42BtnPause" type="button" class="ch42-chip" title="Пауза (Esc)">⏸</button>
+      <span id="ch42HEp" class="ch42-pill">Эпизод 1/6</span>
+      <span id="ch42HObj" class="ch42-pill ch42-obj"></span>
+      <span id="ch42HProg" class="ch42-prog"></span>
+      <span id="ch42Eq" class="ch42-eq"><i></i><i></i><i></i><i></i></span>
+      <span id="ch42Hits" class="ch42-pill" hidden></span>
+      <button id="ch42BtnMute" type="button" class="ch42-chip" title="Звук">🔊</button>
+    </header>
+    <div id="ch42Help" class="ch42-help">WASD / стрелки — идти · E — взаимодействие · Esc — пауза</div>
+    <div id="ch42Prompt" class="ch42-prompt" hidden></div>
+    <div id="ch42Banner" class="ch42-banner"></div>
+
+    <section id="ch42Simon" class="ch42-simon" hidden>
+      <div id="ch42SimMsg" class="ch42-msg"></div>
+      <div id="ch42Pads" class="ch42-pads"></div>
+      <div class="ch42-small">Клавиши D F J K или 1–4 · Пробел — послушать ещё раз</div>
+    </section>
+
+    <section id="ch42Puz" class="ch42-puz" hidden>
+      <div id="ch42PuzMsg" class="ch42-msg">Собери мелодию из найденных фрагментов</div>
+      <div id="ch42Slots" class="ch42-slots"></div>
+      <div id="ch42Cards" class="ch42-cards"></div>
+      <div class="ch42-row">
+        <button id="ch42PuzListen" type="button" class="ch42-btn ch42-acc ch42-sm">Послушать мелодию (Пробел)</button>
+        <button id="ch42PuzReset" type="button" class="ch42-btn ch42-gho ch42-sm">Сбросить (Backspace)</button>
+      </div>
+    </section>
+
+    <section id="ch42Dlg" class="ch42-dlg" hidden>
+      <div class="ch42-dlg-head"><span>Матя</span><span id="ch42Emo"></span></div>
+      <p id="ch42Txt"></p>
+      <div class="ch42-dlg-foot"><span>Enter / Space / клик</span><button id="ch42DlgNext" type="button" class="ch42-btn ch42-pri ch42-sm">Далее ▸</button></div>
+    </section>
+
+    <section id="ch42Res" class="ch42-modal" hidden>
+      <div class="ch42-card"><h2 id="ch42ResT"></h2><p id="ch42ResP"></p><div id="ch42ResB" class="ch42-row"></div></div>
+    </section>
+
+    <section id="ch42Pause" class="ch42-modal" hidden>
+      <div class="ch42-card">
+        <h2>Пауза</h2>
+        <label class="ch42-vol">Музыка <input id="ch42VolM" type="range" min="0" max="100" /></label>
+        <label class="ch42-vol">Звуки <input id="ch42VolS" type="range" min="0" max="100" /></label>
+        <div class="ch42-row">
+          <button id="ch42Resume" type="button" class="ch42-btn ch42-pri ch42-sm">Продолжить</button>
+          <button id="ch42Redo" type="button" class="ch42-btn ch42-gho ch42-sm">Заново эпизод</button>
+          <button id="ch42PMenu" type="button" class="ch42-btn ch42-gho ch42-sm">В главное меню</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ch42Final" class="ch42-final" hidden><div id="ch42FinT"></div></section>
+
+    <section id="ch42End" class="ch42-modal" hidden>
+      <div class="ch42-card">
+        <div class="ch42-tag">MUSIC RESTORED</div>
+        <h2>ГЛАВА 42 ЗАВЕРШЕНА</h2>
+        <p>Музыка снова звучит правильно. Впереди новая точка назначения.</p>
+        <div class="ch42-row">
+          <button id="ch42Next" type="button" class="ch42-btn ch42-pri">К Главе 43 →</button>
+          <button id="ch42Replay" type="button" class="ch42-btn ch42-gho">Пройти снова</button>
+          <button id="ch42EMenu" type="button" class="ch42-btn ch42-gho">В главное меню</button>
+        </div>
+      </div>
+    </section>
+    <div id="ch42Fade" class="ch42-fade"></div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
