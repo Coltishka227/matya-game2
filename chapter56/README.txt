@@ -15,3 +15,5 @@
 Прогресс хранится в `localStorage` под ключом `ch56_progress`. Он не меняет другие главы. При завершении вызывается `parent.onChapterCompleted(56, payload)`; перехода на главу 57 нет.
 
 Файлы: `index.html`, `style.css`, `script.js`.
+
+На окончательном экране кнопка «В главное меню» открывает ../index.html.
