@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Глава 41 — Готовка с Матей и Кольтишкой (3D)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="ch41-body">
+  <div id="ch41Root" class="ch41-root">
+    <!-- Стартовое меню -->
+    <section id="ch41Menu" class="ch41-menu">
+      <div class="ch41-menu-card">
+        <div class="ch41-tag">3D КУЛИНАРНАЯ ИСТОРИЯ · ГЛАВА 41</div>
+        <h1 class="ch41-title">Готовка с Матей и Кольтишкой</h1>
+        <p class="ch41-sub">
+          Уютная 3D-кухня, фиксированная камера и живые диалоги. Работает полностью офлайн без
+          сторонних библиотек и загрузок! Матя и Кольтишка готовят <b>большую пиццу</b> и
+          <b>крабсбургеры</b>.
+        </p>
+        <div class="ch41-menu-actions">
+          <button id="ch41BtnStart" type="button" class="ch41-btn ch41-btn-primary">Начать готовку</button>
+          <button id="ch41BtnContinue" type="button" class="ch41-btn ch41-btn-accent" hidden>Продолжить</button>
+          <button id="ch41BtnMenuBack" type="button" class="ch41-btn ch41-btn-ghost">В главное меню</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Игровой экран -->
+    <main id="ch41Viewport" class="ch41-viewport" hidden>
+      <canvas id="ch41Canvas" class="ch41-canvas"></canvas>
+      <div id="ch41Fade" class="ch41-fade"></div>
+
+      <!-- HUD -->
+      <header id="ch41Hud" class="ch41-hud">
+        <div class="ch41-hud-group">
+          <button id="ch41BtnPause" type="button" class="ch41-chip" title="Пауза (Esc)">⏸</button>
+          <span id="ch41HudEp" class="ch41-pill ch41-pill-ep">Эпизод 1/6</span>
+          <span id="ch41HudStep" class="ch41-pill ch41-pill-step">Этап 1/1</span>
+        </div>
+        <div class="ch41-hud-group ch41-hud-center">
+          <span id="ch41HudObj" class="ch41-pill ch41-pill-obj">Подготовь кухню</span>
+        </div>
+        <div class="ch41-hud-group">
+          <button id="ch41BtnQuality" type="button" class="ch41-chip" title="Качество графики">Графика: Высокая</button>
+          <button id="ch41BtnMute" type="button" class="ch41-chip" title="Звук">🔊</button>
+        </div>
+      </header>
+
+      <!-- Системные сообщения -->
+      <div id="ch41SysMsg" class="ch41-sys-msg" hidden>
+        <div class="ch41-sys-code" id="ch41SysCode">PIZZA COMPLETED</div>
+        <div class="ch41-sys-sub" id="ch41SysSub"></div>
+      </div>
+
+      <!-- Интерактивная панель текущего кулинарного шага -->
+      <section id="ch41ActionBar" class="ch41-action-bar" hidden>
+        <div id="ch41ActionHint" class="ch41-action-hint">Выбери действие</div>
+        <div id="ch41ActionBtns" class="ch41-action-btns"></div>
+      </section>
+
+      <!-- Диалоговое окно (Typewriter) -->
+      <section id="ch41Dlg" class="ch41-dlg" hidden>
+        <div class="ch41-dlg-main">
+          <div class="ch41-dlg-head">
+            <span id="ch41DlgWho" class="ch41-dlg-who">Матя</span>
+            <span id="ch41DlgEmo" class="ch41-dlg-emo">радость</span>
+          </div>
+          <p id="ch41DlgText" class="ch41-dlg-text"></p>
+          <div class="ch41-dlg-foot">
+            <span id="ch41DlgHint" class="ch41-dlg-hint">Enter / Space / Клик</span>
+            <button id="ch41DlgNext" type="button" class="ch41-btn ch41-btn-sm ch41-btn-primary">Далее ▸</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Пауза -->
+      <section id="ch41PauseModal" class="ch41-modal" hidden>
+        <div class="ch41-modal-card">
+          <h2 class="ch41-modal-title">Пауза</h2>
+          <div class="ch41-pause-row">
+            <label for="ch41VolMusic">Музыка</label>
+            <input id="ch41VolMusic" type="range" min="0" max="100" value="40" />
+          </div>
+          <div class="ch41-pause-row">
+            <label for="ch41VolSfx">Звуки кухни</label>
+            <input id="ch41VolSfx" type="range" min="0" max="100" value="75" />
+          </div>
+          <div class="ch41-pause-row">
+            <label for="ch41VolType">Звук печати</label>
+            <input id="ch41VolType" type="range" min="0" max="100" value="55" />
+          </div>
+          <div class="ch41-ep-jump">
+            <span>Эпизод:</span>
+            <div id="ch41EpBtns" class="ch41-ep-btns"></div>
+          </div>
+          <div class="ch41-menu-actions">
+            <button id="ch41BtnResume" type="button" class="ch41-btn ch41-btn-primary ch41-btn-sm">Продолжить</button>
+            <button id="ch41BtnRestartEp" type="button" class="ch41-btn ch41-btn-ghost ch41-btn-sm">Заново эпизод</button>
+            <button id="ch41BtnPauseMenu" type="button" class="ch41-btn ch41-btn-ghost ch41-btn-sm">В главное меню</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Финал главы -->
+      <section id="ch41EndModal" class="ch41-modal" hidden>
+        <div class="ch41-modal-card">
+          <div class="ch41-tag ch41-tag-ok">PIZZA COMPLETED · KRABBY BURGERS COMPLETED · COOKING SUCCESSFUL</div>
+          <h2 class="ch41-end-title">ГЛАВА 41 ЗАВЕРШЕНА</h2>
+          <p class="ch41-end-sub">
+            Пицца и крабсбургеры готовы, стол накрыт, а уютный вечер на 3D-кухне запомнится надолго.
+          </p>
+          <div class="ch41-menu-actions">
+            <button id="ch41BtnNextCh" type="button" class="ch41-btn ch41-btn-primary">К Главе 42 →</button>
+            <button id="ch41BtnReplay" type="button" class="ch41-btn ch41-btn-ghost">Пройти снова</button>
+            <button id="ch41BtnEndMenu" type="button" class="ch41-btn ch41-btn-ghost">В главное меню</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
