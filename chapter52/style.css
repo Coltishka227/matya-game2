@@ -1,0 +1,113 @@
+*{box-sizing:border-box}
+.ch52-body{
+  margin:0;
+  background:#1a1630;
+  color:#efe8ff;
+  font:700 15px Nunito,system-ui,sans-serif;
+  overflow:hidden;
+  touch-action:none;
+  user-select:none;
+}
+.ch52-canvas{
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  object-fit:contain;
+  display:block;
+  background:#241b3d;
+  touch-action:none;
+  cursor:default;
+}
+.ch52-hud{
+  position:fixed;
+  top:8px;left:8px;right:8px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  pointer-events:none;
+  line-height:1.45;
+  color:#efe8ff;
+  z-index:2;
+}
+.ch52-hud span{
+  background:#2c2450e6;
+  border:1px solid #8b7bc8;
+  border-radius:20px;
+  padding:7px 13px;
+  box-shadow:0 3px 14px #120c2888;
+  font-size:clamp(11px,1.6vw,15px);
+}
+.ch52-overlay{
+  position:fixed;inset:0;
+  display:grid;place-items:center;
+  background:#120c28aa;
+  padding:16px;
+  z-index:5;
+}
+.ch52-overlay[hidden]{display:none}
+.ch52-card{
+  width:min(500px,92vw);
+  max-height:88vh;
+  overflow:auto;
+  background:linear-gradient(160deg,#3a2f6a,#2a2148 55%,#35285a);
+  border:3px solid #b9a4ff;
+  border-radius:20px;
+  padding:22px;
+  color:#f4efff;
+  box-shadow:0 18px 55px #0a0618cc,0 0 40px #8b6cff44;
+  text-align:center;
+}
+.ch52-card h2{margin:0 0 12px;color:#ffd6f5;font-size:24px}
+.ch52-card p{line-height:1.5;font-size:15px;margin:0 0 10px}
+.ch52-card-actions{display:grid;gap:8px;margin-top:14px}
+.ch52-card button{
+  border:2px solid #c9b6ff;
+  background:linear-gradient(180deg,#ff9ed5,#e86bb0);
+  color:#3a1840;
+  border-radius:12px;
+  padding:12px 16px;
+  font-weight:900;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 3px 0 #9a4a7a;
+  font-family:inherit;
+}
+.ch52-card button.secondary{
+  background:linear-gradient(180deg,#7d6fc2,#5a4d9a);
+  color:#efe8ff;
+  box-shadow:0 3px 0 #3a3168;
+}
+.ch52-card button:active{transform:translateY(2px);box-shadow:none}
+.ch52-card b{color:#ffe08a}
+.ch52-touch{display:none}
+@media (pointer:coarse),(max-width:700px){
+  .ch52-touch{
+    display:flex;
+    position:fixed;left:8px;right:8px;bottom:8px;
+    justify-content:space-between;align-items:end;
+    z-index:2;pointer-events:none;
+  }
+  .ch52-touch button{
+    pointer-events:auto;
+    border:2px solid #9b88e0;
+    background:#2f2758e8;
+    color:#efe8ff;
+    border-radius:13px;
+    padding:10px 12px;
+    font:700 14px Nunito,system-ui,sans-serif;
+  }
+  .ch52-pad{
+    display:grid;
+    grid-template:repeat(2,46px)/repeat(3,46px);
+    gap:3px;
+  }
+  .ch52-pad button{width:46px;height:46px;padding:0}
+  .ch52-pad button:first-child{grid-column:2}
+  .ch52-pad button:nth-child(2){grid-row:2}
+  .ch52-pad button:nth-child(3){grid-column:2;grid-row:2}
+  .ch52-pad button:nth-child(4){grid-column:3;grid-row:2}
+  .ch52-actions{display:flex;gap:5px;align-items:end;flex-wrap:wrap;justify-content:end}
+  .ch52-actions button{font-size:12px;padding:9px 8px}
+  .ch52-card{padding:17px}
+  .ch52-card p{font-size:14px}
+}
