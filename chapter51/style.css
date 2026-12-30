@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+.ch51-body{margin:0;background:#e9dfc8;color:#433a34;font:700 15px Nunito,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
+.ch51-canvas{width:100vw;height:100vh;height:100dvh;object-fit:contain;display:block;background:#f4ead4;touch-action:none}
+.ch51-hud{position:fixed;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;line-height:1.5;color:#493c35}
+.ch51-hud span{background:#fff4dfdf;border:1px solid #b89c7b;border-radius:20px;padding:7px 13px;box-shadow:0 3px 10px #4c382522;font-size:clamp(11px,1.6vw,16px)}
+.ch51-overlay{position:fixed;inset:0;display:grid;place-items:center;background:#352b2b99;padding:16px;z-index:5}
+.ch51-overlay[hidden]{display:none}
+.ch51-card{width:min(480px,92vw);max-height:88vh;overflow:auto;background:repeating-linear-gradient(0deg,#f8efd9,#f8efd9 28px,#f1e5ca 29px);border:4px solid #896d53;border-radius:18px;padding:22px;color:#45372e;box-shadow:0 18px 55px #1d171766;text-align:center}
+.ch51-card h2{margin:0 0 12px;color:#8a4e55;font-size:25px}
+.ch51-card p{line-height:1.5;font-size:16px}
+.ch51-card-actions{display:grid;gap:8px;margin-top:14px}
+.ch51-card button{border:2px solid #88694f;background:#f3c96f;color:#47362d;border-radius:12px;padding:12px 16px;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 3px 0 #b08b5a}
+.ch51-card button.secondary{background:#e7d8bd}
+.ch51-card button:active{transform:translateY(2px);box-shadow:none}
+.ch51-canvas{cursor:crosshair}
+.ch51-card b{color:#8a4e55}
+.ch51-touch{display:none}
+@media (pointer:coarse),(max-width:700px){.ch51-touch{display:flex;position:fixed;left:8px;right:8px;bottom:8px;justify-content:space-between;align-items:end;z-index:2;pointer-events:none}.ch51-touch button{pointer-events:auto;border:2px solid #765d4b;background:#fff0d9e8;color:#45372e;border-radius:13px;padding:10px 12px;font:700 14px Nunito,system-ui,sans-serif}.ch51-pad{display:grid;grid-template:repeat(2,46px)/repeat(3,46px);gap:3px}.ch51-pad button{width:46px;height:46px;padding:0}.ch51-pad button:first-child{grid-column:2}.ch51-pad button:nth-child(2){grid-row:2}.ch51-pad button:nth-child(3){grid-column:2;grid-row:2}.ch51-pad button:nth-child(4){grid-column:3;grid-row:2}.ch51-actions{display:flex;gap:5px;align-items:end;flex-wrap:wrap;justify-content:end}.ch51-actions button{font-size:12px;padding:9px 8px}.ch51-card{padding:17px}.ch51-card p{font-size:15px}}
